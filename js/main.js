@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       title: "Learning & Reinvention",
-      desc: "A CIS student's journey of lifelong learning and starting a new chapter at 53.",
+      desc: "A Networking student's journey of lifelong learning and starting a new chapter at 53.",
       img: "images/mock2.png"
     },
     {
