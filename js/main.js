@@ -147,7 +147,14 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: "Real-time side-by-side layout engineering and responsive debugging across the rendered bento dashboard and VS Code source files.",
       pills: ["VS Code", "Chrome DevTools", "Responsive CSS Grid", "Git Workflow", "Live Server"],
       notes: "Architecture: Iterated across desktop, tablet, and mobile breakpoints using container queries, fluid CSS Grid tracks, and lightweight HTML5 video feeds.",
-      img: "images/SIte_VS_Dual.png"
+      img: "images/Site_VS_Dual.png"
+    },
+    {
+      title: "Tomatoes & Transistors — GitHub Repository & Deployment",
+      desc: "Public source repository tracking 50+ iterative commits across the HTML, CSS, and JavaScript codebase, powering both the live site and the dashboard's REST API telemetry.",
+      pills: ["Git & GitHub", "GitHub Pages", "Custom CNAME / DNS", "Version Control", "README Documentation"],
+      notes: "Deployment Pipeline: Automated static hosting directly from the main branch with custom domain routing via CNAME and live language/commit telemetry exposed to the frontend.",
+      img: "images/Github_thumb.png"
     }
   ];
 
