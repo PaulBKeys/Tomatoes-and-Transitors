@@ -111,7 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { passive: true });
 
-    // Suppress synthetic click immediately following a swipe so modals/links don't misfire
     element.addEventListener('click', (e) => {
       if (Date.now() - lastSwipeAt < 350) {
         e.preventDefault();
@@ -135,101 +134,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================
-  // 2. FEATURED PROJECTS CAROUSEL & MODAL (CALM 18s INTERVAL)
+  // 2. FLAGSHIP PROJECT CASE STUDY MODAL (2 SCREENSHOTS)
   // ==========================================
   const projectsData = [
     {
-      title: "Technology & Innovation",
-      desc: "Exploring cloud, AI, frontend architecture, and the systems shaping tomorrow.",
-      img: "images/VS_thumb1.png"
+      title: "Tomatoes & Transistors — VS Code Architecture (main.js)",
+      desc: "Built 100% dependency-free in vanilla JavaScript to master core DOM manipulation, asynchronous API telemetry, modal state management, and media synchronization.",
+      pills: ["HTML5", "CSS Grid", "Vanilla JS (ES6+)", "GitHub REST API", "Git & GitHub Pages", "Custom DNS"],
+      notes: "Debugging Workflow: Managed locally in VS Code with Git version control, systematic DevTools inspection, and try/catch fallback states for live API calls.",
+      img: "images/VS_Dual.png"
     },
     {
-      title: "Learning & Reinvention",
-      desc: "A Networking student's journey of lifelong learning and starting a new chapter at 53.",
-      img: "images/mock2.png"
-    },
-    {
-      title: "Building & Experimentation",
-      desc: "Hands-on projects, electronics, and experiments in my workshop and home lab.",
-      img: "images/mock3.png"
-    },
-    {
-      title: "Gardening & Growing Things",
-      desc: "Cultivating plants, canopy management, and sustainable indoor horticulture.",
-      img: "images/mock4.png"
-    },
-    {
-      title: "Music & Coffee",
-      desc: "Punk rock, 90s alt-rock, and the daily fuel behind every coding session.",
-      img: "images/mock5.png"
-    },
-    {
-      title: "Story & Journey",
-      desc: "From 8-bit keyboards and diesel engines to modern code—documenting the build along the way.",
-      img: "images/server.png"
+      title: "Tomatoes & Transistors — Dual-Monitor Live Development",
+      desc: "Real-time side-by-side layout engineering and responsive debugging across the rendered bento dashboard and VS Code source files.",
+      pills: ["VS Code", "Chrome DevTools", "Responsive CSS Grid", "Git Workflow", "Live Server"],
+      notes: "Architecture: Iterated across desktop, tablet, and mobile breakpoints using container queries, fluid CSS Grid tracks, and lightweight HTML5 video feeds.",
+      img: "images/SIte_VS_Dual.png"
     }
   ];
 
-  const PROJ_CYCLE_MS = 18000;
   const projectsCard = document.getElementById('projects');
-  const imagesTrack = document.getElementById('dynamic-project-images');
-  const dotsContainer = document.getElementById('carousel-dots-container');
-  const cardProjTitle = document.getElementById('card-proj-title');
-  const cardProjDesc = document.getElementById('card-proj-desc');
-
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
   const modalProjHeading = document.getElementById('modal-project-heading');
   const modalProjDesc = document.getElementById('modal-project-desc');
+  const modalProjPills = document.getElementById('modal-project-pills');
+  const modalProjNotes = document.getElementById('modal-project-notes');
   const modalProjTitle = document.getElementById('modal-project-title');
   const modalProjCounter = document.getElementById('modal-project-counter');
 
-  bindCardKeyboard(projectsCard);
-
   let currentSlide = 0;
+  const resetProjectInterval = () => {};
 
-  if (imagesTrack && dotsContainer) {
-    projectsData.forEach((proj, idx) => {
-      const activeClass = idx === 0 ? 'active' : '';
-
-      const imgEl = document.createElement('img');
-      imgEl.src = proj.img;
-      imgEl.alt = proj.title;
-      imgEl.loading = idx === 0 ? 'eager' : 'lazy';
-      imgEl.className = `project-slide-img ${activeClass}`;
-      imgEl.setAttribute('data-index', idx);
-      imagesTrack.appendChild(imgEl);
-
-      const dotEl = document.createElement('button');
-      dotEl.type = 'button';
-      dotEl.className = `page-dot ${activeClass}`;
-      dotEl.setAttribute('data-index', idx);
-      dotEl.setAttribute('aria-label', `View slide ${idx + 1}: ${proj.title}`);
-      dotEl.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
-      dotsContainer.appendChild(dotEl);
-    });
-  }
-
-  const slideImages = document.querySelectorAll('.project-slide-img');
-  const navDots = document.querySelectorAll('.page-dot');
+  bindCardKeyboard(projectsCard);
 
   const updateProjectSlide = (index) => {
     currentSlide = (index + projectsData.length) % projectsData.length;
-
-    if (imagesTrack) {
-      imagesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-    }
-
-    slideImages.forEach((img, i) => img.classList.toggle('active', i === currentSlide));
-    navDots.forEach((dot, i) => {
-      const isActive = i === currentSlide;
-      dot.classList.toggle('active', isActive);
-      dot.setAttribute('aria-pressed', String(isActive));
-    });
-
     const activeData = projectsData[currentSlide];
-    if (cardProjTitle) cardProjTitle.textContent = activeData.title;
-    if (cardProjDesc) cardProjDesc.textContent = activeData.desc;
 
     if (modalProjImg) {
       modalProjImg.src = activeData.img;
@@ -238,46 +179,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalProjTitle) modalProjTitle.textContent = `// ${activeData.title.toUpperCase()}`;
     if (modalProjHeading) modalProjHeading.textContent = activeData.title;
     if (modalProjDesc) modalProjDesc.textContent = activeData.desc;
+    if (modalProjNotes) modalProjNotes.textContent = activeData.notes;
     if (modalProjCounter) modalProjCounter.textContent = `${currentSlide + 1} / ${projectsData.length}`;
+
+    if (modalProjPills) {
+      modalProjPills.innerHTML = activeData.pills
+        .map(p => `<span class="tech-pill">${escapeHtml(p)}</span>`)
+        .join('');
+    }
   };
-
-  let projectInterval = setInterval(() => updateProjectSlide(currentSlide + 1), PROJ_CYCLE_MS);
-  const resetProjectInterval = () => {
-    clearInterval(projectInterval);
-    projectInterval = setInterval(() => updateProjectSlide(currentSlide + 1), PROJ_CYCLE_MS);
-  };
-
-  if (projectsCard) {
-    projectsCard.addEventListener('mouseenter', () => clearInterval(projectInterval));
-    projectsCard.addEventListener('mouseleave', () => {
-      if (!activeModals.has(projectModal)) resetProjectInterval();
-    });
-  }
-
-  const cardProjPrev = document.getElementById('card-proj-prev');
-  const cardProjNext = document.getElementById('card-proj-next');
-  if (cardProjPrev) {
-    cardProjPrev.addEventListener('click', (e) => {
-      e.stopPropagation();
-      updateProjectSlide(currentSlide - 1);
-      resetProjectInterval();
-    });
-  }
-  if (cardProjNext) {
-    cardProjNext.addEventListener('click', (e) => {
-      e.stopPropagation();
-      updateProjectSlide(currentSlide + 1);
-      resetProjectInterval();
-    });
-  }
-
-  navDots.forEach(dot => {
-    dot.addEventListener('click', (e) => {
-      e.stopPropagation();
-      updateProjectSlide(parseInt(e.currentTarget.getAttribute('data-index'), 10));
-      resetProjectInterval();
-    });
-  });
 
   const modalProjPrev = document.getElementById('modal-proj-prev');
   const modalProjNext = document.getElementById('modal-proj-next');
@@ -295,11 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   attachTouchSwipe(
-    document.getElementById('project-carousel-touch'),
-    () => { updateProjectSlide(currentSlide + 1); resetProjectInterval(); },
-    () => { updateProjectSlide(currentSlide - 1); resetProjectInterval(); }
-  );
-  attachTouchSwipe(
     document.getElementById('modal-project-touch'),
     () => updateProjectSlide(currentSlide + 1),
     () => updateProjectSlide(currentSlide - 1)
@@ -307,25 +212,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.open-project-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      if (
-        isSwipeGuarded() ||
-        e.target.closest('.carousel-footer-nav') ||
-        e.target.classList.contains('page-dot') ||
-        e.target.classList.contains('carousel-footer-btn')
-      ) {
-        return;
-      }
+      if (isSwipeGuarded()) return;
       e.preventDefault();
-      clearInterval(projectInterval);
-      updateProjectSlide(currentSlide);
+      const idxAttr = btn.getAttribute('data-project-index');
+      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : 0;
+      updateProjectSlide(Number.isNaN(targetIdx) ? 0 : targetIdx);
       openModal(projectModal);
     });
   });
 
-  bindModalCloseEvents(projectModal, () => {
-    closeModal(projectModal);
-    resetProjectInterval();
-  });
+  bindModalCloseEvents(projectModal);
 
 
   // ==========================================
@@ -608,7 +504,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalGardenHeading) modalGardenHeading.textContent = feed.heading;
     if (modalGardenDesc) modalGardenDesc.textContent = feed.desc;
 
-    // Only load and play the modal video if the modal is actively open
     if (activeModals.has(gardenModal)) {
       loadAndPlayVideo(modalFeedVideo, feed.video, 0);
     }
@@ -794,7 +689,6 @@ document.addEventListener('DOMContentLoaded', () => {
     temp.innerHTML = html;
     let text = (temp.textContent || temp.innerText || "").replace(/\s+/g, ' ').trim();
 
-    // Trim common WordPress / Yoast RSS boilerplate before truncating
     text = text
       .replace(/\s*The post\s+.+?\s+(?:appeared first|first appeared)\s+on\s+[^.]+\.?/gi, '')
       .replace(/^The post\s+.+?\s+(?:is by|by)\s+[^.]+\.\s*/i, '')
@@ -1017,7 +911,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Load cached pool if fresh
     try {
       const cachedRaw = localStorage.getItem(FEED_CACHE_KEY);
       if (cachedRaw) {
@@ -1241,5 +1134,43 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (err) {}
   });
+  // ==========================================
+  // 9. DARK / LIGHT THEME SWITCHER
+  // ==========================================
+  const THEME_STORAGE_KEY = 'tt_site_theme_v1';
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const darkOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-dark') : null;
+  const lightOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-light') : null;
+
+  const applyTheme = (themeId) => {
+    const isLight = themeId === 'light';
+    if (isLight) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+
+    if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', String(isLight));
+    if (darkOpt) darkOpt.classList.toggle('active', !isLight);
+    if (lightOpt) lightOpt.classList.toggle('active', isLight);
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
+    } catch (e) {}
+  };
+
+  let savedTheme = 'dark';
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') savedTheme = stored;
+  } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isCurrentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
+      applyTheme(isCurrentlyLight ? 'dark' : 'light');
+    });
+  }
 
 });

@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://tomatoesandtransistors.com/">
   <meta property="og:image" content="https://tomatoesandtransistors.com/images/banner.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1017' stroke='%23334155' stroke-width='3'/%3E%3Crect x='12' y='4' width='40' height='3' rx='1.5' fill='%23FF2A2A'/%3E%3Ctext x='18' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23FF2A2A'%3ET%3C/text%3E%3Ccircle cx='32' cy='35' r='4' fill='%2300E639'/%3E%3Ctext x='46' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23f4f7fb'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060c' stroke='%23334155' stroke-width='3'/%3E%3Crect x='12' y='4' width='40' height='3' rx='1.5' fill='%23FF2A2A'/%3E%3Ctext x='18' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23FF2A2A'%3ET%3C/text%3E%3Ccircle cx='32' cy='35' r='4' fill='%2300E639'/%3E%3Ctext x='46' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23f4f7fb'%3ET%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,10 +29,19 @@
       <!-- Left Column: Dock containing Nav and Logo -->
       <div class="hero-identity-dock">
         
+        <!-- Slender View Mode Toggle Above Nav -->
+        <div class="theme-bar-row">
+          <span class="theme-bar-label">VIEW MODE</span>
+          <button type="button" id="theme-toggle-btn" class="theme-pill-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
+            <span class="theme-opt theme-opt-dark active">DARK</span>
+            <span class="theme-opt theme-opt-light">LIGHT</span>
+          </button>
+        </div>
+
         <!-- Top-Left Nav Pill -->
         <nav class="dock-nav" aria-label="Main Navigation">
           <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
-          <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects">PROJECTS</a>
+          <a href="#projects" class="dock-nav-link open-project-modal" data-project-index="0" data-target="projects">PROJECTS</a>
           <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth">GROWTH</a>
           <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives">ARCHIVES</a>
           <div class="dock-nav-tools">
@@ -52,6 +61,7 @@
               </svg>
               <span>LINKEDIN</span>
             </a>
+
           </div>
         </nav>
 
@@ -84,46 +94,56 @@
     </header>
   </div>
 
-  <!-- MAIN DASHBOARD (Bento Grid - Idea A Layout) -->
+  <!-- MAIN DASHBOARD (Bento Grid) -->
   <div class="dashboard-wrapper">
     <main class="bento-grid">
       
       <!-- ========================================== -->
-      <!-- COLUMN 1: LEFT (Featured Projects + Un-Crammed About & GitHub) -->
+      <!-- COLUMN 1: LEFT (Flagship Project + About & GitHub) -->
       <!-- ========================================== -->
       <div class="bento-col-left">
         
-        <!-- Featured Projects Carousel (Red) -->
-        <div id="projects" class="bento-card theme-red bento-large open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Featured Projects gallery">
+        <!-- FLAGSHIP PROJECT CARD (Full Width of Left Column) -->
+        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" data-project-index="0" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
-              <span>FEATURED PROJECTS</span>
+              <span>FEATURED PROJECT</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge">[ FULL VIEW ]</span>
-            </div>
-          </div>
-          
-          <div class="carousel-wrapper swipe-surface" id="project-carousel-touch">
-            <div class="project-stage">
-              <div id="dynamic-project-images" class="project-images-track">
-                <!-- JS populates horizontal sliding project images here -->
-              </div>
-            </div>
-
-            <div class="project-caption-box">
-              <div class="bento-title" id="card-proj-title">Technology &amp; Innovation</div>
-              <div class="bento-desc" id="card-proj-desc">Exploring cloud, AI, frontend architecture, and the systems shaping tomorrow.</div>
+              <span class="hud-badge">2 SHOTS</span>
+              <span class="hud-badge">[ FULL VIEW &#8599; ]</span>
             </div>
           </div>
 
-          <div class="carousel-footer-nav">
-            <button type="button" class="carousel-footer-btn prev" id="card-proj-prev" aria-label="Previous Project">&#10094;</button>
-            <div class="bento-pagination" id="carousel-dots-container"></div>
-            <button type="button" class="carousel-footer-btn next" id="card-proj-next" aria-label="Next Project">&#10095;</button>
+          <div class="flagship-body">
+            <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors &mdash; Personal Telemetry Dashboard</h2>
+            <p class="bento-desc">
+              Designed, built, and deployed a custom bento-grid web dashboard from scratch to unify live GitHub repository telemetry, looping video feeds, and a 28-piece digital art archive.
+            </p>
+
+            <div class="tech-stack-pills" aria-label="Tech stack">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS Grid</span>
+              <span class="tech-pill">Vanilla JS (ES6+)</span>
+              <span class="tech-pill">GitHub REST API</span>
+              <span class="tech-pill">Git &amp; GitHub Pages</span>
+              <span class="tech-pill">Custom DNS</span>
+            </div>
+
+            <!-- Live VS Code Screenshot Preview -->
+            <div class="flagship-media-preview">
+              <img src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
+              <span class="preview-corner-tag">VS CODE // MAIN.JS</span>
+            </div>
+
+            <ul class="project-highlights-list">
+              <li><strong>Live GitHub Telemetry:</strong> Integrated the GitHub REST API to dynamically fetch and display recent commit hashes, language breakdowns, and repository status.</li>
+              <li><strong>Responsive Bento Architecture:</strong> Engineered a modular, mobile-first CSS Grid layout with interactive modal views without relying on heavy frontend frameworks.</li>
+              <li><strong>End-to-End Deployment &amp; Debugging:</strong> Configured version control workflows in VS Code, managed repository branches via GitHub, and deployed to a custom domain.</li>
+            </ul>
           </div>
-        </div>
+        </article>
 
         <!-- Bottom-Left Split: Spacious Side-by-Side About Me (Left) & GitHub (Right) -->
         <div class="bento-split">
@@ -336,30 +356,32 @@
     </div>
   </div>
 
-  <!-- 2. FEATURED PROJECTS MODAL -->
+  <!-- 2. FEATURED PROJECT CASE STUDY MODAL (2 SCREENSHOTS) -->
   <div id="featured-project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
-    <div class="hud-modal wide-modal theme-gray-modal modal-accent-red">
+    <div id="project-modal-shell" class="hud-modal wide-modal theme-gray-modal modal-accent-red">
       <div class="modal-header">
         <div class="header-title-group">
-          <span class="dot modal-dot-red"></span>
-          <span class="title modal-title-red" id="modal-project-title">// TECHNOLOGY &amp; INNOVATION</span>
+          <span id="modal-project-dot" class="dot modal-dot-red"></span>
+          <span class="title modal-title-red" id="modal-project-title">// PROJECT CASE STUDY</span>
         </div>
         <div class="modal-header-controls">
-          <span class="hud-badge" id="modal-project-counter">1 / 6</span>
+          <span class="hud-badge" id="modal-project-counter">1 / 2</span>
           <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
         </div>
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame modal-carousel-frame swipe-surface" id="modal-project-touch">
-          <img id="modal-project-img" src="images/VS_thumb1.png" alt="Technology & Innovation">
+          <img id="modal-project-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js">
         </div>
         <div class="modal-text modal-caption-block">
-          <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous Project">&#10094;</button>
+          <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous Screenshot">&#10094;</button>
           <div class="modal-caption-text">
-            <h3 id="modal-project-heading" class="modal-item-heading">Technology &amp; Innovation</h3>
-            <p id="modal-project-desc" class="modal-clean-desc">Exploring cloud, AI, frontend architecture, and the systems shaping tomorrow.</p>
+            <h3 id="modal-project-heading" class="modal-item-heading">Tomatoes &amp; Transistors — VS Code Architecture</h3>
+            <p id="modal-project-desc" class="modal-clean-desc"></p>
+            <div id="modal-project-pills" class="tech-stack-pills modal-pills-center"></div>
+            <p id="modal-project-notes" class="modal-arch-notes"></p>
           </div>
-          <button type="button" class="modal-nav-btn next" id="modal-proj-next" aria-label="Next Project">&#10095;</button>
+          <button type="button" class="modal-nav-btn next" id="modal-proj-next" aria-label="Next Screenshot">&#10095;</button>
         </div>
       </div>
     </div>
