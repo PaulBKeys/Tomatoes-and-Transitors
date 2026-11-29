@@ -1,3 +1,236 @@
+/* ==================================================
+   TOMATOES & TRANSISTORS — SITE CONFIG (EDIT HERE)
+   All editable content, feeds, files, and timers live
+   at the top so you rarely need to touch the engine below.
+   ================================================== */
+const SITE_CONFIG = {
+  // Rotation & cache timers (in milliseconds)
+  timings: {
+    artCycleMs: 14000,
+    gardenCycleMs: 8000,
+    dailyFeedCycleMs: 15000,
+    cacheTtlMs: 30 * 60 * 1000
+  },
+
+  // Storage keys
+  storageKeys: {
+    theme: 'tt_site_theme_v1',
+    dailyFeed: 'tt_unified_daily_pool_v2',
+    github: 'tt_github_telemetry_v3'
+  },
+
+  // GitHub repository telemetry settings
+  github: {
+    repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
+    apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
+    defaultLangSplit: { html: 26, css: 43, js: 31 },
+    fallbackCommits: [
+      {
+        dateStr: '[2026-10-17]',
+        hash: 'b45718c',
+        msg: 'Change_V9: Layout & telemetry updates',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
+      {
+        dateStr: '[2026-10-16]',
+        hash: '757754e',
+        msg: 'Change_V8: Live video feeds & Bento polish',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
+      {
+        dateStr: '[2026-10-16]',
+        hash: 'fff7f2e',
+        msg: 'Change_V7: Unified telemetry & layout refinements',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      }
+    ]
+  },
+
+  // Featured Project modal carousel slides
+  projects: [
+    {
+      title: 'Tomatoes & Transistors — VS Code Architecture (main.js)',
+      desc: 'Built 100% dependency-free in vanilla JavaScript to master core DOM manipulation, asynchronous API telemetry, modal state management, and media synchronization.',
+      pills: ['HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Git & GitHub Pages', 'Custom DNS'],
+      notes: 'Debugging Workflow: Managed locally in VS Code with Git version control, systematic DevTools inspection, and try/catch fallback states for live API calls.',
+      img: 'images/VS_Dual.png'
+    },
+    {
+      title: 'Tomatoes & Transistors — Dual-Monitor Live Development',
+      desc: 'Real-time side-by-side layout engineering and responsive debugging across the rendered bento dashboard and VS Code source files.',
+      pills: ['VS Code', 'Chrome DevTools', 'Responsive CSS Grid', 'Git Workflow', 'Live Server'],
+      notes: 'Architecture: Iterated across desktop, tablet, and mobile breakpoints using container queries, fluid CSS Grid tracks, and lightweight HTML5 video feeds.',
+      img: 'images/Site_VS_Dual.png'
+    },
+    {
+      title: 'Tomatoes & Transistors — GitHub Repository & Deployment',
+      desc: 'Public source repository tracking 50+ iterative commits across the HTML, CSS, and JavaScript codebase, powering both the live site and the dashboard\'s REST API telemetry.',
+      pills: ['Git & GitHub', 'GitHub Pages', 'Custom CNAME / DNS', 'Version Control', 'README Documentation'],
+      notes: 'Deployment Pipeline: Automated static hosting directly from the main branch with custom domain routing via CNAME and live language/commit telemetry exposed to the frontend.',
+      img: 'images/Github_thumb.png'
+    }
+  ],
+
+  // Art Archive categories (automatically updates card pill, caption, and modal)
+  artCategories: {
+    landscape: {
+      tag: 'TERRAGEN + PS',
+      cardDesc: 'Early 2000s Terragen landscape render with hand-painted Photoshop detail.',
+      modalDesc: 'Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.'
+    },
+    sig: {
+      tag: 'PS / BRYCE',
+      cardDesc: 'Early 2000s forum signature crafted with Photoshop and Bryce.',
+      modalDesc: 'Early 2000s forum signature created using a mix of Photoshop and Bryce.'
+    },
+    fractal: {
+      tag: 'APOPHYSIS',
+      cardDesc: 'Early 2000s flame fractal generated in Apophysis.',
+      modalDesc: 'Early 2000s algorithmic flame fractal rendered in Apophysis.'
+    }
+  },
+
+  // Art Archive entries (28 verified pieces — type: 'landscape', 'sig', or 'fractal')
+  artItems: [
+    { file: 'angry.jpg', type: 'sig', title: 'Angry' },
+    { file: 'bell.jpg', type: 'sig', title: 'Ma Bell' },
+    { file: 'cansig5.jpg', type: 'sig', title: 'Can — And So It Begins' },
+    { file: 'close1.jpg', type: 'sig', title: 'Closeboy39' },
+    { file: 'cross3.gif', type: 'sig', title: 'Cross Death' },
+    { file: 'elkong.jpg', type: 'sig', title: 'El Kong' },
+    { file: 'eltigre.jpg', type: 'sig', title: 'El Tigre' },
+    { file: 'evel2.jpg', type: 'sig', title: 'Evelgirl' },
+    { file: 'Grimstone_by_ashtreyhead.jpg', type: 'landscape', title: 'Grimstone' },
+    { file: 'Lanigan__s_Bluff_by_ashtreyhead.jpg', type: 'landscape', title: "Lanigan's Bluff" },
+    { file: 'limestone-peak1.jpg', type: 'landscape', title: 'Limestone Peak 1' },
+    { file: 'Lone_Pools_by_ashtreyhead.jpg', type: 'landscape', title: 'Lone Pools' },
+    { file: 'lusty.gif', type: 'sig', title: 'Lusty Luke' },
+    { file: 'Messiah_by_ashtreyhead.jpg', type: 'landscape', title: 'Messiah' },
+    { file: 'Mustang_Gulch_by_ashtreyhead.jpg', type: 'landscape', title: 'Mustang Gulch' },
+    { file: 'peewee_1.jpg', type: 'sig', title: 'Pee Wee' },
+    { file: 'pray.jpg', type: 'sig', title: 'Pray For Death' },
+    { file: 'Revereb_by_ashtreyhead.jpg', type: 'fractal', title: 'Reverb' },
+    { file: 'rogues.jpg', type: 'sig', title: 'Rogues' },
+    { file: 'seal2.jpg', type: 'sig', title: 'Sealteam' },
+    { file: 'thievesavitest1.jpg', type: 'sig', title: 'Thieves' },
+    { file: 'thunder.jpg', type: 'sig', title: 'Thunder' },
+    { file: 'tiger1eyes.gif', type: 'sig', title: 'TigerTooth' },
+    { file: 'trillian_by_ashtreyhead.jpg', type: 'landscape', title: 'Trillian' },
+    { file: 'turningtospring.jpg', type: 'landscape', title: 'Turning to Spring' },
+    { file: 'Valerai_by_ashtreyhead.jpg', type: 'landscape', title: 'Valerai' },
+    { file: 'wally.jpg', type: 'sig', title: 'Wal-Mart' },
+    { file: 'Xaivier_by_ashtreyhead.jpg', type: 'landscape', title: 'Xaivier' }
+    // { file: 'url.gif', type: 'sig', title: 'Can — Userbar' } // uncomment if saved in images/art/
+  ],
+
+  // Live Feed looping videos
+  gardenFeeds: [
+    {
+      num: '01',
+      title: '// LIVE FEED TELEMETRY — NODE 01',
+      heading: 'Canopy Feed 01 — Subterranean Cavern Sector',
+      desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
+      video: 'images/growroom_2.mp4'
+    },
+    {
+      num: '02',
+      title: '// LIVE FEED TELEMETRY — NODE 02',
+      heading: 'Server Core 02 — Mainframe & Network Uplink',
+      desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
+      video: 'images/serverroom_1.mp4'
+    },
+    {
+      num: '03',
+      title: '// LIVE FEED TELEMETRY — NODE 03',
+      heading: 'Canopy Feed 03 — Lower Aisle Hydro Array',
+      desc: 'Secondary cavern growth chamber monitoring high-density canopy foliage and nutrient irrigation lines.',
+      video: 'images/growroom_3.mp4'
+    },
+    {
+      num: '04',
+      title: '// LIVE FEED TELEMETRY — NODE 04',
+      heading: 'Reactor Sub-Level 04 — Power & Cooling Sector',
+      desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
+      video: 'images/steamroom.mp4'
+    }
+  ],
+
+  // RSS Feed sources & offline fallbacks
+  growFeedSources: [
+    { name: 'EPIC GARDENING', url: 'https://www.epicgardening.com/feed/', category: 'grow' },
+    { name: 'HOMESTEAD & CHILL', url: 'https://homesteadandchill.com/feed/', category: 'grow' },
+    { name: 'SAVVY GARDENING', url: 'https://savvygardening.com/feed/', category: 'grow' },
+    { name: 'JOE GARDENER', url: 'https://joegardener.com/feed/', category: 'grow' },
+    { name: 'PLANET NATURAL', url: 'https://www.planetnatural.com/feed/', category: 'grow' }
+  ],
+
+  techFeedSources: [
+    { name: 'HACKADAY', url: 'https://hackaday.com/blog/feed/', category: 'tech' },
+    { name: 'ARS TECHNICA', url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'tech' },
+    { name: "TOM'S HARDWARE", url: 'https://www.tomshardware.com/feeds/all', category: 'tech' },
+    { name: 'SERVETHEHOME', url: 'https://www.servethehome.com/feed/', category: 'tech' },
+    { name: 'JEFF GEERLING', url: 'https://www.jeffgeerling.com/blog.xml', category: 'tech' }
+  ],
+
+  growFallbackPool: [
+    {
+      category: 'grow',
+      source: 'EPIC GARDENING',
+      title: 'Soil Perlite Ratios, Fabric Grow Bags & Root Zone Oxygenation Guide',
+      desc: 'How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.',
+      link: 'https://www.epicgardening.com/',
+      img: 'images/livinggarden.png'
+    },
+    {
+      category: 'grow',
+      source: 'HOMESTEAD & CHILL',
+      title: 'Organic Canopy Management: Trellis Netting, Pruning & Lollipopping',
+      desc: 'Opening up lower canopy airflow and directing plant energy toward top colas and fruiting sites.',
+      link: 'https://homesteadandchill.com/',
+      img: 'images/livinggarden2.png'
+    },
+    {
+      category: 'grow',
+      source: 'PLANET NATURAL',
+      title: 'Biological Pest Control: Using Predatory Mites in Indoor Grow Tents',
+      desc: 'Integrated pest management strategies to keep spider mites and fungus gnats out of your indoor garden.',
+      link: 'https://www.planetnatural.com/',
+      img: 'images/mock4.png'
+    }
+  ],
+
+  techFallbackPool: [
+    {
+      category: 'tech',
+      source: 'HACKADAY',
+      title: 'Building Custom Environmental Telemetry Nodes & Retro Hardware Mods',
+      desc: 'From 8-bit Sinclair ZX81 keyboard conversions to modern microcontroller sensor arrays and automated relays.',
+      link: 'https://hackaday.com/',
+      img: 'images/server.png'
+    },
+    {
+      category: 'tech',
+      source: 'SERVETHEHOME',
+      title: 'Quiet Home Lab Server Builds, Wake-on-LAN Automation & Power Efficiency',
+      desc: 'Configuring headless nodes, remote packet wake triggers, and low-wattage 24/7 home lab clusters.',
+      link: 'https://www.servethehome.com/',
+      img: 'images/server2.png'
+    },
+    {
+      category: 'tech',
+      source: 'ARS TECHNICA',
+      title: 'Cloud Infrastructure, AI Workloads & Next-Gen Networking Protocols',
+      desc: 'Inside the hardware architectures powering modern distributed computing and local edge servers.',
+      link: 'https://arstechnica.com/',
+      img: 'images/VS_thumb1.png'
+    }
+  ]
+};
+
+
+/* ==================================================
+   DASHBOARD ENGINE (RARELY NEEDS EDITING)
+   ================================================== */
 document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================
@@ -134,30 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 2. FLAGSHIP PROJECT CASE STUDY MODAL
   // ==========================================
-  const projectsData = [
-    {
-      title: "Tomatoes & Transistors — VS Code Architecture (main.js)",
-      desc: "Built 100% dependency-free in vanilla JavaScript to master core DOM manipulation, asynchronous API telemetry, modal state management, and media synchronization.",
-      pills: ["HTML5", "CSS Grid", "Vanilla JS (ES6+)", "GitHub REST API", "Git & GitHub Pages", "Custom DNS"],
-      notes: "Debugging Workflow: Managed locally in VS Code with Git version control, systematic DevTools inspection, and try/catch fallback states for live API calls.",
-      img: "images/VS_Dual.png"
-    },
-    {
-      title: "Tomatoes & Transistors — Dual-Monitor Live Development",
-      desc: "Real-time side-by-side layout engineering and responsive debugging across the rendered bento dashboard and VS Code source files.",
-      pills: ["VS Code", "Chrome DevTools", "Responsive CSS Grid", "Git Workflow", "Live Server"],
-      notes: "Architecture: Iterated across desktop, tablet, and mobile breakpoints using container queries, fluid CSS Grid tracks, and lightweight HTML5 video feeds.",
-      img: "images/Site_VS_Dual.png"
-    },
-    {
-      title: "Tomatoes & Transistors — GitHub Repository & Deployment",
-      desc: "Public source repository tracking 50+ iterative commits across the HTML, CSS, and JavaScript codebase, powering both the live site and the dashboard's REST API telemetry.",
-      pills: ["Git & GitHub", "GitHub Pages", "Custom CNAME / DNS", "Version Control", "README Documentation"],
-      notes: "Deployment Pipeline: Automated static hosting directly from the main branch with custom domain routing via CNAME and live language/commit telemetry exposed to the frontend.",
-      img: "images/Github_thumb.png"
-    }
-  ];
-
+  const projectsData = SITE_CONFIG.projects;
   const projectsCard = document.getElementById('projects');
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
@@ -229,38 +439,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 3. DIGITAL ARCHIVES / ART GALLERY
   // ==========================================
-  const artFiles = [
-    "angry.jpg",
-    "bell.jpg",
-    "cansig5.jpg",
-    "close1.jpg",
-    "cross3.gif",
-    "elkong.jpg",
-    "eltigre.jpg",
-    "evel2.jpg",
-    "Grimstone_by_ashtreyhead.jpg",
-    "Lanigan__s_Bluff_by_ashtreyhead.jpg",
-    "limestone-peak1.jpg",
-    "Lone_Pools_by_ashtreyhead.jpg",
-    "lusty.gif",
-    "Messiah_by_ashtreyhead.jpg",
-    "Mustang_Gulch_by_ashtreyhead.jpg",
-    "peewee_1.jpg",
-    "pray.jpg",
-    "Revereb_by_ashtreyhead.jpg",
-    "rogues.jpg",
-    "seal2.jpg",
-    "thievesavitest1.jpg",
-    "thunder.jpg",
-    "tiger1eyes.gif",
-    "trillian_by_ashtreyhead.jpg",
-    "turningtospring.jpg",
-    "Valerai_by_ashtreyhead.jpg",
-    "wally.jpg",
-    "Xaivier_by_ashtreyhead.jpg"
-  ];
-
-  const ART_CYCLE_MS = 14000;
+  const artItems = SITE_CONFIG.artItems;
+  const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
   const artAnimTimers = new WeakMap();
 
   const triggerArtSwipe = (el, direction) => {
@@ -279,21 +459,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const formatArtTitle = (filename) => {
-    const customNames = {
-      "turningtospring.jpg": "Turning to Spring",
-      "eltigre.jpg": "El Tigre",
-      "elkong.jpg": "El Kong",
-      "thievesavitest1.jpg": "Thieves AVI Test 1",
-      "tiger1eyes.gif": "Tiger Eyes",
-      "cansig5.jpg": "Cansig 5",
-      "close1.jpg": "Close 1",
-      "cross3.gif": "Cross 3",
-      "evel2.jpg": "Evel 2",
-      "seal2.jpg": "Seal 2",
-      "limestone-peak1.jpg": "Limestone Peak 1"
-    };
-    if (customNames[filename]) return customNames[filename];
-
     const raw = filename
       .replace(/_by_ashtreyhead/gi, '')
       .replace(/\.(jpg|jpeg|png|gif)$/i, '')
@@ -304,15 +469,18 @@ document.addEventListener('DOMContentLoaded', () => {
     return raw.replace(/(^|\s)\w/g, c => c.toUpperCase());
   };
 
-  let currentArtIndex = Math.floor(Math.random() * artFiles.length);
+  let currentArtIndex = Math.floor(Math.random() * artItems.length);
 
   const archivesCard = document.getElementById('archives');
   const artCardThumb = document.getElementById('art-card-thumb');
   const artCardBackdrop = document.getElementById('art-card-backdrop');
   const artCardTitle = document.getElementById('art-card-title');
+  const artCardTag = document.getElementById('art-card-tag') || archivesCard?.querySelector('.art-meta-tag');
+  const artCardDesc = document.getElementById('art-card-desc') || archivesCard?.querySelector('.bento-desc');
   const cardArtCounter = document.getElementById('card-art-counter');
 
   const artModal = document.getElementById('digital-archives-modal');
+  const modalArtTitle = document.getElementById('art-modal-title');
   const modalArtImg = document.getElementById('modal-art-img');
   const modalArtBackdrop = document.getElementById('modal-art-backdrop');
   const modalArtHeading = document.getElementById('modal-art-heading');
@@ -322,11 +490,12 @@ document.addEventListener('DOMContentLoaded', () => {
   bindCardKeyboard(archivesCard);
 
   const updateArtDisplay = (index, direction = null) => {
-    currentArtIndex = (index + artFiles.length) % artFiles.length;
-    const file = artFiles[currentArtIndex];
-    const cleanTitle = formatArtTitle(file);
-    const fullPath = `images/art/${file}`;
-    const countLabel = `${currentArtIndex + 1} / ${artFiles.length}`;
+    currentArtIndex = (index + artItems.length) % artItems.length;
+    const item = artItems[currentArtIndex];
+    const category = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
+    const cleanTitle = item.title || formatArtTitle(item.file);
+    const fullPath = `images/art/${item.file}`;
+    const countLabel = `${currentArtIndex + 1} / ${artItems.length}`;
 
     if (artCardBackdrop) artCardBackdrop.src = fullPath;
     if (artCardThumb) {
@@ -334,15 +503,18 @@ document.addEventListener('DOMContentLoaded', () => {
       artCardThumb.alt = cleanTitle;
     }
     if (artCardTitle) artCardTitle.textContent = cleanTitle;
+    if (artCardTag) artCardTag.textContent = category.tag;
+    if (artCardDesc) artCardDesc.textContent = category.cardDesc;
     if (cardArtCounter) cardArtCounter.textContent = countLabel;
 
+    if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES — ${category.tag}`;
     if (modalArtBackdrop) modalArtBackdrop.src = fullPath;
     if (modalArtImg) {
       modalArtImg.src = fullPath;
       modalArtImg.alt = cleanTitle;
     }
     if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
-    if (modalArtDesc) modalArtDesc.textContent = `Early 2000s 3D landscape & digital render from the archives (${file}).`;
+    if (modalArtDesc) modalArtDesc.textContent = `${category.modalDesc} (${item.file})`;
     if (modalArtCounter) modalArtCounter.textContent = countLabel;
 
     if (direction) {
@@ -412,38 +584,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 4. LIVE FEED VIDEO TELEMETRY
   // ==========================================
-  const gardenFeeds = [
-    {
-      num: "01",
-      title: "// LIVE FEED TELEMETRY — NODE 01",
-      heading: "Canopy Feed 01 — Subterranean Cavern Sector",
-      desc: "Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.",
-      video: "images/growroom_2.mp4"
-    },
-    {
-      num: "02",
-      title: "// LIVE FEED TELEMETRY — NODE 02",
-      heading: "Server Core 02 — Mainframe & Network Uplink",
-      desc: "Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.",
-      video: "images/serverroom_1.mp4"
-    },
-    {
-      num: "03",
-      title: "// LIVE FEED TELEMETRY — NODE 03",
-      heading: "Canopy Feed 03 — Lower Aisle Hydro Array",
-      desc: "Secondary cavern growth chamber monitoring high-density canopy foliage and nutrient irrigation lines.",
-      video: "images/growroom_3.mp4"
-    },
-    {
-      num: "04",
-      title: "// LIVE FEED TELEMETRY — NODE 04",
-      heading: "Reactor Sub-Level 04 — Power & Cooling Sector",
-      desc: "Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.",
-      video: "images/steamroom.mp4"
-    }
-  ];
-
-  const GARDEN_CYCLE_MS = 8000;
+  const gardenFeeds = SITE_CONFIG.gardenFeeds;
+  const GARDEN_CYCLE_MS = SITE_CONFIG.timings.gardenCycleMs;
   let currentGardenIndex = 0;
 
   const growthCard = document.getElementById('growth');
@@ -610,86 +752,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 6. UNIFIED DAILY FEED (GROW / TECH)
   // ==========================================
-  const growFeedSources = [
-    { name: "EPIC GARDENING", url: "https://www.epicgardening.com/feed/", category: "grow" },
-    { name: "HOMESTEAD & CHILL", url: "https://homesteadandchill.com/feed/", category: "grow" },
-    { name: "SAVVY GARDENING", url: "https://savvygardening.com/feed/", category: "grow" },
-    { name: "JOE GARDENER", url: "https://joegardener.com/feed/", category: "grow" },
-    { name: "PLANET NATURAL", url: "https://www.planetnatural.com/feed/", category: "grow" }
-  ];
-
-  const techFeedSources = [
-    { name: "HACKADAY", url: "https://hackaday.com/blog/feed/", category: "tech" },
-    { name: "ARS TECHNICA", url: "https://feeds.arstechnica.com/arstechnica/index", category: "tech" },
-    { name: "TOM'S HARDWARE", url: "https://www.tomshardware.com/feeds/all", category: "tech" },
-    { name: "SERVETHEHOME", url: "https://www.servethehome.com/feed/", category: "tech" },
-    { name: "JEFF GEERLING", url: "https://www.jeffgeerling.com/blog.xml", category: "tech" }
-  ];
-
-  const growFallbackPool = [
-    {
-      category: "grow",
-      source: "EPIC GARDENING",
-      title: "Soil Perlite Ratios, Fabric Grow Bags & Root Zone Oxygenation Guide",
-      desc: "How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.",
-      link: "https://www.epicgardening.com/",
-      img: "images/livinggarden.png"
-    },
-    {
-      category: "grow",
-      source: "HOMESTEAD & CHILL",
-      title: "Organic Canopy Management: Trellis Netting, Pruning & Lollipopping",
-      desc: "Opening up lower canopy airflow and directing plant energy toward top colas and fruiting sites.",
-      link: "https://homesteadandchill.com/",
-      img: "images/livinggarden2.png"
-    },
-    {
-      category: "grow",
-      source: "PLANET NATURAL",
-      title: "Biological Pest Control: Using Predatory Mites in Indoor Grow Tents",
-      desc: "Integrated pest management strategies to keep spider mites and fungus gnats out of your indoor garden.",
-      link: "https://www.planetnatural.com/",
-      img: "images/mock4.png"
-    }
-  ];
-
-  const techFallbackPool = [
-    {
-      category: "tech",
-      source: "HACKADAY",
-      title: "Building Custom Environmental Telemetry Nodes & Retro Hardware Mods",
-      desc: "From 8-bit Sinclair ZX81 keyboard conversions to modern microcontroller sensor arrays and automated relays.",
-      link: "https://hackaday.com/",
-      img: "images/server.png"
-    },
-    {
-      category: "tech",
-      source: "SERVETHEHOME",
-      title: "Quiet Home Lab Server Builds, Wake-on-LAN Automation & Power Efficiency",
-      desc: "Configuring headless nodes, remote packet wake triggers, and low-wattage 24/7 home lab clusters.",
-      link: "https://www.servethehome.com/",
-      img: "images/server2.png"
-    },
-    {
-      category: "tech",
-      source: "ARS TECHNICA",
-      title: "Cloud Infrastructure, AI Workloads & Next-Gen Networking Protocols",
-      desc: "Inside the hardware architectures powering modern distributed computing and local edge servers.",
-      link: "https://arstechnica.com/",
-      img: "images/VS_thumb1.png"
-    }
-  ];
-
   const stripHtmlToText = (html) => {
-    if (!html) return "";
+    if (!html) return '';
     const temp = document.createElement('div');
     temp.innerHTML = html;
-    let text = (temp.textContent || temp.innerText || "").replace(/\s+/g, ' ').trim();
+    let text = (temp.textContent || temp.innerText || '').replace(/\s+/g, ' ').trim();
 
     text = text
       .replace(/\s*The post\s+.+?\s+(?:appeared first|first appeared)\s+on\s+[^.]+\.?/gi, '')
       .replace(/^The post\s+.+?\s+(?:is by|by)\s+[^.]+\.\s*/i, '')
-      .replace(/\s*(?:Continue reading|Read more)\s*(?:\.{0,3}|…)?$/i, '')
+      .replace(/\s*(?:Continue reading|Read more)\s*(?:»|\.{0,3}|…)?$/gi, '')
       .trim();
 
     return text.length > 130 ? `${text.substring(0, 130).trimEnd()}...` : text;
@@ -741,33 +813,33 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!res.ok) continue;
         const xmlText = await res.text();
         const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+        const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
 
-        const items = Array.from(xmlDoc.querySelectorAll("item, entry")).slice(0, 2);
+        const items = Array.from(xmlDoc.querySelectorAll('item, entry')).slice(0, 2);
         if (items.length === 0) continue;
 
         return items.map(node => {
-          const title = (node.querySelector("title")?.textContent || "").trim();
-          const linkNode = node.querySelector("link");
-          const link = (linkNode?.getAttribute("href") || linkNode?.textContent || "").trim();
+          const title = (node.querySelector('title')?.textContent || '').trim();
+          const linkNode = node.querySelector('link');
+          const link = (linkNode?.getAttribute('href') || linkNode?.textContent || '').trim();
           const rawDesc =
-            node.querySelector("description")?.textContent ||
-            node.querySelector("summary")?.textContent ||
-            node.querySelector("content")?.textContent ||
-            "";
-          const encoded = node.getElementsByTagNameNS("*", "encoded")[0]?.textContent || "";
+            node.querySelector('description')?.textContent ||
+            node.querySelector('summary')?.textContent ||
+            node.querySelector('content')?.textContent ||
+            '';
+          const encoded = node.getElementsByTagNameNS('*', 'encoded')[0]?.textContent || '';
 
           let img = null;
-          const mediaContent = node.getElementsByTagNameNS("*", "content")[0];
-          const mediaThumb = node.getElementsByTagNameNS("*", "thumbnail")[0];
-          const enclosure = node.querySelector("enclosure");
+          const mediaContent = node.getElementsByTagNameNS('*', 'content')[0];
+          const mediaThumb = node.getElementsByTagNameNS('*', 'thumbnail')[0];
+          const enclosure = node.querySelector('enclosure');
 
-          if (mediaContent && mediaContent.getAttribute("url")) {
-            img = mediaContent.getAttribute("url");
-          } else if (mediaThumb && mediaThumb.getAttribute("url")) {
-            img = mediaThumb.getAttribute("url");
-          } else if (enclosure && enclosure.getAttribute("url")) {
-            img = enclosure.getAttribute("url");
+          if (mediaContent && mediaContent.getAttribute('url')) {
+            img = mediaContent.getAttribute('url');
+          } else if (mediaThumb && mediaThumb.getAttribute('url')) {
+            img = mediaThumb.getAttribute('url');
+          } else if (enclosure && enclosure.getAttribute('url')) {
+            img = enclosure.getAttribute('url');
           } else {
             img = extractImageFromHtml(encoded || rawDesc);
           }
@@ -777,7 +849,7 @@ document.addEventListener('DOMContentLoaded', () => {
             source: sourceObj.name,
             title: title || `Latest from ${sourceObj.name}`,
             desc: stripHtmlToText(rawDesc || encoded) || `Read the full article on ${sourceObj.name}.`,
-            link: link || "https://github.com/PaulBKeys",
+            link: link || 'https://github.com/PaulBKeys',
             img: img || defaultFallbackImg
           };
         });
@@ -797,8 +869,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const initUnifiedDailyFeed = async () => {
-    const DAILY_CYCLE_MS = 15000;
-    const FEED_CACHE_KEY = 'tt_unified_daily_pool_v2';
+    const DAILY_CYCLE_MS = SITE_CONFIG.timings.dailyFeedCycleMs;
+    const FEED_CACHE_KEY = SITE_CONFIG.storageKeys.dailyFeed;
+    const CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
+
     const cardEl = document.getElementById('daily-feed-card') || document.getElementById('daily-feed-link');
     const linkEl = document.getElementById('daily-feed-link');
     const headerLabelEl = document.getElementById('daily-feed-header-label');
@@ -810,6 +884,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = document.querySelectorAll('.feed-filter-btn');
 
     if (!cardEl || !linkEl || !titleEl) return;
+
+    const { growFeedSources, techFeedSources, growFallbackPool, techFallbackPool } = SITE_CONFIG;
 
     let masterPool = [
       growFallbackPool[0],
@@ -916,7 +992,7 @@ document.addEventListener('DOMContentLoaded', () => {
           masterPool = cachedObj.items;
           currentIndex = 0;
           renderDailyItem(masterPool[0]);
-          if (Date.now() - cachedObj.timestamp < 30 * 60 * 1000) {
+          if (Date.now() - cachedObj.timestamp < CACHE_TTL_MS) {
             return;
           }
         }
@@ -973,11 +1049,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 7. GITHUB TELEMETRY
   // ==========================================
-  const GH_REPO_URL = 'https://github.com/PaulBKeys/Tomatoes-and-Transitors';
-  const GH_API_BASE = 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors';
-  const GH_CACHE_KEY = 'tt_github_telemetry_v3';
-  const GH_CACHE_TTL_MS = 30 * 60 * 1000;
-  const defaultLangSplit = { html: 26, css: 43, js: 31 };
+  const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
+  const GH_API_BASE = SITE_CONFIG.github.apiBase;
+  const GH_CACHE_KEY = SITE_CONFIG.storageKeys.github;
+  const GH_CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
+  const defaultLangSplit = SITE_CONFIG.github.defaultLangSplit;
 
   const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
     const commitsHtml = commitsList.slice(0, 3).map(c => {
@@ -1086,26 +1162,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    renderGitHubTelemetry(container, [
-      {
-        dateStr: '[2026-10-17]',
-        hash: 'b45718c',
-        msg: 'Change_V9: Layout & telemetry updates',
-        url: GH_REPO_URL
-      },
-      {
-        dateStr: '[2026-10-16]',
-        hash: '757754e',
-        msg: 'Change_V8: Live video feeds & Bento polish',
-        url: GH_REPO_URL
-      },
-      {
-        dateStr: '[2026-10-16]',
-        hash: 'fff7f2e',
-        msg: 'Change_V7: Unified telemetry & layout refinements',
-        url: GH_REPO_URL
-      }
-    ], langSplit);
+    renderGitHubTelemetry(container, SITE_CONFIG.github.fallbackCommits, langSplit);
   };
 
   fetchGitHub();
@@ -1133,7 +1190,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 9. DARK / LIGHT THEME SWITCHER
   // ==========================================
-  const THEME_STORAGE_KEY = 'tt_site_theme_v1';
+  const THEME_STORAGE_KEY = SITE_CONFIG.storageKeys.theme;
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   const darkOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-dark') : null;
   const lightOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-light') : null;

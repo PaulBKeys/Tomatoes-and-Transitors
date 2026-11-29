@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme flash before stylesheet loads -->
   <script>
     try {
       if (localStorage.getItem('tt_site_theme_v1') === 'light') {
@@ -29,14 +31,15 @@
   <!-- AMBIENT BACKGROUND GLOW & BENCH GRID -->
   <div class="ambient-glow"></div>
 
-  <!-- HERO HEADER WRAPPER -->
+  <!-- ========================================== -->
+  <!-- 1. HERO HEADER                             -->
+  <!-- ========================================== -->
   <div class="hero-outer-wrapper" id="home">
     <header class="global-hero">
 
-      <!-- Left Column: Dock containing View Mode, Nav, and Logo -->
+      <!-- Left Column: View Mode, Nav, and Logo Plaque -->
       <div class="hero-identity-dock">
 
-        <!-- Slender View Mode Toggle Above Nav -->
         <div class="theme-bar-row">
           <span class="theme-bar-label">VIEW MODE</span>
           <button type="button" id="theme-toggle-btn" class="theme-pill-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
@@ -45,7 +48,6 @@
           </button>
         </div>
 
-        <!-- Top-Left Nav Pill -->
         <nav class="dock-nav" aria-label="Main Navigation">
           <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
           <a href="#projects" class="dock-nav-link open-project-modal" data-project-index="0" data-target="projects">PROJECTS</a>
@@ -71,7 +73,6 @@
           </div>
         </nav>
 
-        <!-- Wide CSS Logo Plaque -->
         <div class="logo-plaque" aria-label="Tomatoes & Transistors">
           <div class="plaque-title-red">TOMATOES</div>
           <div class="plaque-divider-wrap">
@@ -85,14 +86,11 @@
             <span class="sub-red">BUILDING TECHNOLOGY.</span>
             <span class="sub-muted">SHARING KNOWLEDGE.</span>
           </div>
-          <div class="plaque-identity-bar">
-            PAUL KEYS // NETWORKING STUDENT &bull; SYSTEMS BUILDER &bull; BOTANICAL TINKERER
-          </div>
         </div>
 
       </div>
 
-      <!-- Right Column: Full Workshop Scene (Hover Zoom Isolated Here) -->
+      <!-- Right Column: Workshop Banner (Hover Zoom Isolated Here) -->
       <div class="hero-media-wrap">
         <img src="images/banner.png" alt="Tomatoes & Transistors Workshop" class="hero-banner-img">
       </div>
@@ -100,16 +98,16 @@
     </header>
   </div>
 
-  <!-- MAIN DASHBOARD (Bento Grid) -->
+  <!-- ========================================== -->
+  <!-- 2. MAIN DASHBOARD (BENTO GRID)             -->
+  <!-- ========================================== -->
   <div class="dashboard-wrapper">
     <main class="bento-grid">
 
-      <!-- ========================================== -->
-      <!-- COLUMN 1: LEFT (Flagship Project + About & GitHub) -->
-      <!-- ========================================== -->
+      <!-- COLUMN 1: LEFT (Featured Project + About & GitHub) -->
       <div class="bento-col-left">
 
-        <!-- FLAGSHIP PROJECT CARD -->
+        <!-- EDIT: FEATURED PROJECT CARD -->
         <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" data-project-index="0" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -137,7 +135,6 @@
               <span class="tech-pill">Custom DNS</span>
             </div>
 
-            <!-- Live VS Code Screenshot Preview -->
             <div class="flagship-media-preview">
               <img src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
               <span class="preview-corner-tag">VS CODE // MAIN.JS</span>
@@ -154,7 +151,7 @@
         <!-- Bottom-Left Split: About Me & GitHub Telemetry -->
         <div class="bento-split">
 
-          <!-- About Me (Amber) -->
+          <!-- EDIT: ABOUT ME CARD -->
           <div id="about-card" class="bento-card theme-amber open-about-modal stretch-card clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -187,7 +184,7 @@
             </div>
           </div>
 
-          <!-- GitHub Telemetry (Red) -->
+          <!-- GITHUB TELEMETRY CARD (Populated via main.js) -->
           <div class="bento-card theme-red github-compact-card stretch-card">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -205,12 +202,10 @@
 
       </div>
 
-      <!-- ========================================== -->
       <!-- COLUMN 2: MIDDLE (Combined Daily Feed + Live Feed) -->
-      <!-- ========================================== -->
       <div class="bento-col-mid">
 
-        <!-- Combined Daily Feed: Grow & Tech -->
+        <!-- DAILY FEED CARD (Populated via main.js) -->
         <div id="daily-feed-card" class="bento-card theme-green sync-top-card swipe-surface">
           <div class="bento-header header-split daily-feed-header">
             <div class="header-title-group">
@@ -237,7 +232,7 @@
           </a>
         </div>
 
-        <!-- Live Feed (Amber) -->
+        <!-- LIVE FEED CARD (Populated via main.js) -->
         <div id="growth" class="bento-card theme-amber stretch-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -257,12 +252,10 @@
 
       </div>
 
-      <!-- ========================================== -->
       <!-- COLUMN 3: RIGHT (Art Archive + Spotify Deck) -->
-      <!-- ========================================== -->
       <div class="bento-col-right">
 
-        <!-- Art Archive (Purple) -->
+        <!-- ART ARCHIVE CARD (Populated via main.js) -->
         <div id="archives" class="bento-card theme-purple sync-top-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -287,7 +280,7 @@
           </div>
         </div>
 
-        <!-- Spotify Audio Deck -->
+        <!-- EDIT: SPOTIFY AUDIO DECK -->
         <div id="audio-deck-card" class="bento-card theme-gray stretch-card spotify-card">
           <div class="bento-header header-split spotify-card-header">
             <div class="header-title-group">
@@ -316,7 +309,9 @@
     </main>
   </div>
 
-  <!-- BOTTOM STATUS BAR -->
+  <!-- ========================================== -->
+  <!-- 3. BOTTOM STATUS BAR                       -->
+  <!-- ========================================== -->
   <div class="status-bar-wrapper">
     <footer class="system-footer">
       <span class="status-indicator-dot"></span>
@@ -325,10 +320,10 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- HUD MODALS                                 -->
+  <!-- 4. HUD MODALS                              -->
   <!-- ========================================== -->
 
-  <!-- 1. ABOUT ME MODAL -->
+  <!-- MODAL 1: ABOUT ME (EDIT BIO TEXT HERE) -->
   <div id="about-me-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
     <div class="hud-modal about-modal-wide theme-gray-modal modal-accent-amber">
       <div class="modal-header">
@@ -362,7 +357,7 @@
     </div>
   </div>
 
-  <!-- 2. FEATURED PROJECT CASE STUDY MODAL -->
+  <!-- MODAL 2: FEATURED PROJECT CASE STUDY (Slides live in main.js SITE_CONFIG) -->
   <div id="featured-project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div id="project-modal-shell" class="hud-modal wide-modal theme-gray-modal modal-accent-red">
       <div class="modal-header">
@@ -393,7 +388,7 @@
     </div>
   </div>
 
-  <!-- 3. DIGITAL ARCHIVES / ART MODAL -->
+  <!-- MODAL 3: DIGITAL ARCHIVES / ART GALLERY (Files live in main.js SITE_CONFIG) -->
   <div id="digital-archives-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
     <div class="hud-modal wide-modal theme-gray-modal modal-accent-purple">
       <div class="modal-header">
@@ -423,7 +418,7 @@
     </div>
   </div>
 
-  <!-- 4. LIVE FEED MODAL -->
+  <!-- MODAL 4: LIVE FEED TELEMETRY (Videos live in main.js SITE_CONFIG) -->
   <div id="living-garden-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-garden-title">
     <div class="hud-modal wide-modal theme-gray-modal modal-accent-amber">
       <div class="modal-header">
