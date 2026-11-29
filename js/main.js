@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-
   // ==========================================
   // 1. UNIVERSAL MODAL & TOUCH SWIPE SYSTEM
   // ==========================================
@@ -132,9 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   bindModalCloseEvents(aboutModal);
 
-
   // ==========================================
-  // 2. FLAGSHIP PROJECT CASE STUDY MODAL (2 SCREENSHOTS)
+  // 2. FLAGSHIP PROJECT CASE STUDY MODAL
   // ==========================================
   const projectsData = [
     {
@@ -164,8 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalProjCounter = document.getElementById('modal-project-counter');
 
   let currentSlide = 0;
-  const resetProjectInterval = () => {};
-
   bindCardKeyboard(projectsCard);
 
   const updateProjectSlide = (index) => {
@@ -223,9 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   bindModalCloseEvents(projectModal);
 
-
   // ==========================================
-  // 3. DIGITAL ARCHIVES / ART GALLERY (TOP-RIGHT SHOWCASE + 14s CYCLE)
+  // 3. DIGITAL ARCHIVES / ART GALLERY
   // ==========================================
   const artFiles = [
     "angry.jpg",
@@ -407,9 +402,8 @@ document.addEventListener('DOMContentLoaded', () => {
     () => updateArtDisplay(currentArtIndex - 1, 'prev')
   );
 
-
   // ==========================================
-  // 4. LIVE FEED VIDEO TELEMETRY (4 KLING CLIPS + 8s CRT CUT)
+  // 4. LIVE FEED VIDEO TELEMETRY
   // ==========================================
   const gardenFeeds = [
     {
@@ -512,8 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateGardenFeed(0, false);
 
   const updateTelemetryClocks = () => {
-    const now = new Date();
-    const timeStr = now.toTimeString().split(' ')[0];
+    const timeStr = new Date().toTimeString().split(' ')[0];
     if (gardenClock) gardenClock.textContent = timeStr;
     if (modalGardenClock) modalGardenClock.textContent = timeStr;
   };
@@ -583,9 +576,8 @@ document.addEventListener('DOMContentLoaded', () => {
     () => updateGardenFeed(currentGardenIndex - 1, true)
   );
 
-
   // ==========================================
-  // 5. KEYBOARD NAVIGATION (ESC & LEFT/RIGHT ARROWS)
+  // 5. KEYBOARD NAVIGATION (ESC & ARROWS)
   // ==========================================
   window.addEventListener('keydown', (e) => {
     if (activeModals.size === 0) return;
@@ -595,7 +587,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modalFeedVideo.pause();
       }
       Array.from(activeModals).forEach(modal => closeModal(modal));
-      resetProjectInterval();
       resetArtInterval();
       resetGardenInterval();
     } else if (e.key === 'ArrowLeft') {
@@ -609,9 +600,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-
   // ==========================================
-  // 6. UNIFIED DAILY FEED (GROW / TECH SYNCED TOGGLE + SWIPE)
+  // 6. UNIFIED DAILY FEED (GROW / TECH)
   // ==========================================
   const growFeedSources = [
     { name: "EPIC GARDENING", url: "https://www.epicgardening.com/feed/", category: "grow" },
@@ -973,9 +963,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initUnifiedDailyFeed();
 
-
   // ==========================================
-  // 7. EXPANDED GITHUB TELEMETRY (3 COMMITS + 30-MIN CACHE + ESCAPED HTML)
+  // 7. GITHUB TELEMETRY
   // ==========================================
   const GH_REPO_URL = 'https://github.com/PaulBKeys/Tomatoes-and-Transitors';
   const GH_API_BASE = 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors';
@@ -1114,9 +1103,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   fetchGitHub();
 
-
   // ==========================================
-  // 8. SPOTIFY PLAYBACK BORDER GLOW & HEADER STATUS LISTENER
+  // 8. SPOTIFY PLAYBACK STATUS LISTENER
   // ==========================================
   const audioDeckCard = document.getElementById('audio-deck-card');
   const audioStatusBadge = document.getElementById('audio-status-badge');
@@ -1134,6 +1122,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (err) {}
   });
+
   // ==========================================
   // 9. DARK / LIGHT THEME SWITCHER
   // ==========================================

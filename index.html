@@ -15,6 +15,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem('tt_site_theme_v1') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,10 +32,10 @@
   <!-- HERO HEADER WRAPPER -->
   <div class="hero-outer-wrapper" id="home">
     <header class="global-hero">
-      
-      <!-- Left Column: Dock containing Nav and Logo -->
+
+      <!-- Left Column: Dock containing View Mode, Nav, and Logo -->
       <div class="hero-identity-dock">
-        
+
         <!-- Slender View Mode Toggle Above Nav -->
         <div class="theme-bar-row">
           <span class="theme-bar-label">VIEW MODE</span>
@@ -61,7 +68,6 @@
               </svg>
               <span>LINKEDIN</span>
             </a>
-
           </div>
         </nav>
 
@@ -97,13 +103,13 @@
   <!-- MAIN DASHBOARD (Bento Grid) -->
   <div class="dashboard-wrapper">
     <main class="bento-grid">
-      
+
       <!-- ========================================== -->
       <!-- COLUMN 1: LEFT (Flagship Project + About & GitHub) -->
       <!-- ========================================== -->
       <div class="bento-col-left">
-        
-        <!-- FLAGSHIP PROJECT CARD (Full Width of Left Column) -->
+
+        <!-- FLAGSHIP PROJECT CARD -->
         <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" data-project-index="0" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -145,10 +151,10 @@
           </div>
         </article>
 
-        <!-- Bottom-Left Split: Spacious Side-by-Side About Me (Left) & GitHub (Right) -->
+        <!-- Bottom-Left Split: About Me & GitHub Telemetry -->
         <div class="bento-split">
-          
-          <!-- About Me (Amber - Full Half Card) -->
+
+          <!-- About Me (Amber) -->
           <div id="about-card" class="bento-card theme-amber open-about-modal stretch-card clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -181,7 +187,7 @@
             </div>
           </div>
 
-          <!-- GitHub Telemetry (Red - Full Half Card) -->
+          <!-- GitHub Telemetry (Red) -->
           <div class="bento-card theme-red github-compact-card stretch-card">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -200,10 +206,10 @@
       </div>
 
       <!-- ========================================== -->
-      <!-- COLUMN 2: MIDDLE (Combined Daily Feed + Clean Video Live Feed) -->
+      <!-- COLUMN 2: MIDDLE (Combined Daily Feed + Live Feed) -->
       <!-- ========================================== -->
       <div class="bento-col-mid">
-        
+
         <!-- Combined Daily Feed: Grow & Tech -->
         <div id="daily-feed-card" class="bento-card theme-green sync-top-card swipe-surface">
           <div class="bento-header header-split daily-feed-header">
@@ -230,8 +236,8 @@
             </div>
           </a>
         </div>
-        
-        <!-- Live Feed (Amber - Synced to growroom_2.mp4) -->
+
+        <!-- Live Feed (Amber) -->
         <div id="growth" class="bento-card theme-amber stretch-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -252,11 +258,11 @@
       </div>
 
       <!-- ========================================== -->
-      <!-- COLUMN 3: RIGHT (Art Archive + Console Spotify Deck) -->
+      <!-- COLUMN 3: RIGHT (Art Archive + Spotify Deck) -->
       <!-- ========================================== -->
       <div class="bento-col-right">
-        
-        <!-- Art Archive (Purple - Top Right Showcase) -->
+
+        <!-- Art Archive (Purple) -->
         <div id="archives" class="bento-card theme-purple sync-top-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -280,8 +286,8 @@
             <div class="bento-desc clamp-2">Early 2000s 3D terrain &amp; digital landscape render archive. Tap to inspect full gallery.</div>
           </div>
         </div>
-        
-        <!-- Spotify Audio Deck (Mounted with Console Header) -->
+
+        <!-- Spotify Audio Deck -->
         <div id="audio-deck-card" class="bento-card theme-gray stretch-card spotify-card">
           <div class="bento-header header-split spotify-card-header">
             <div class="header-title-group">
@@ -310,7 +316,7 @@
     </main>
   </div>
 
-  <!-- BOTTOM STATUS BAR (LIVE BENCH READOUT) -->
+  <!-- BOTTOM STATUS BAR -->
   <div class="status-bar-wrapper">
     <footer class="system-footer">
       <span class="status-indicator-dot"></span>
@@ -319,7 +325,7 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- HUD MODALS (SYNCED THEMES & TYPOGRAPHY)    -->
+  <!-- HUD MODALS                                 -->
   <!-- ========================================== -->
 
   <!-- 1. ABOUT ME MODAL -->
@@ -356,7 +362,7 @@
     </div>
   </div>
 
-  <!-- 2. FEATURED PROJECT CASE STUDY MODAL (2 SCREENSHOTS) -->
+  <!-- 2. FEATURED PROJECT CASE STUDY MODAL -->
   <div id="featured-project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div id="project-modal-shell" class="hud-modal wide-modal theme-gray-modal modal-accent-red">
       <div class="modal-header">
