@@ -105,7 +105,7 @@
             </div>
           </div>
           
-          <div class="carousel-wrapper" id="project-carousel-touch">
+          <div class="carousel-wrapper swipe-surface" id="project-carousel-touch">
             <div class="project-stage">
               <div id="dynamic-project-images" class="project-images-track">
                 <!-- JS populates horizontal sliding project images here -->
@@ -185,17 +185,16 @@
       <div class="bento-col-mid">
         
         <!-- Combined Daily Feed: Grow & Tech -->
-        <div id="daily-feed-card" class="bento-card theme-green sync-top-card">
+        <div id="daily-feed-card" class="bento-card theme-green sync-top-card swipe-surface">
           <div class="bento-header header-split daily-feed-header">
             <div class="header-title-group">
               <span class="dot"></span>
               <span id="daily-feed-header-label" class="daily-header-label">GROW FEED</span>
             </div>
             <div class="header-controls-group">
-              <div class="feed-mode-pills" role="group" aria-label="Feed Category Filter">
-                <button type="button" class="feed-filter-btn active" data-feed-mode="all">ALL</button>
-                <button type="button" class="feed-filter-btn" data-feed-mode="grow">GROW</button>
-                <button type="button" class="feed-filter-btn" data-feed-mode="tech">TECH</button>
+              <div class="feed-mode-pills" role="group" aria-label="Feed Category Toggle">
+                <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
+                <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
               </div>
               <span class="hud-badge source-badge" id="daily-source-badge">EPIC GARDENING</span>
             </div>
@@ -225,7 +224,7 @@
               <span class="hud-badge">[ FULL VIEW ]</span>
             </div>
           </div>
-          <div class="card-media-wrap crt-viewport live-feed-stage" id="card-garden-stage">
+          <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
             <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="metadata"></video>
           </div>
         </div>
@@ -249,16 +248,16 @@
               <span class="hud-badge">[ FULL VIEW ]</span>
             </div>
           </div>
-          <div class="rss-img-wrap art-stage" id="art-card-touch">
+          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
             <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
-            <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Art Render" class="art-main-img">
+            <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
           </div>
           <div class="rss-text-wrap">
             <div class="art-caption-top">
               <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
               <span class="art-meta-tag">TERRAGEN / VUE</span>
             </div>
-            <div class="bento-desc clamp-2">Early 2000s 3D terrain &amp; digital landscape render archive. Click to inspect full gallery.</div>
+            <div class="bento-desc clamp-2">Early 2000s 3D terrain &amp; digital landscape render archive. Tap to inspect full gallery.</div>
           </div>
         </div>
         
@@ -351,9 +350,9 @@
         </div>
       </div>
       <div class="modal-body project-layout">
-        <div class="media-frame modal-carousel-frame" id="modal-project-touch">
+        <div class="media-frame modal-carousel-frame swipe-surface" id="modal-project-touch">
           <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous Project">&#10094;</button>
-          <img id="modal-project-img" src="images/VS_thumb1.png" alt="Project">
+          <img id="modal-project-img" src="images/VS_thumb1.png" alt="Technology & Innovation">
           <button type="button" class="modal-nav-btn next" id="modal-proj-next" aria-label="Next Project">&#10095;</button>
         </div>
         <div class="modal-text text-center modal-caption-block">
@@ -378,10 +377,10 @@
         </div>
       </div>
       <div class="modal-body project-layout">
-        <div class="media-frame modal-carousel-frame art-modal-stage" id="modal-art-touch">
+        <div class="media-frame modal-carousel-frame art-modal-stage swipe-surface" id="modal-art-touch">
           <button type="button" class="modal-nav-btn prev" id="modal-art-prev" aria-label="Previous Render">&#10094;</button>
           <img id="modal-art-backdrop" src="images/art/limestone-peak1.jpg" alt="" aria-hidden="true" class="art-backdrop-img">
-          <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Art Render" class="modal-art-foreground">
+          <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Limestone Peak 1" class="modal-art-foreground">
           <button type="button" class="modal-nav-btn next" id="modal-art-next" aria-label="Next Render">&#10095;</button>
         </div>
         <div class="modal-text text-center modal-caption-block">
@@ -406,7 +405,7 @@
         </div>
       </div>
       <div class="modal-body project-layout">
-        <div class="media-frame modal-carousel-frame crt-viewport live-feed-stage" id="modal-garden-stage">
+        <div class="media-frame modal-carousel-frame crt-viewport live-feed-stage swipe-surface" id="modal-garden-stage">
           <button type="button" class="modal-nav-btn prev" id="modal-garden-prev" aria-label="Previous Feed">&#10094;</button>
           <video id="modal-feed-video" class="live-feed-video" src="images/growroom_2.mp4" muted loop playsinline preload="none"></video>
           <button type="button" class="modal-nav-btn next" id="modal-garden-next" aria-label="Next Feed">&#10095;</button>

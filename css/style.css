@@ -74,6 +74,11 @@ body {
 ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.6); }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
 
+/* Smooth Horizontal Touch Swiping Without Blocking Vertical Page Scroll */
+.swipe-surface {
+  touch-action: pan-y;
+}
+
 /* Keyboard Focus Visibility */
 .clickable-card {
   cursor: pointer;
@@ -84,6 +89,7 @@ body {
 .nav-tool-btn:focus-visible,
 .feed-filter-btn:focus-visible,
 .carousel-footer-btn:focus-visible,
+.page-dot:focus-visible,
 .modal-nav-btn:focus-visible,
 .close-btn:focus-visible,
 .hud-link-badge:focus-visible,
@@ -607,14 +613,14 @@ body {
   font-weight: 700;
 }
 
-/* Interactive GROW / TECH Filter Pills in Daily Feed Card */
+/* Interactive GROW / TECH Toggle Pills in Daily Feed Card */
 .feed-mode-pills {
   display: inline-flex;
   align-items: center;
   background: rgba(8, 11, 16, 0.9);
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 5px;
-  padding: 1px;
+  padding: 2px;
   gap: 2px;
 }
 
@@ -623,9 +629,9 @@ body {
   border: none;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  padding: 2px 4px;
+  padding: 2px 6px;
   border-radius: 3px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -680,10 +686,21 @@ body {
   transform: translateY(-1px);
 }
 
+/* Inline-block keeps ellipsis on the right edge instead of clipping both sides */
 .source-badge {
-  max-width: 96px;
+  display: inline-block;
+  line-height: 20px;
+  text-align: center;
+  max-width: 118px;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (max-width: 300px) {
+  .source-badge {
+    max-width: 96px;
+  }
 }
 
 /* LOCKED MEDIA STAGES (Frameless with inner depth) */
@@ -699,13 +716,14 @@ body {
   box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7);
 }
 
-/* SMART ART THUMBNAIL STAGE (TOP RIGHT SHOWCASE) */
+/* UNCROP-LOCKED ART THUMBNAIL STAGE (TOP RIGHT SHOWCASE) */
 .art-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at center, rgba(177, 74, 238, 0.12), #040507 80%);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
 }
 
 .art-backdrop-img {
@@ -714,7 +732,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(16px) brightness(0.56) saturate(1.38);
+  filter: blur(16px) brightness(0.54) saturate(1.35);
   transform: scale(1.18);
   pointer-events: none;
   z-index: 1;
@@ -725,15 +743,11 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  z-index: 2;
-  transition: opacity 0.25s ease, transform 0.35s var(--ease-snappy);
-}
-
-.art-main-img.art-fit-contain {
   object-fit: contain;
   padding: 6px;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.85));
+  z-index: 2;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-snappy);
 }
 
 .art-caption-top {
@@ -1078,6 +1092,8 @@ body {
 .page-dot {
   width: 7px;
   height: 7px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
   background: rgba(148, 163, 184, 0.28);
   cursor: pointer;
@@ -1370,7 +1386,7 @@ body {
     transform: scale(1.04);
   }
 
-  #archives:hover .art-main-img:not(.art-fit-contain) {
+  #archives:hover .art-main-img {
     transform: scale(1.03);
   }
 
@@ -1794,8 +1810,22 @@ body {
   .bento-grid {
     grid-template-columns: 1fr 1fr;
   }
+
   .bento-col-left {
     grid-column: span 2;
+  }
+
+  /* Give side-by-side Daily Feed & Art Archive extra vertical room when wider on tablets */
+  .sync-top-card {
+    height: 334px;
+    min-height: 334px;
+    max-height: 334px;
+  }
+
+  .rss-img-wrap {
+    height: 158px;
+    min-height: 158px;
+    max-height: 158px;
   }
 }
 
@@ -1932,6 +1962,12 @@ body {
     height: auto;
     min-height: 308px;
     max-height: none;
+  }
+
+  .art-stage {
+    height: 190px;
+    min-height: 190px;
+    max-height: 190px;
   }
 
   .card-media-wrap {

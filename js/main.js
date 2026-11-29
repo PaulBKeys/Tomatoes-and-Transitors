@@ -200,9 +200,12 @@ document.addEventListener('DOMContentLoaded', () => {
       imgEl.setAttribute('data-index', idx);
       imagesTrack.appendChild(imgEl);
 
-      const dotEl = document.createElement('span');
+      const dotEl = document.createElement('button');
+      dotEl.type = 'button';
       dotEl.className = `page-dot ${activeClass}`;
       dotEl.setAttribute('data-index', idx);
+      dotEl.setAttribute('aria-label', `View slide ${idx + 1}: ${proj.title}`);
+      dotEl.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
       dotsContainer.appendChild(dotEl);
     });
   }
@@ -218,13 +221,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     slideImages.forEach((img, i) => img.classList.toggle('active', i === currentSlide));
-    navDots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    navDots.forEach((dot, i) => {
+      const isActive = i === currentSlide;
+      dot.classList.toggle('active', isActive);
+      dot.setAttribute('aria-pressed', String(isActive));
+    });
 
     const activeData = projectsData[currentSlide];
     if (cardProjTitle) cardProjTitle.textContent = activeData.title;
     if (cardProjDesc) cardProjDesc.textContent = activeData.desc;
 
-    if (modalProjImg) modalProjImg.src = activeData.img;
+    if (modalProjImg) {
+      modalProjImg.src = activeData.img;
+      modalProjImg.alt = activeData.title;
+    }
     if (modalProjTitle) modalProjTitle.textContent = `// ${activeData.title.toUpperCase()}`;
     if (modalProjHeading) modalProjHeading.textContent = activeData.title;
     if (modalProjDesc) modalProjDesc.textContent = activeData.desc;
@@ -264,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
   navDots.forEach(dot => {
     dot.addEventListener('click', (e) => {
       e.stopPropagation();
-      updateProjectSlide(parseInt(e.target.getAttribute('data-index'), 10));
+      updateProjectSlide(parseInt(e.currentTarget.getAttribute('data-index'), 10));
       resetProjectInterval();
     });
   });
@@ -413,19 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   bindCardKeyboard(archivesCard);
 
-  if (artCardThumb) {
-    artCardThumb.addEventListener('load', () => {
-      const w = artCardThumb.naturalWidth || 1;
-      const h = artCardThumb.naturalHeight || 1;
-      const ratio = w / h;
-      if (ratio > 1.72 || ratio < 1.12) {
-        artCardThumb.classList.add('art-fit-contain');
-      } else {
-        artCardThumb.classList.remove('art-fit-contain');
-      }
-    });
-  }
-
   const updateArtDisplay = (index, direction = null) => {
     currentArtIndex = (index + artFiles.length) % artFiles.length;
     const file = artFiles[currentArtIndex];
@@ -434,12 +431,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const countLabel = `${currentArtIndex + 1} / ${artFiles.length}`;
 
     if (artCardBackdrop) artCardBackdrop.src = fullPath;
-    if (artCardThumb) artCardThumb.src = fullPath;
+    if (artCardThumb) {
+      artCardThumb.src = fullPath;
+      artCardThumb.alt = cleanTitle;
+    }
     if (artCardTitle) artCardTitle.textContent = cleanTitle;
     if (cardArtCounter) cardArtCounter.textContent = countLabel;
 
     if (modalArtBackdrop) modalArtBackdrop.src = fullPath;
-    if (modalArtImg) modalArtImg.src = fullPath;
+    if (modalArtImg) {
+      modalArtImg.src = fullPath;
+      modalArtImg.alt = cleanTitle;
+    }
     if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
     if (modalArtDesc) modalArtDesc.textContent = `Early 2000s 3D landscape & digital render from the archives (${file}).`;
     if (modalArtCounter) modalArtCounter.textContent = countLabel;
@@ -713,7 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================
-  // 6. UNIFIED DAILY FEED (GROW & TECH WITH FILTER PILLS + SWIPE)
+  // 6. UNIFIED DAILY FEED (GROW / TECH SYNCED TOGGLE + SWIPE)
   // ==========================================
   const growFeedSources = [
     { name: "EPIC GARDENING", url: "https://www.epicgardening.com/feed/", category: "grow" },
@@ -925,14 +928,15 @@ document.addEventListener('DOMContentLoaded', () => {
       growFallbackPool[2],
       techFallbackPool[2]
     ];
-    let activeMode = 'all';
     let currentIndex = 0;
     let feedRenderTimer = null;
 
-    const getFilteredPool = () => {
-      if (activeMode === 'all') return masterPool;
-      const filtered = masterPool.filter(item => item.category === activeMode);
-      return filtered.length > 0 ? filtered : masterPool;
+    const syncFilterPills = (category) => {
+      filterBtns.forEach(btn => {
+        const isActive = btn.getAttribute('data-feed-mode') === category;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
     };
 
     const renderDailyItem = (item) => {
@@ -947,6 +951,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       cardEl.classList.toggle('theme-cyan', isTech);
       cardEl.classList.toggle('theme-green', !isTech);
+      syncFilterPills(item.category);
       if (headerLabelEl) {
         headerLabelEl.textContent = isTech ? 'TECH DECK' : 'GROW FEED';
       }
@@ -967,9 +972,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const stepFeed = (delta = 1) => {
-      const pool = getFilteredPool();
-      currentIndex = (currentIndex + delta + pool.length) % pool.length;
-      renderDailyItem(pool[currentIndex]);
+      if (masterPool.length === 0) return;
+      currentIndex = (currentIndex + delta + masterPool.length) % masterPool.length;
+      renderDailyItem(masterPool[currentIndex]);
+    };
+
+    const jumpToCategory = (category) => {
+      if (masterPool.length === 0) return;
+      for (let offset = 1; offset <= masterPool.length; offset++) {
+        const idx = (currentIndex + offset) % masterPool.length;
+        if (masterPool[idx].category === category) {
+          currentIndex = idx;
+          renderDailyItem(masterPool[currentIndex]);
+          return;
+        }
+      }
     };
 
     let dailyTimer = setInterval(() => stepFeed(1), DAILY_CYCLE_MS);
@@ -992,13 +1009,11 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeMode = btn.getAttribute('data-feed-mode') || 'all';
-        currentIndex = 0;
-        const pool = getFilteredPool();
-        renderDailyItem(pool[0]);
-        resetDailyTimer();
+        const targetCategory = btn.getAttribute('data-feed-mode');
+        if (targetCategory) {
+          jumpToCategory(targetCategory);
+          resetDailyTimer();
+        }
       });
     });
 
@@ -1009,7 +1024,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const cachedObj = JSON.parse(cachedRaw);
         if (cachedObj && Array.isArray(cachedObj.items) && cachedObj.items.length > 0) {
           masterPool = cachedObj.items;
-          renderDailyItem(getFilteredPool()[0]);
+          currentIndex = 0;
+          renderDailyItem(masterPool[0]);
           if (Date.now() - cachedObj.timestamp < 30 * 60 * 1000) {
             return;
           }
@@ -1017,7 +1033,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (e) {}
 
-    renderDailyItem(getFilteredPool()[0]);
+    renderDailyItem(masterPool[0]);
 
     const allSources = [...growFeedSources, ...techFeedSources];
     const fetchedLists = await Promise.all(
@@ -1046,9 +1062,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (interleaved.length > 0) {
+      const activeCategory = masterPool[currentIndex]?.category;
       masterPool = interleaved;
-      currentIndex = 0;
-      renderDailyItem(getFilteredPool()[0]);
+      const matchIdx = activeCategory
+        ? masterPool.findIndex(item => item.category === activeCategory)
+        : 0;
+      currentIndex = matchIdx >= 0 ? matchIdx : 0;
+      renderDailyItem(masterPool[currentIndex]);
       try {
         localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({
           timestamp: Date.now(),
