@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tomatoes & Transistors</title>
+  <title>Tomatoes &amp; Transistors</title>
+  <meta name="description" content="Tomatoes &amp; Transistors — The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
+  <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
+  <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and indoor horticulture.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tomatoesandtransistors.com/">
+  <meta property="og:image" content="https://tomatoesandtransistors.com/images/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1017' stroke='%23334155' stroke-width='3'/%3E%3Crect x='12' y='4' width='40' height='3' rx='1.5' fill='%23FF2A2A'/%3E%3Ctext x='18' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23FF2A2A'%3ET%3C/text%3E%3Ccircle cx='32' cy='35' r='4' fill='%2300E639'/%3E%3Ctext x='46' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23f4f7fb'%3ET%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,7 +19,7 @@
 </head>
 <body>
 
-  <!-- AMBIENT BACKGROUND GLOW -->
+  <!-- AMBIENT BACKGROUND GLOW & BENCH GRID -->
   <div class="ambient-glow"></div>
 
   <!-- HERO HEADER WRAPPER -->
@@ -86,7 +94,7 @@
       <div class="bento-col-left">
         
         <!-- Featured Projects Carousel (Red) -->
-        <div id="projects" class="bento-card theme-red bento-large open-project-modal" style="cursor: pointer;">
+        <div id="projects" class="bento-card theme-red bento-large open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Featured Projects gallery">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -121,7 +129,7 @@
         <div class="bento-split">
           
           <!-- About Me (Amber - Full Half Card) -->
-          <div id="about-card" class="bento-card theme-amber open-about-modal stretch-card" style="cursor: pointer;">
+          <div id="about-card" class="bento-card theme-amber open-about-modal stretch-card clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot"></span>
@@ -134,7 +142,7 @@
               <div class="about-top-row">
                 <img src="images/ABthumb.png" alt="Paul Keys" class="bento-avatar">
                 <div class="about-headline-group">
-                  <div class="bento-title" style="margin-bottom: 2px;">Paul Keys</div>
+                  <div class="bento-title title-tight">Paul Keys</div>
                   <div class="about-role-sub">CIS Student &bull; Builder</div>
                   <div class="about-mini-pills">
                     <span class="mini-pill">CIS @ DSCC</span>
@@ -143,7 +151,7 @@
                   </div>
                 </div>
               </div>
-              <div class="bento-desc clamp-3" style="font-size: 0.8rem;">
+              <div class="bento-desc clamp-3 about-bio-desc">
                 From soldering 1980s Sinclair ZX81 keyboards and spending 15 years as a diesel mechanic to full-time CIS studies, web development, and indoor horticulture.
               </div>
             </div>
@@ -176,7 +184,7 @@
       <!-- ========================================== -->
       <div class="bento-col-mid">
         
-        <!-- Combined Daily Feed: Grow & Tech (Valid HTML5 structure with inner link) -->
+        <!-- Combined Daily Feed: Grow & Tech -->
         <div id="daily-feed-card" class="bento-card theme-green sync-top-card">
           <div class="bento-header header-split daily-feed-header">
             <div class="header-title-group">
@@ -205,7 +213,7 @@
         </div>
         
         <!-- Live Feed (Amber - Synced to growroom_2.mp4) -->
-        <div id="growth" class="bento-card theme-amber stretch-card open-garden-modal" style="cursor: pointer;">
+        <div id="growth" class="bento-card theme-amber stretch-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
@@ -225,12 +233,12 @@
       </div>
 
       <!-- ========================================== -->
-      <!-- COLUMN 3: RIGHT (Art Archive + Full-Bleed Spotify Deck) -->
+      <!-- COLUMN 3: RIGHT (Art Archive + Console Spotify Deck) -->
       <!-- ========================================== -->
       <div class="bento-col-right">
         
         <!-- Art Archive (Purple - Top Right Showcase) -->
-        <div id="archives" class="bento-card theme-purple sync-top-card open-archive-modal" style="cursor: pointer;">
+        <div id="archives" class="bento-card theme-purple sync-top-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -247,27 +255,35 @@
           </div>
           <div class="rss-text-wrap">
             <div class="art-caption-top">
-              <div class="bento-title clamp-1" id="art-card-title" style="margin-bottom: 2px;">Limestone Peak 1</div>
+              <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
               <span class="art-meta-tag">TERRAGEN / VUE</span>
             </div>
             <div class="bento-desc clamp-2">Early 2000s 3D terrain &amp; digital landscape render archive. Click to inspect full gallery.</div>
           </div>
         </div>
         
-        <!-- Spotify Audio Deck (Full-Bleed Player Filling 100% of Card) -->
+        <!-- Spotify Audio Deck (Mounted with Console Header) -->
         <div id="audio-deck-card" class="bento-card theme-gray stretch-card spotify-card">
-          <iframe 
-            id="spotify-embed-iframe"
-            src="https://open.spotify.com/embed/playlist/02vLeYRWOdh9Nw9fRkVuyZ?utm_source=generator&theme=0" 
-            width="100%" 
-            height="100%" 
-            frameBorder="0" 
-            allowfullscreen="" 
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-            loading="lazy" 
-            title="Fave - Tomatoes & Transistors | Spotify"
-            class="spotify-iframe">
-          </iframe>
+          <div class="bento-header header-split spotify-card-header">
+            <div class="header-title-group">
+              <span class="dot audio-status-dot"></span>
+              <span>AUDIO DECK</span>
+            </div>
+            <div class="header-controls-group">
+              <span class="hud-badge audio-status-badge" id="audio-status-badge">STANDBY</span>
+            </div>
+          </div>
+          <div class="spotify-frame-wrap">
+            <iframe
+              id="spotify-embed-iframe"
+              src="https://open.spotify.com/embed/playlist/02vLeYRWOdh9Nw9fRkVuyZ?utm_source=generator&theme=0"
+              allowfullscreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title="Fave - Tomatoes & Transistors | Spotify"
+              class="spotify-iframe">
+            </iframe>
+          </div>
         </div>
 
       </div>
@@ -275,11 +291,11 @@
     </main>
   </div>
 
-  <!-- BOTTOM STATUS BAR (STEADY, CALM READOUT) -->
+  <!-- BOTTOM STATUS BAR (LIVE BENCH READOUT) -->
   <div class="status-bar-wrapper">
     <footer class="system-footer">
       <span class="status-indicator-dot"></span>
-      <span class="footer-meta">&gt; SYSTEM ARCHITECTURE VERIFIED // TOMATOES &amp; TRANSISTORS 2026</span>
+      <span class="footer-meta">&gt; BENCH ONLINE // COFFEE: NOMINAL // TOMATOES &amp; TRANSISTORS 2026<span class="terminal-cursor" aria-hidden="true"></span></span>
     </footer>
   </div>
 
@@ -293,7 +309,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-amber"></span>
-          <span class="title" id="about-modal-title" style="color: var(--accent-amber);">// ABOUT PAUL KEYS</span>
+          <span class="title modal-title-amber" id="about-modal-title">// ABOUT PAUL KEYS</span>
         </div>
         <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
       </div>
@@ -327,7 +343,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-red"></span>
-          <span class="title" id="modal-project-title" style="color: var(--accent-red);">// TECHNOLOGY &amp; INNOVATION</span>
+          <span class="title modal-title-red" id="modal-project-title">// TECHNOLOGY &amp; INNOVATION</span>
         </div>
         <div class="modal-header-controls">
           <span class="hud-badge" id="modal-project-counter">1 / 6</span>
@@ -354,7 +370,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-purple"></span>
-          <span class="title" id="art-modal-title" style="color: var(--accent-purple);">// DIGITAL ARCHIVES — 3D RENDERS</span>
+          <span class="title modal-title-purple" id="art-modal-title">// DIGITAL ARCHIVES — 3D RENDERS</span>
         </div>
         <div class="modal-header-controls">
           <span class="hud-badge" id="modal-art-counter">1 / 28</span>
@@ -382,7 +398,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-amber pulse-dot"></span>
-          <span class="title" id="modal-garden-title" style="color: var(--accent-amber);">// LIVE FEED TELEMETRY — NODE 01</span>
+          <span class="title modal-title-amber" id="modal-garden-title">// LIVE FEED TELEMETRY — NODE 01</span>
         </div>
         <div class="modal-header-controls">
           <span class="hud-badge hud-time" id="modal-garden-clock">00:00:00</span>

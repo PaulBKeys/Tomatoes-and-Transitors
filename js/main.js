@@ -1,9 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================
+  // 0. SHARED UTILITIES
+  // ==========================================
+  const escapeHtml = (str = '') => String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const bindCardKeyboard = (cardEl) => {
+    if (!cardEl) return;
+    cardEl.addEventListener('keydown', (e) => {
+      if (e.target !== cardEl) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cardEl.click();
+      }
+    });
+  };
+
+
+  // ==========================================
   // 1. UNIVERSAL MODAL & TOUCH SWIPE SYSTEM
   // ==========================================
   const activeModals = new Set();
+  let lastFocusedElement = null;
+  let lastGlobalSwipeAt = 0;
+
+  const isSwipeGuarded = () => Date.now() - lastGlobalSwipeAt < 350;
 
   const closeModal = (modal) => {
     if (!modal) return;
@@ -14,14 +40,23 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.dock-nav-link').forEach(l => {
         l.classList.toggle('active', l.getAttribute('data-target') === 'home');
       });
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+      }
     }
   };
 
   const openModal = (modal) => {
     if (!modal) return;
+    if (activeModals.size === 0) {
+      lastFocusedElement = document.activeElement;
+    }
     modal.style.display = 'flex';
     activeModals.add(modal);
     document.body.style.overflow = 'hidden';
+    const closeBtn = modal.querySelector('.close-btn');
+    if (closeBtn) closeBtn.focus();
   };
 
   const bindModalCloseEvents = (modal, customOnClose = null) => {
@@ -45,31 +80,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const attachTouchSwipe = (element, onSwipeLeft, onSwipeRight) => {
+  const attachTouchSwipe = (element, onSwipeLeft, onSwipeRight, ignoreSelector = null) => {
     if (!element) return;
     let startX = 0;
     let startY = 0;
+    let lastSwipeAt = 0;
+    let shouldIgnore = false;
 
     element.addEventListener('touchstart', (e) => {
       if (!e.touches || e.touches.length === 0) return;
+      shouldIgnore = Boolean(ignoreSelector && e.target.closest(ignoreSelector));
+      if (shouldIgnore) return;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
     }, { passive: true });
 
     element.addEventListener('touchend', (e) => {
-      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      if (shouldIgnore || !e.changedTouches || e.changedTouches.length === 0) {
+        shouldIgnore = false;
+        return;
+      }
       const diffX = e.changedTouches[0].clientX - startX;
       const diffY = e.changedTouches[0].clientY - startY;
 
       if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+        lastSwipeAt = Date.now();
+        lastGlobalSwipeAt = lastSwipeAt;
         if (diffX < 0 && onSwipeLeft) onSwipeLeft();
         if (diffX > 0 && onSwipeRight) onSwipeRight();
       }
     }, { passive: true });
+
+    // Suppress synthetic click immediately following a swipe so modals/links don't misfire
+    element.addEventListener('click', (e) => {
+      if (Date.now() - lastSwipeAt < 350) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
   };
 
   // About Me Modal
   const aboutModal = document.getElementById('about-me-modal');
+  const aboutCard = document.getElementById('about-card');
+  bindCardKeyboard(aboutCard);
+
   document.querySelectorAll('.open-about-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -128,6 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalProjDesc = document.getElementById('modal-project-desc');
   const modalProjTitle = document.getElementById('modal-project-title');
   const modalProjCounter = document.getElementById('modal-project-counter');
+
+  bindCardKeyboard(projectsCard);
 
   let currentSlide = 0;
 
@@ -241,6 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.open-project-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
       if (
+        isSwipeGuarded() ||
         e.target.closest('.carousel-footer-nav') ||
         e.target.classList.contains('page-dot') ||
         e.target.classList.contains('carousel-footer-btn')
@@ -295,6 +353,22 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const ART_CYCLE_MS = 14000;
+  const artAnimTimers = new WeakMap();
+
+  const triggerArtSwipe = (el, direction) => {
+    if (!el || !direction) return;
+    const prevTimer = artAnimTimers.get(el);
+    if (prevTimer) clearTimeout(prevTimer);
+
+    const animClass = direction === 'prev' ? 'art-swipe-prev' : 'art-swipe-next';
+    el.classList.remove('art-swipe-next', 'art-swipe-prev');
+    void el.offsetWidth;
+    el.classList.add(animClass);
+
+    artAnimTimers.set(el, setTimeout(() => {
+      el.classList.remove('art-swipe-next', 'art-swipe-prev');
+    }, 220));
+  };
 
   const formatArtTitle = (filename) => {
     const customNames = {
@@ -307,7 +381,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "close1.jpg": "Close 1",
       "cross3.gif": "Cross 3",
       "evel2.jpg": "Evel 2",
-      "seal2.jpg": "Seal 2"
+      "seal2.jpg": "Seal 2",
+      "limestone-peak1.jpg": "Limestone Peak 1"
     };
     if (customNames[filename]) return customNames[filename];
 
@@ -316,6 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/\.(jpg|jpeg|png|gif)$/i, '')
       .replace(/__/g, "'")
       .replace(/[_-]+/g, ' ')
+      .replace(/([a-z])(\d)/gi, '$1 $2')
       .trim();
     return raw.replace(/(^|\s)\w/g, c => c.toUpperCase());
   };
@@ -335,6 +411,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalArtDesc = document.getElementById('modal-art-desc');
   const modalArtCounter = document.getElementById('modal-art-counter');
 
+  bindCardKeyboard(archivesCard);
+
   if (artCardThumb) {
     artCardThumb.addEventListener('load', () => {
       const w = artCardThumb.naturalWidth || 1;
@@ -348,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const updateArtDisplay = (index) => {
+  const updateArtDisplay = (index, direction = null) => {
     currentArtIndex = (index + artFiles.length) % artFiles.length;
     const file = artFiles[currentArtIndex];
     const cleanTitle = formatArtTitle(file);
@@ -365,6 +443,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
     if (modalArtDesc) modalArtDesc.textContent = `Early 2000s 3D landscape & digital render from the archives (${file}).`;
     if (modalArtCounter) modalArtCounter.textContent = countLabel;
+
+    if (direction) {
+      triggerArtSwipe(artCardThumb, direction);
+      if (activeModals.has(artModal)) {
+        triggerArtSwipe(modalArtImg, direction);
+      }
+    }
   };
 
   updateArtDisplay(currentArtIndex);
@@ -384,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.open-archive-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
+      if (isSwipeGuarded()) return;
       e.preventDefault();
       clearInterval(artInterval);
       updateArtDisplay(currentArtIndex);
@@ -401,25 +487,25 @@ document.addEventListener('DOMContentLoaded', () => {
   if (modalArtPrev) {
     modalArtPrev.addEventListener('click', (e) => {
       e.stopPropagation();
-      updateArtDisplay(currentArtIndex - 1);
+      updateArtDisplay(currentArtIndex - 1, 'prev');
     });
   }
   if (modalArtNext) {
     modalArtNext.addEventListener('click', (e) => {
       e.stopPropagation();
-      updateArtDisplay(currentArtIndex + 1);
+      updateArtDisplay(currentArtIndex + 1, 'next');
     });
   }
 
   attachTouchSwipe(
     document.getElementById('art-card-touch'),
-    () => { updateArtDisplay(currentArtIndex + 1); resetArtInterval(); },
-    () => { updateArtDisplay(currentArtIndex - 1); resetArtInterval(); }
+    () => { updateArtDisplay(currentArtIndex + 1, 'next'); resetArtInterval(); },
+    () => { updateArtDisplay(currentArtIndex - 1, 'prev'); resetArtInterval(); }
   );
   attachTouchSwipe(
     document.getElementById('modal-art-touch'),
-    () => updateArtDisplay(currentArtIndex + 1),
-    () => updateArtDisplay(currentArtIndex - 1)
+    () => updateArtDisplay(currentArtIndex + 1, 'next'),
+    () => updateArtDisplay(currentArtIndex - 1, 'prev')
   );
 
 
@@ -473,6 +559,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalGardenHeading = document.getElementById('modal-garden-heading');
   const modalGardenDesc = document.getElementById('modal-garden-desc');
   const modalGardenClock = document.getElementById('modal-garden-clock');
+
+  bindCardKeyboard(growthCard);
 
   const triggerCRTGlitch = (stageEl) => {
     if (!stageEl) return;
@@ -549,6 +637,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.open-garden-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
+      if (isSwipeGuarded()) return;
       e.preventDefault();
       clearInterval(gardenInterval);
       const feed = gardenFeeds[currentGardenIndex];
@@ -613,18 +702,18 @@ document.addEventListener('DOMContentLoaded', () => {
       resetGardenInterval();
     } else if (e.key === 'ArrowLeft') {
       if (activeModals.has(projectModal)) updateProjectSlide(currentSlide - 1);
-      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex - 1);
+      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex - 1, 'prev');
       if (activeModals.has(gardenModal)) updateGardenFeed(currentGardenIndex - 1, true);
     } else if (e.key === 'ArrowRight') {
       if (activeModals.has(projectModal)) updateProjectSlide(currentSlide + 1);
-      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex + 1);
+      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex + 1, 'next');
       if (activeModals.has(gardenModal)) updateGardenFeed(currentGardenIndex + 1, true);
     }
   });
 
 
   // ==========================================
-  // 6. UNIFIED DAILY FEED (GROW & TECH WITH FILTER PILLS)
+  // 6. UNIFIED DAILY FEED (GROW & TECH WITH FILTER PILLS + SWIPE)
   // ==========================================
   const growFeedSources = [
     { name: "EPIC GARDENING", url: "https://www.epicgardening.com/feed/", category: "grow" },
@@ -700,8 +789,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!html) return "";
     const temp = document.createElement('div');
     temp.innerHTML = html;
-    const text = (temp.textContent || temp.innerText || "").replace(/\s+/g, ' ').trim();
-    return text.length > 130 ? `${text.substring(0, 130)}...` : text;
+    let text = (temp.textContent || temp.innerText || "").replace(/\s+/g, ' ').trim();
+
+    // Trim common WordPress / Yoast RSS boilerplate before truncating
+    text = text
+      .replace(/\s*The post\s+.+?\s+(?:appeared first|first appeared)\s+on\s+[^.]+\.?/gi, '')
+      .replace(/^The post\s+.+?\s+(?:is by|by)\s+[^.]+\.\s*/i, '')
+      .replace(/\s*(?:Continue reading|Read more)\s*(?:\.{0,3}|…)?$/i, '')
+      .trim();
+
+    return text.length > 130 ? `${text.substring(0, 130).trimEnd()}...` : text;
   };
 
   const extractImageFromHtml = (html) => {
@@ -807,6 +904,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const initUnifiedDailyFeed = async () => {
     const DAILY_CYCLE_MS = 15000;
+    const FEED_CACHE_KEY = 'tt_unified_daily_pool_v2';
     const cardEl = document.getElementById('daily-feed-card') || document.getElementById('daily-feed-link');
     const linkEl = document.getElementById('daily-feed-link');
     const headerLabelEl = document.getElementById('daily-feed-header-label');
@@ -829,6 +927,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
     let activeMode = 'all';
     let currentIndex = 0;
+    let feedRenderTimer = null;
 
     const getFilteredPool = () => {
       if (activeMode === 'all') return masterPool;
@@ -838,6 +937,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderDailyItem = (item) => {
       if (!item) return;
+      if (feedRenderTimer) {
+        clearTimeout(feedRenderTimer);
+        feedRenderTimer = null;
+      }
+
       const isTech = item.category === 'tech';
       const defaultFallback = isTech ? 'images/server2.png' : 'images/livinggarden.png';
 
@@ -849,7 +953,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (textWrapEl) textWrapEl.classList.add('feed-fade-transition');
 
-      setTimeout(() => {
+      feedRenderTimer = setTimeout(() => {
         if (badgeEl) badgeEl.textContent = item.source;
         titleEl.textContent = item.title;
         if (descEl) descEl.textContent = item.desc;
@@ -858,23 +962,31 @@ document.addEventListener('DOMContentLoaded', () => {
         applyFeedThumbnail(imgEl, item.img, defaultFallback);
 
         if (textWrapEl) textWrapEl.classList.remove('feed-fade-transition');
+        feedRenderTimer = null;
       }, 160);
     };
 
-    const stepFeed = () => {
+    const stepFeed = (delta = 1) => {
       const pool = getFilteredPool();
-      currentIndex = (currentIndex + 1) % pool.length;
+      currentIndex = (currentIndex + delta + pool.length) % pool.length;
       renderDailyItem(pool[currentIndex]);
     };
 
-    let dailyTimer = setInterval(stepFeed, DAILY_CYCLE_MS);
+    let dailyTimer = setInterval(() => stepFeed(1), DAILY_CYCLE_MS);
     const resetDailyTimer = () => {
       clearInterval(dailyTimer);
-      dailyTimer = setInterval(stepFeed, DAILY_CYCLE_MS);
+      dailyTimer = setInterval(() => stepFeed(1), DAILY_CYCLE_MS);
     };
 
     cardEl.addEventListener('mouseenter', () => clearInterval(dailyTimer));
     cardEl.addEventListener('mouseleave', resetDailyTimer);
+
+    attachTouchSwipe(
+      cardEl,
+      () => { stepFeed(1); resetDailyTimer(); },
+      () => { stepFeed(-1); resetDailyTimer(); },
+      '.feed-mode-pills'
+    );
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -892,7 +1004,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load cached pool if fresh
     try {
-      const cachedRaw = localStorage.getItem('tt_unified_daily_pool_v1');
+      const cachedRaw = localStorage.getItem(FEED_CACHE_KEY);
       if (cachedRaw) {
         const cachedObj = JSON.parse(cachedRaw);
         if (cachedObj && Array.isArray(cachedObj.items) && cachedObj.items.length > 0) {
@@ -938,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', () => {
       currentIndex = 0;
       renderDailyItem(getFilteredPool()[0]);
       try {
-        localStorage.setItem('tt_unified_daily_pool_v1', JSON.stringify({
+        localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({
           timestamp: Date.now(),
           items: interleaved
         }));
@@ -950,17 +1062,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================
-  // 7. EXPANDED GITHUB TELEMETRY (RECENT COMMITS + LANGUAGE BAR)
+  // 7. EXPANDED GITHUB TELEMETRY (3 COMMITS + 30-MIN CACHE + ESCAPED HTML)
   // ==========================================
+  const GH_REPO_URL = 'https://github.com/PaulBKeys/Tomatoes-and-Transitors';
+  const GH_API_BASE = 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors';
+  const GH_CACHE_KEY = 'tt_github_telemetry_v3';
+  const GH_CACHE_TTL_MS = 30 * 60 * 1000;
   const defaultLangSplit = { html: 26, css: 43, js: 31 };
 
   const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
-    const commitsHtml = commitsList.slice(0, 2).map(c => `
-      <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="github-commit-link" title="View commit on GitHub: ${c.msg}">
-        <span style="color: #00D2FF;">${c.dateStr}</span> <span style="color: #FF2A2A;">#${c.hash}</span>
-        <span class="github-commit-msg">${c.msg}</span>
-      </a>
-    `).join('');
+    const commitsHtml = commitsList.slice(0, 3).map(c => {
+      const safeUrl = escapeHtml(c.url || GH_REPO_URL);
+      const safeDate = escapeHtml(c.dateStr);
+      const safeHash = escapeHtml(c.hash);
+      const safeMsg = escapeHtml(c.msg);
+      return `
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="github-commit-link" title="View commit on GitHub: ${safeMsg}">
+          <span class="gh-commit-date">${safeDate}</span> <span class="gh-commit-hash">#${safeHash}</span>
+          <span class="github-commit-msg">${safeMsg}</span>
+        </a>
+      `;
+    }).join('');
 
     container.innerHTML = `
       <div class="gh-commits-list">
@@ -988,78 +1110,91 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('github-feed-content');
     if (!container) return;
 
-    let langSplit = { ...defaultLangSplit };
+    let cachedData = null;
     try {
-      const cachedLangs = localStorage.getItem('tt_repo_langs');
-      if (cachedLangs) langSplit = JSON.parse(cachedLangs);
-    } catch (e) {}
-
-    const repoBases = [
-      'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
-      'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transistors'
-    ];
-
-    for (const base of repoBases) {
-      try {
-        const [commitsRes, langsRes] = await Promise.all([
-          fetch(`${base}/commits`),
-          fetch(`${base}/languages`)
-        ]);
-
-        if (langsRes.ok) {
-          const langBytes = await langsRes.json();
-          const hBytes = langBytes.HTML || 0;
-          const cBytes = langBytes.CSS || 0;
-          const jBytes = langBytes.JavaScript || 0;
-          const total = hBytes + cBytes + jBytes;
-          if (total > 0) {
-            const htmlPct = Math.max(5, Math.round((hBytes / total) * 100));
-            const cssPct = Math.max(5, Math.round((cBytes / total) * 100));
-            const jsPct = Math.max(5, 100 - htmlPct - cssPct);
-            langSplit = { html: htmlPct, css: cssPct, js: jsPct };
-            localStorage.setItem('tt_repo_langs', JSON.stringify(langSplit));
+      const cachedRaw = localStorage.getItem(GH_CACHE_KEY);
+      if (cachedRaw) {
+        cachedData = JSON.parse(cachedRaw);
+        if (cachedData && Array.isArray(cachedData.commits) && cachedData.commits.length > 0) {
+          renderGitHubTelemetry(container, cachedData.commits, cachedData.langSplit || defaultLangSplit);
+          if (Date.now() - cachedData.timestamp < GH_CACHE_TTL_MS) {
+            return;
           }
         }
+      }
+    } catch (e) {}
 
-        if (!commitsRes.ok) continue;
+    let langSplit = (cachedData && cachedData.langSplit) ? { ...cachedData.langSplit } : { ...defaultLangSplit };
+
+    try {
+      const [commitsRes, langsRes] = await Promise.all([
+        fetch(`${GH_API_BASE}/commits?per_page=3`),
+        fetch(`${GH_API_BASE}/languages`)
+      ]);
+
+      if (langsRes.ok) {
+        const langBytes = await langsRes.json();
+        const hBytes = langBytes.HTML || 0;
+        const cBytes = langBytes.CSS || 0;
+        const jBytes = langBytes.JavaScript || 0;
+        const total = hBytes + cBytes + jBytes;
+        if (total > 0) {
+          const htmlPct = Math.max(5, Math.round((hBytes / total) * 100));
+          const cssPct = Math.max(5, Math.round((cBytes / total) * 100));
+          const jsPct = Math.max(5, 100 - htmlPct - cssPct);
+          langSplit = { html: htmlPct, css: cssPct, js: jsPct };
+        }
+      }
+
+      if (commitsRes.ok) {
         const commits = await commitsRes.json();
-        if (!Array.isArray(commits) || commits.length === 0) continue;
+        if (Array.isArray(commits) && commits.length > 0) {
+          const formattedCommits = commits.slice(0, 3).map(c => {
+            const hash = c.sha.substring(0, 7);
+            const d = new Date(c.commit.author.date);
+            const dateStr = `[${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}]`;
+            const msg = c.commit.message.split('\n')[0];
+            const url = c.html_url || GH_REPO_URL;
+            return { hash, dateStr, msg, url };
+          });
 
-        const formattedCommits = commits.slice(0, 2).map(c => {
-          const hash = c.sha.substring(0, 7);
-          const d = new Date(c.commit.author.date);
-          const dateStr = `[${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}]`;
-          const msg = c.commit.message.split('\n')[0];
-          const url = c.html_url || 'https://github.com/PaulBKeys/Tomatoes-and-Transitors';
-          return { hash, dateStr, msg, url };
-        });
+          try {
+            localStorage.setItem(GH_CACHE_KEY, JSON.stringify({
+              timestamp: Date.now(),
+              commits: formattedCommits,
+              langSplit
+            }));
+          } catch (e) {}
 
-        localStorage.setItem('tt_latest_commits_v2', JSON.stringify(formattedCommits));
-        renderGitHubTelemetry(container, formattedCommits, langSplit);
-        return;
-      } catch (err) {}
-    }
+          renderGitHubTelemetry(container, formattedCommits, langSplit);
+          return;
+        }
+      }
+    } catch (err) {}
 
-    const cached = localStorage.getItem('tt_latest_commits_v2');
-    if (cached) {
-      try {
-        renderGitHubTelemetry(container, JSON.parse(cached), langSplit);
-        return;
-      } catch (e) {}
+    if (cachedData && Array.isArray(cachedData.commits) && cachedData.commits.length > 0) {
+      renderGitHubTelemetry(container, cachedData.commits, langSplit);
+      return;
     }
 
     renderGitHubTelemetry(container, [
       {
+        dateStr: '[2026-10-17]',
+        hash: 'b45718c',
+        msg: 'Change_V9: Layout & telemetry updates',
+        url: GH_REPO_URL
+      },
+      {
         dateStr: '[2026-10-16]',
         hash: '757754e',
         msg: 'Change_V8: Live video feeds & Bento polish',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+        url: GH_REPO_URL
       },
       {
         dateStr: '[2026-10-16]',
         hash: 'fff7f2e',
         msg: 'Change_V7: Unified telemetry & layout refinements',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+        url: GH_REPO_URL
       }
     ], langSplit);
   };
@@ -1068,16 +1203,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================
-  // 8. SPOTIFY PLAYBACK BORDER GLOW LISTENER
+  // 8. SPOTIFY PLAYBACK BORDER GLOW & HEADER STATUS LISTENER
   // ==========================================
   const audioDeckCard = document.getElementById('audio-deck-card');
+  const audioStatusBadge = document.getElementById('audio-status-badge');
 
   window.addEventListener('message', (e) => {
     if (!e.origin || !e.origin.includes('spotify.com')) return;
     try {
       const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
       if (data && data.type === 'playback_update' && data.payload && audioDeckCard) {
-        audioDeckCard.classList.toggle('audio-playing', !data.payload.isPaused);
+        const isPlaying = !data.payload.isPaused;
+        audioDeckCard.classList.toggle('audio-playing', isPlaying);
+        if (audioStatusBadge) {
+          audioStatusBadge.textContent = isPlaying ? 'PLAYING' : 'STANDBY';
+        }
       }
     } catch (err) {}
   });
