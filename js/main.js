@@ -1,25 +1,21 @@
 /* ==================================================
-   TOMATOES & TRANSISTORS — SITE CONFIG (EDIT HERE)
-   All editable content, feeds, files, and timers live
-   at the top so you rarely need to touch the engine below.
+   TOMATOES & TRANSISTORS — SITE CONFIGURATION
    ================================================== */
 const SITE_CONFIG = {
-  // Rotation & cache timers (in milliseconds)
   timings: {
+    projectCycleMs: 11000,
     artCycleMs: 14000,
     gardenCycleMs: 8000,
     dailyFeedCycleMs: 15000,
     cacheTtlMs: 30 * 60 * 1000
   },
 
-  // Storage keys
   storageKeys: {
     theme: 'tt_site_theme_v1',
     dailyFeed: 'tt_unified_daily_pool_v2',
     github: 'tt_github_telemetry_v3'
   },
 
-  // GitHub repository telemetry settings
   github: {
     repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
     apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
@@ -46,32 +42,33 @@ const SITE_CONFIG = {
     ]
   },
 
-  // Featured Project modal carousel slides
   projects: [
     {
+      tag: 'VS CODE // MAIN.JS',
       title: 'Tomatoes & Transistors — VS Code Architecture (main.js)',
-      desc: 'Built 100% dependency-free in vanilla JavaScript to master core DOM manipulation, asynchronous API telemetry, modal state management, and media synchronization.',
+      desc: 'Written in plain vanilla JavaScript with zero external dependencies—handling live API telemetry, modal controls, touch swipes, and media syncing from scratch.',
       pills: ['HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Git & GitHub Pages', 'Custom DNS'],
-      notes: 'Debugging Workflow: Managed locally in VS Code with Git version control, systematic DevTools inspection, and try/catch fallback states for live API calls.',
+      notes: 'Workflow: Developed locally in VS Code with Git branching, Chrome DevTools debugging, and cached fallback states so cards stay online even when external feeds stall.',
       img: 'images/VS_Dual.png'
     },
     {
+      tag: 'DUAL MONITOR // LIVE DEV',
       title: 'Tomatoes & Transistors — Dual-Monitor Live Development',
-      desc: 'Real-time side-by-side layout engineering and responsive debugging across the rendered bento dashboard and VS Code source files.',
+      desc: 'Side-by-side layout work across the live bento dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
       pills: ['VS Code', 'Chrome DevTools', 'Responsive CSS Grid', 'Git Workflow', 'Live Server'],
-      notes: 'Architecture: Iterated across desktop, tablet, and mobile breakpoints using container queries, fluid CSS Grid tracks, and lightweight HTML5 video feeds.',
+      notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
       img: 'images/Site_VS_Dual.png'
     },
     {
+      tag: 'GITHUB // REPOSITORY',
       title: 'Tomatoes & Transistors — GitHub Repository & Deployment',
-      desc: 'Public source repository tracking 50+ iterative commits across the HTML, CSS, and JavaScript codebase, powering both the live site and the dashboard\'s REST API telemetry.',
+      desc: 'Public repository tracking 50+ commits across HTML, CSS, and JS—powering both the hosted site and the live commit telemetry card on the dashboard.',
       pills: ['Git & GitHub', 'GitHub Pages', 'Custom CNAME / DNS', 'Version Control', 'README Documentation'],
-      notes: 'Deployment Pipeline: Automated static hosting directly from the main branch with custom domain routing via CNAME and live language/commit telemetry exposed to the frontend.',
+      notes: 'Deployment: Static hosting straight off the main branch via GitHub Pages with custom CNAME DNS routing and live repo stats pulled through the REST API.',
       img: 'images/Github_thumb.png'
     }
   ],
 
-  // Art Archive categories (automatically updates card pill, caption, and modal)
   artCategories: {
     landscape: {
       tag: 'TERRAGEN + PS',
@@ -90,7 +87,6 @@ const SITE_CONFIG = {
     }
   },
 
-  // Art Archive entries (28 verified pieces — type: 'landscape', 'sig', or 'fractal')
   artItems: [
     { file: 'angry.jpg', type: 'sig', title: 'Angry' },
     { file: 'bell.jpg', type: 'sig', title: 'Ma Bell' },
@@ -120,10 +116,8 @@ const SITE_CONFIG = {
     { file: 'Valerai_by_ashtreyhead.jpg', type: 'landscape', title: 'Valerai' },
     { file: 'wally.jpg', type: 'sig', title: 'Wal-Mart' },
     { file: 'Xaivier_by_ashtreyhead.jpg', type: 'landscape', title: 'Xaivier' }
-    // { file: 'url.gif', type: 'sig', title: 'Can — Userbar' } // uncomment if saved in images/art/
   ],
 
-  // Live Feed looping videos
   gardenFeeds: [
     {
       num: '01',
@@ -155,7 +149,6 @@ const SITE_CONFIG = {
     }
   ],
 
-  // RSS Feed sources & offline fallbacks
   growFeedSources: [
     { name: 'EPIC GARDENING', url: 'https://www.epicgardening.com/feed/', category: 'grow' },
     { name: 'HOMESTEAD & CHILL', url: 'https://homesteadandchill.com/feed/', category: 'grow' },
@@ -229,7 +222,7 @@ const SITE_CONFIG = {
 
 
 /* ==================================================
-   DASHBOARD ENGINE (RARELY NEEDS EDITING)
+   DASHBOARD ENGINE
    ================================================== */
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -268,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.display = 'none';
     activeModals.delete(modal);
     if (activeModals.size === 0) {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
       document.querySelectorAll('.dock-nav-link').forEach(l => {
         l.classList.toggle('active', l.getAttribute('data-target') === 'home');
       });
@@ -365,10 +358,14 @@ document.addEventListener('DOMContentLoaded', () => {
   bindModalCloseEvents(aboutModal);
 
   // ==========================================
-  // 2. FLAGSHIP PROJECT CASE STUDY MODAL
+  // 2. FLAGSHIP PROJECT CARD CYCLING & MODAL
   // ==========================================
   const projectsData = SITE_CONFIG.projects;
+  const PROJECT_CYCLE_MS = SITE_CONFIG.timings.projectCycleMs;
   const projectsCard = document.getElementById('projects');
+  const flagshipPreviewImg = document.getElementById('flagship-preview-img');
+  const flagshipPreviewTag = document.getElementById('flagship-preview-tag');
+
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
   const modalProjHeading = document.getElementById('modal-project-heading');
@@ -378,8 +375,67 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalProjTitle = document.getElementById('modal-project-title');
   const modalProjCounter = document.getElementById('modal-project-counter');
 
+  let currentPreviewIndex = 0;
   let currentSlide = 0;
+  let projectFadeTimer = null;
+
   bindCardKeyboard(projectsCard);
+
+  // Preload project screenshots for seamless card crossfades
+  projectsData.forEach(item => {
+    const preloadImg = new Image();
+    preloadImg.src = item.img;
+  });
+
+  const updateProjectCardPreview = (index, animate = true) => {
+    currentPreviewIndex = (index + projectsData.length) % projectsData.length;
+    const shot = projectsData[currentPreviewIndex];
+
+    if (!flagshipPreviewImg) return;
+    if (projectFadeTimer) {
+      clearTimeout(projectFadeTimer);
+      projectFadeTimer = null;
+    }
+
+    const applyShot = () => {
+      flagshipPreviewImg.src = shot.img;
+      flagshipPreviewImg.alt = shot.title;
+      if (flagshipPreviewTag) flagshipPreviewTag.textContent = shot.tag;
+    };
+
+    if (!animate) {
+      flagshipPreviewImg.classList.remove('is-fading');
+      applyShot();
+      return;
+    }
+
+    flagshipPreviewImg.classList.add('is-fading');
+    projectFadeTimer = setTimeout(() => {
+      applyShot();
+      requestAnimationFrame(() => {
+        flagshipPreviewImg.classList.remove('is-fading');
+      });
+      projectFadeTimer = null;
+    }, 240);
+  };
+
+  let projectInterval = setInterval(() => {
+    updateProjectCardPreview(currentPreviewIndex + 1, true);
+  }, PROJECT_CYCLE_MS);
+
+  const resetProjectInterval = () => {
+    clearInterval(projectInterval);
+    projectInterval = setInterval(() => {
+      updateProjectCardPreview(currentPreviewIndex + 1, true);
+    }, PROJECT_CYCLE_MS);
+  };
+
+  if (projectsCard) {
+    projectsCard.addEventListener('mouseenter', () => clearInterval(projectInterval));
+    projectsCard.addEventListener('mouseleave', () => {
+      if (!activeModals.has(projectModal)) resetProjectInterval();
+    });
+  }
 
   const updateProjectSlide = (index) => {
     currentSlide = (index + projectsData.length) % projectsData.length;
@@ -427,14 +483,19 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       if (isSwipeGuarded()) return;
       e.preventDefault();
+      clearInterval(projectInterval);
       const idxAttr = btn.getAttribute('data-project-index');
-      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : 0;
-      updateProjectSlide(Number.isNaN(targetIdx) ? 0 : targetIdx);
+      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : currentPreviewIndex;
+      updateProjectSlide(Number.isNaN(targetIdx) ? currentPreviewIndex : targetIdx);
       openModal(projectModal);
     });
   });
 
-  bindModalCloseEvents(projectModal);
+  bindModalCloseEvents(projectModal, () => {
+    closeModal(projectModal);
+    updateProjectCardPreview(currentSlide, false);
+    resetProjectInterval();
+  });
 
   // ==========================================
   // 3. DIGITAL ARCHIVES / ART GALLERY
@@ -475,8 +536,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const artCardThumb = document.getElementById('art-card-thumb');
   const artCardBackdrop = document.getElementById('art-card-backdrop');
   const artCardTitle = document.getElementById('art-card-title');
-  const artCardTag = document.getElementById('art-card-tag') || archivesCard?.querySelector('.art-meta-tag');
-  const artCardDesc = document.getElementById('art-card-desc') || archivesCard?.querySelector('.bento-desc');
+  const artCardTag = document.getElementById('art-card-tag');
+  const artCardDesc = document.getElementById('art-card-desc');
   const cardArtCounter = document.getElementById('card-art-counter');
 
   const artModal = document.getElementById('digital-archives-modal');
@@ -732,10 +793,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeModals.size === 0) return;
 
     if (e.key === 'Escape') {
+      const wasProjectOpen = activeModals.has(projectModal);
       if (activeModals.has(gardenModal) && modalFeedVideo) {
         modalFeedVideo.pause();
       }
       Array.from(activeModals).forEach(modal => closeModal(modal));
+      if (wasProjectOpen) {
+        updateProjectCardPreview(currentSlide, false);
+        resetProjectInterval();
+      }
       resetArtInterval();
       resetGardenInterval();
     } else if (e.key === 'ArrowLeft') {
@@ -906,7 +972,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
-    const renderDailyItem = (item) => {
+    const renderDailyItem = (item, immediate = false) => {
       if (!item) return;
       if (feedRenderTimer) {
         clearTimeout(feedRenderTimer);
@@ -923,16 +989,25 @@ document.addEventListener('DOMContentLoaded', () => {
         headerLabelEl.textContent = isTech ? 'TECH DECK' : 'GROW FEED';
       }
 
-      if (textWrapEl) textWrapEl.classList.add('feed-fade-transition');
-
-      feedRenderTimer = setTimeout(() => {
+      const applyContent = () => {
         if (badgeEl) badgeEl.textContent = item.source;
         titleEl.textContent = item.title;
         if (descEl) descEl.textContent = item.desc;
         linkEl.href = item.link;
         linkEl.title = `[${item.source}] ${item.title}`;
         applyFeedThumbnail(imgEl, item.img, defaultFallback);
+      };
 
+      if (immediate) {
+        if (textWrapEl) textWrapEl.classList.remove('feed-fade-transition');
+        applyContent();
+        return;
+      }
+
+      if (textWrapEl) textWrapEl.classList.add('feed-fade-transition');
+
+      feedRenderTimer = setTimeout(() => {
+        applyContent();
         if (textWrapEl) textWrapEl.classList.remove('feed-fade-transition');
         feedRenderTimer = null;
       }, 160);
@@ -984,6 +1059,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    let didInitialRender = false;
     try {
       const cachedRaw = localStorage.getItem(FEED_CACHE_KEY);
       if (cachedRaw) {
@@ -991,7 +1067,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cachedObj && Array.isArray(cachedObj.items) && cachedObj.items.length > 0) {
           masterPool = cachedObj.items;
           currentIndex = 0;
-          renderDailyItem(masterPool[0]);
+          renderDailyItem(masterPool[0], true);
+          didInitialRender = true;
           if (Date.now() - cachedObj.timestamp < CACHE_TTL_MS) {
             return;
           }
@@ -999,7 +1076,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (e) {}
 
-    renderDailyItem(masterPool[0]);
+    if (!didInitialRender) {
+      renderDailyItem(masterPool[0], true);
+    }
 
     const allSources = [...growFeedSources, ...techFeedSources];
     const fetchedLists = await Promise.all(

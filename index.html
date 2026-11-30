@@ -24,7 +24,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -37,20 +37,12 @@
   <div class="hero-outer-wrapper" id="home">
     <header class="global-hero">
 
-      <!-- Left Column: View Mode, Nav, and Logo Plaque -->
+      <!-- Left Column: Nav & Logo Plaque -->
       <div class="hero-identity-dock">
-
-        <div class="theme-bar-row">
-          <span class="theme-bar-label">VIEW MODE</span>
-          <button type="button" id="theme-toggle-btn" class="theme-pill-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
-            <span class="theme-opt theme-opt-dark active">DARK</span>
-            <span class="theme-opt theme-opt-light">LIGHT</span>
-          </button>
-        </div>
 
         <nav class="dock-nav" aria-label="Main Navigation">
           <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
-          <a href="#projects" class="dock-nav-link open-project-modal" data-project-index="0" data-target="projects">PROJECTS</a>
+          <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects">PROJECTS</a>
           <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth">GROWTH</a>
           <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives">ARCHIVES</a>
           <div class="dock-nav-tools">
@@ -90,9 +82,13 @@
 
       </div>
 
-      <!-- Right Column: Workshop Banner (Hover Zoom Isolated Here) -->
+      <!-- Right Column: Workshop Banner & Floating Theme Switch -->
       <div class="hero-media-wrap">
         <img src="images/banner.png" alt="Tomatoes & Transistors Workshop" class="hero-banner-img">
+        <button type="button" id="theme-toggle-btn" class="theme-pill-switch floating-theme-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
+          <span class="theme-opt theme-opt-dark active">DARK</span>
+          <span class="theme-opt theme-opt-light">LIGHT</span>
+        </button>
       </div>
 
     </header>
@@ -107,8 +103,8 @@
       <!-- COLUMN 1: LEFT (Featured Project + About & GitHub) -->
       <div class="bento-col-left">
 
-        <!-- EDIT: FEATURED PROJECT CARD -->
-        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" data-project-index="0" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
+        <!-- FEATURED PROJECT CARD -->
+        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -123,7 +119,7 @@
           <div class="flagship-body">
             <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors &mdash; Personal Telemetry Dashboard</h2>
             <p class="bento-desc">
-              Designed, built, and deployed a custom bento-grid web dashboard from scratch to unify live GitHub repository telemetry, looping video feeds, and a 28-piece digital art archive.
+              Built this bento-grid workshop dashboard from scratch with plain HTML, CSS, and vanilla JavaScript&mdash;bringing live GitHub repo stats, looping video feeds, daily RSS streams, and my 28-piece early-2000s digital art archive together on one bench.
             </p>
 
             <div class="tech-stack-pills" aria-label="Tech stack">
@@ -136,14 +132,14 @@
             </div>
 
             <div class="flagship-media-preview">
-              <img src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
-              <span class="preview-corner-tag">VS CODE // MAIN.JS</span>
+              <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
+              <span id="flagship-preview-tag" class="preview-corner-tag">VS CODE // MAIN.JS</span>
             </div>
 
             <ul class="project-highlights-list">
-              <li><strong>Live GitHub Telemetry:</strong> Integrated the GitHub REST API to dynamically fetch and display recent commit hashes, language breakdowns, and repository status.</li>
-              <li><strong>Responsive Bento Architecture:</strong> Engineered a modular, mobile-first CSS Grid layout with interactive modal views without relying on heavy frontend frameworks.</li>
-              <li><strong>End-to-End Deployment &amp; Debugging:</strong> Configured version control workflows in VS Code, managed repository branches via GitHub, and deployed to a custom domain.</li>
+              <li><strong>Live GitHub Telemetry:</strong> Pulls recent commit hashes, messages, and language splits straight from the GitHub REST API with local caching and offline fallbacks.</li>
+              <li><strong>Framework-Free Bento Layout:</strong> Hand-coded CSS Grid dashboard with HUD modals, touch-swipe carousels, and Dark/Light switching&mdash;zero frameworks or build steps.</li>
+              <li><strong>Built &amp; Shipped End-to-End:</strong> Written in VS Code, tracked across 50+ Git commits, and deployed straight from GitHub Pages to a custom domain.</li>
             </ul>
           </div>
         </article>
@@ -151,7 +147,7 @@
         <!-- Bottom-Left Split: About Me & GitHub Telemetry -->
         <div class="bento-split">
 
-          <!-- EDIT: ABOUT ME CARD -->
+          <!-- ABOUT ME CARD -->
           <div id="about-card" class="bento-card theme-amber open-about-modal stretch-card clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -184,7 +180,7 @@
             </div>
           </div>
 
-          <!-- GITHUB TELEMETRY CARD (Populated via main.js) -->
+          <!-- GITHUB TELEMETRY CARD -->
           <div class="bento-card theme-red github-compact-card stretch-card">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -205,7 +201,7 @@
       <!-- COLUMN 2: MIDDLE (Combined Daily Feed + Live Feed) -->
       <div class="bento-col-mid">
 
-        <!-- DAILY FEED CARD (Populated via main.js) -->
+        <!-- DAILY FEED CARD -->
         <div id="daily-feed-card" class="bento-card theme-green sync-top-card swipe-surface">
           <div class="bento-header header-split daily-feed-header">
             <div class="header-title-group">
@@ -232,7 +228,7 @@
           </a>
         </div>
 
-        <!-- LIVE FEED CARD (Populated via main.js) -->
+        <!-- LIVE FEED CARD -->
         <div id="growth" class="bento-card theme-amber stretch-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -255,7 +251,7 @@
       <!-- COLUMN 3: RIGHT (Art Archive + Spotify Deck) -->
       <div class="bento-col-right">
 
-        <!-- ART ARCHIVE CARD (Populated via main.js) -->
+        <!-- ART ARCHIVE CARD -->
         <div id="archives" class="bento-card theme-purple sync-top-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
           <div class="bento-header header-split">
             <div class="header-title-group">
@@ -274,13 +270,13 @@
           <div class="rss-text-wrap">
             <div class="art-caption-top">
               <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
-              <span class="art-meta-tag">TERRAGEN / VUE</span>
+              <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
             </div>
-            <div class="bento-desc clamp-2">Early 2000s 3D terrain &amp; digital landscape render archive. Tap to inspect full gallery.</div>
+            <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
           </div>
         </div>
 
-        <!-- EDIT: SPOTIFY AUDIO DECK -->
+        <!-- SPOTIFY AUDIO DECK -->
         <div id="audio-deck-card" class="bento-card theme-gray stretch-card spotify-card">
           <div class="bento-header header-split spotify-card-header">
             <div class="header-title-group">
@@ -323,7 +319,7 @@
   <!-- 4. HUD MODALS                              -->
   <!-- ========================================== -->
 
-  <!-- MODAL 1: ABOUT ME (EDIT BIO TEXT HERE) -->
+  <!-- MODAL 1: ABOUT ME -->
   <div id="about-me-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
     <div class="hud-modal about-modal-wide theme-gray-modal modal-accent-amber">
       <div class="modal-header">
@@ -357,7 +353,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: FEATURED PROJECT CASE STUDY (Slides live in main.js SITE_CONFIG) -->
+  <!-- MODAL 2: FEATURED PROJECT CASE STUDY -->
   <div id="featured-project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div id="project-modal-shell" class="hud-modal wide-modal theme-gray-modal modal-accent-red">
       <div class="modal-header">
@@ -388,13 +384,13 @@
     </div>
   </div>
 
-  <!-- MODAL 3: DIGITAL ARCHIVES / ART GALLERY (Files live in main.js SITE_CONFIG) -->
+  <!-- MODAL 3: DIGITAL ARCHIVES / ART GALLERY -->
   <div id="digital-archives-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
     <div class="hud-modal wide-modal theme-gray-modal modal-accent-purple">
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-purple"></span>
-          <span class="title modal-title-purple" id="art-modal-title">// DIGITAL ARCHIVES — 3D RENDERS</span>
+          <span class="title modal-title-purple" id="art-modal-title">// DIGITAL ARCHIVES — TERRAGEN + PS</span>
         </div>
         <div class="modal-header-controls">
           <span class="hud-badge" id="modal-art-counter">1 / 28</span>
@@ -410,7 +406,7 @@
           <button type="button" class="modal-nav-btn prev" id="modal-art-prev" aria-label="Previous Render">&#10094;</button>
           <div class="modal-caption-text">
             <h3 id="modal-art-heading" class="modal-item-heading">Limestone Peak 1</h3>
-            <p id="modal-art-desc" class="modal-clean-desc">Early 2000s digital landscape and atmospheric render created with Terragen &amp; Vue.</p>
+            <p id="modal-art-desc" class="modal-clean-desc">Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.</p>
           </div>
           <button type="button" class="modal-nav-btn next" id="modal-art-next" aria-label="Next Render">&#10095;</button>
         </div>
@@ -418,7 +414,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: LIVE FEED TELEMETRY (Videos live in main.js SITE_CONFIG) -->
+  <!-- MODAL 4: LIVE FEED TELEMETRY -->
   <div id="living-garden-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-garden-title">
     <div class="hud-modal wide-modal theme-gray-modal modal-accent-amber">
       <div class="modal-header">
@@ -447,6 +443,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
