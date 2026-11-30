@@ -251,10 +251,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. UNIVERSAL MODAL & TOUCH SWIPE SYSTEM
   // ==========================================
   const activeModals = new Set();
+  const backToTopBtn = document.getElementById('mobile-back-to-top');
   let lastFocusedElement = null;
   let lastGlobalSwipeAt = 0;
 
   const isSwipeGuarded = () => Date.now() - lastGlobalSwipeAt < 350;
+
+  const syncBackToTop = () => {
+    if (!backToTopBtn) return;
+    const shouldShow = window.scrollY > 320 && activeModals.size === 0;
+    backToTopBtn.classList.toggle('is-visible', shouldShow);
+  };
 
   const closeModal = (modal) => {
     if (!modal) return;
@@ -270,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lastFocusedElement = null;
       }
     }
+    syncBackToTop();
   };
 
   const openModal = (modal) => {
@@ -280,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.display = 'flex';
     activeModals.add(modal);
     document.body.style.overflow = 'hidden';
+    syncBackToTop();
     const closeBtn = modal.querySelector('.close-btn');
     if (closeBtn) closeBtn.focus();
   };
@@ -503,6 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const artItems = SITE_CONFIG.artItems;
   const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
   const artAnimTimers = new WeakMap();
+  const preloadedArt = new Set();
 
   const triggerArtSwipe = (el, direction) => {
     if (!el || !direction) return;
@@ -511,23 +521,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const animClass = direction === 'prev' ? 'art-swipe-prev' : 'art-swipe-next';
     el.classList.remove('art-swipe-next', 'art-swipe-prev');
-    void el.offsetWidth;
-    el.classList.add(animClass);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.classList.add(animClass);
+      });
+    });
 
     artAnimTimers.set(el, setTimeout(() => {
       el.classList.remove('art-swipe-next', 'art-swipe-prev');
-    }, 220));
+    }, 240));
   };
 
-  const formatArtTitle = (filename) => {
-    const raw = filename
-      .replace(/_by_ashtreyhead/gi, '')
-      .replace(/\.(jpg|jpeg|png|gif)$/i, '')
-      .replace(/__/g, "'")
-      .replace(/[_-]+/g, ' ')
-      .replace(/([a-z])(\d)/gi, '$1 $2')
-      .trim();
-    return raw.replace(/(^|\s)\w/g, c => c.toUpperCase());
+  const preloadArtAt = (idx) => {
+    const target = artItems[(idx + artItems.length) % artItems.length];
+    if (!target || preloadedArt.has(target.file)) return;
+    preloadedArt.add(target.file);
+    const img = new Image();
+    img.src = `images/art/${target.file}`;
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
   };
 
   let currentArtIndex = Math.floor(Math.random() * artItems.length);
@@ -554,7 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentArtIndex = (index + artItems.length) % artItems.length;
     const item = artItems[currentArtIndex];
     const category = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
-    const cleanTitle = item.title || formatArtTitle(item.file);
+    const cleanTitle = item.title;
     const fullPath = `images/art/${item.file}`;
     const countLabel = `${currentArtIndex + 1} / ${artItems.length}`;
 
@@ -584,6 +598,9 @@ document.addEventListener('DOMContentLoaded', () => {
         triggerArtSwipe(modalArtImg, direction);
       }
     }
+
+    preloadArtAt(currentArtIndex + 1);
+    preloadArtAt(currentArtIndex - 1);
   };
 
   updateArtDisplay(currentArtIndex);
@@ -668,11 +685,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const triggerCRTGlitch = (stageEl) => {
     if (!stageEl) return;
     stageEl.classList.remove('crt-glitch-active');
-    void stageEl.offsetWidth;
-    stageEl.classList.add('crt-glitch-active');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        stageEl.classList.add('crt-glitch-active');
+      });
+    });
     setTimeout(() => {
       stageEl.classList.remove('crt-glitch-active');
-    }, 300);
+    }, 320);
   };
 
   const loadAndPlayVideo = (videoEl, src, syncTime = 0) => {
@@ -939,7 +959,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const FEED_CACHE_KEY = SITE_CONFIG.storageKeys.dailyFeed;
     const CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
 
-    const cardEl = document.getElementById('daily-feed-card') || document.getElementById('daily-feed-link');
+    const cardEl = document.getElementById('daily-feed-card');
     const linkEl = document.getElementById('daily-feed-link');
     const headerLabelEl = document.getElementById('daily-feed-header-label');
     const badgeEl = document.getElementById('daily-source-badge');
@@ -1303,6 +1323,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const isCurrentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
       applyTheme(isCurrentlyLight ? 'dark' : 'light');
     });
+  }
+
+  // ==========================================
+  // 10. MOBILE BACK-TO-TOP BUTTON
+  // ==========================================
+  if (backToTopBtn) {
+    window.addEventListener('scroll', syncBackToTop, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    syncBackToTop();
   }
 
 });

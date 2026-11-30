@@ -1,556 +1,1308 @@
+/* ==================================================
+   TOMATOES & TRANSISTORS — SITE CONFIGURATION
+   ================================================== */
+const SITE_CONFIG = {
+  timings: {
+    projectCycleMs: 11000,
+    artCycleMs: 14000,
+    gardenCycleMs: 8000,
+    dailyFeedCycleMs: 15000,
+    cacheTtlMs: 30 * 60 * 1000
+  },
+
+  storageKeys: {
+    theme: 'tt_site_theme_v1',
+    dailyFeed: 'tt_unified_daily_pool_v2',
+    github: 'tt_github_telemetry_v3'
+  },
+
+  github: {
+    repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
+    apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
+    defaultLangSplit: { html: 26, css: 43, js: 31 },
+    fallbackCommits: [
+      {
+        dateStr: '[2026-10-17]',
+        hash: 'b45718c',
+        msg: 'Change_V9: Layout & telemetry updates',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
+      {
+        dateStr: '[2026-10-16]',
+        hash: '757754e',
+        msg: 'Change_V8: Live video feeds & Bento polish',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
+      {
+        dateStr: '[2026-10-16]',
+        hash: 'fff7f2e',
+        msg: 'Change_V7: Unified telemetry & layout refinements',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      }
+    ]
+  },
+
+  projects: [
+    {
+      tag: 'VS CODE // MAIN.JS',
+      title: 'Tomatoes & Transistors — VS Code Architecture (main.js)',
+      desc: 'Written in plain vanilla JavaScript with zero external dependencies—handling live API telemetry, modal controls, touch swipes, and media syncing from scratch.',
+      pills: ['HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Git & GitHub Pages', 'Custom DNS'],
+      notes: 'Workflow: Developed locally in VS Code with Git branching, Chrome DevTools debugging, and cached fallback states so cards stay online even when external feeds stall.',
+      img: 'images/VS_Dual.png'
+    },
+    {
+      tag: 'DUAL MONITOR // LIVE DEV',
+      title: 'Tomatoes & Transistors — Dual-Monitor Live Development',
+      desc: 'Side-by-side layout work across the live bento dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
+      pills: ['VS Code', 'Chrome DevTools', 'Responsive CSS Grid', 'Git Workflow', 'Live Server'],
+      notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
+      img: 'images/Site_VS_Dual.png'
+    },
+    {
+      tag: 'GITHUB // REPOSITORY',
+      title: 'Tomatoes & Transistors — GitHub Repository & Deployment',
+      desc: 'Public repository tracking 50+ commits across HTML, CSS, and JS—powering both the hosted site and the live commit telemetry card on the dashboard.',
+      pills: ['Git & GitHub', 'GitHub Pages', 'Custom CNAME / DNS', 'Version Control', 'README Documentation'],
+      notes: 'Deployment: Static hosting straight off the main branch via GitHub Pages with custom CNAME DNS routing and live repo stats pulled through the REST API.',
+      img: 'images/Github_thumb.png'
+    }
+  ],
+
+  artCategories: {
+    landscape: {
+      tag: 'TERRAGEN + PS',
+      cardDesc: 'Early 2000s Terragen landscape render with hand-painted Photoshop detail.',
+      modalDesc: 'Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.'
+    },
+    sig: {
+      tag: 'PS / BRYCE',
+      cardDesc: 'Early 2000s forum signature crafted with Photoshop and Bryce.',
+      modalDesc: 'Early 2000s forum signature created using a mix of Photoshop and Bryce.'
+    },
+    fractal: {
+      tag: 'APOPHYSIS',
+      cardDesc: 'Early 2000s flame fractal generated in Apophysis.',
+      modalDesc: 'Early 2000s algorithmic flame fractal rendered in Apophysis.'
+    }
+  },
+
+  artItems: [
+    { file: 'angry.jpg', type: 'sig', title: 'Angry' },
+    { file: 'bell.jpg', type: 'sig', title: 'Ma Bell' },
+    { file: 'cansig5.jpg', type: 'sig', title: 'Can — And So It Begins' },
+    { file: 'close1.jpg', type: 'sig', title: 'Closeboy39' },
+    { file: 'cross3.gif', type: 'sig', title: 'Cross Death' },
+    { file: 'elkong.jpg', type: 'sig', title: 'El Kong' },
+    { file: 'eltigre.jpg', type: 'sig', title: 'El Tigre' },
+    { file: 'evel2.jpg', type: 'sig', title: 'Evelgirl' },
+    { file: 'Grimstone_by_ashtreyhead.jpg', type: 'landscape', title: 'Grimstone' },
+    { file: 'Lanigan__s_Bluff_by_ashtreyhead.jpg', type: 'landscape', title: "Lanigan's Bluff" },
+    { file: 'limestone-peak1.jpg', type: 'landscape', title: 'Limestone Peak 1' },
+    { file: 'Lone_Pools_by_ashtreyhead.jpg', type: 'landscape', title: 'Lone Pools' },
+    { file: 'lusty.gif', type: 'sig', title: 'Lusty Luke' },
+    { file: 'Messiah_by_ashtreyhead.jpg', type: 'landscape', title: 'Messiah' },
+    { file: 'Mustang_Gulch_by_ashtreyhead.jpg', type: 'landscape', title: 'Mustang Gulch' },
+    { file: 'peewee_1.jpg', type: 'sig', title: 'Pee Wee' },
+    { file: 'pray.jpg', type: 'sig', title: 'Pray For Death' },
+    { file: 'Revereb_by_ashtreyhead.jpg', type: 'fractal', title: 'Reverb' },
+    { file: 'rogues.jpg', type: 'sig', title: 'Rogues' },
+    { file: 'seal2.jpg', type: 'sig', title: 'Sealteam' },
+    { file: 'thievesavitest1.jpg', type: 'sig', title: 'Thieves' },
+    { file: 'thunder.jpg', type: 'sig', title: 'Thunder' },
+    { file: 'tiger1eyes.gif', type: 'sig', title: 'TigerTooth' },
+    { file: 'trillian_by_ashtreyhead.jpg', type: 'landscape', title: 'Trillian' },
+    { file: 'turningtospring.jpg', type: 'landscape', title: 'Turning to Spring' },
+    { file: 'Valerai_by_ashtreyhead.jpg', type: 'landscape', title: 'Valerai' },
+    { file: 'wally.jpg', type: 'sig', title: 'Wal-Mart' },
+    { file: 'Xaivier_by_ashtreyhead.jpg', type: 'landscape', title: 'Xaivier' }
+  ],
+
+  gardenFeeds: [
+    {
+      num: '01',
+      title: '// LIVE FEED TELEMETRY — NODE 01',
+      heading: 'Canopy Feed 01 — Subterranean Cavern Sector',
+      desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
+      video: 'images/growroom_2.mp4'
+    },
+    {
+      num: '02',
+      title: '// LIVE FEED TELEMETRY — NODE 02',
+      heading: 'Server Core 02 — Mainframe & Network Uplink',
+      desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
+      video: 'images/serverroom_1.mp4'
+    },
+    {
+      num: '03',
+      title: '// LIVE FEED TELEMETRY — NODE 03',
+      heading: 'Canopy Feed 03 — Lower Aisle Hydro Array',
+      desc: 'Secondary cavern growth chamber monitoring high-density canopy foliage and nutrient irrigation lines.',
+      video: 'images/growroom_3.mp4'
+    },
+    {
+      num: '04',
+      title: '// LIVE FEED TELEMETRY — NODE 04',
+      heading: 'Reactor Sub-Level 04 — Power & Cooling Sector',
+      desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
+      video: 'images/steamroom.mp4'
+    }
+  ],
+
+  growFeedSources: [
+    { name: 'EPIC GARDENING', url: 'https://www.epicgardening.com/feed/', category: 'grow' },
+    { name: 'HOMESTEAD & CHILL', url: 'https://homesteadandchill.com/feed/', category: 'grow' },
+    { name: 'SAVVY GARDENING', url: 'https://savvygardening.com/feed/', category: 'grow' },
+    { name: 'JOE GARDENER', url: 'https://joegardener.com/feed/', category: 'grow' },
+    { name: 'PLANET NATURAL', url: 'https://www.planetnatural.com/feed/', category: 'grow' }
+  ],
+
+  techFeedSources: [
+    { name: 'HACKADAY', url: 'https://hackaday.com/blog/feed/', category: 'tech' },
+    { name: 'ARS TECHNICA', url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'tech' },
+    { name: "TOM'S HARDWARE", url: 'https://www.tomshardware.com/feeds/all', category: 'tech' },
+    { name: 'SERVETHEHOME', url: 'https://www.servethehome.com/feed/', category: 'tech' },
+    { name: 'JEFF GEERLING', url: 'https://www.jeffgeerling.com/blog.xml', category: 'tech' }
+  ],
+
+  growFallbackPool: [
+    {
+      category: 'grow',
+      source: 'EPIC GARDENING',
+      title: 'Soil Perlite Ratios, Fabric Grow Bags & Root Zone Oxygenation Guide',
+      desc: 'How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.',
+      link: 'https://www.epicgardening.com/',
+      img: 'images/livinggarden.png'
+    },
+    {
+      category: 'grow',
+      source: 'HOMESTEAD & CHILL',
+      title: 'Organic Canopy Management: Trellis Netting, Pruning & Lollipopping',
+      desc: 'Opening up lower canopy airflow and directing plant energy toward top colas and fruiting sites.',
+      link: 'https://homesteadandchill.com/',
+      img: 'images/livinggarden2.png'
+    },
+    {
+      category: 'grow',
+      source: 'PLANET NATURAL',
+      title: 'Biological Pest Control: Using Predatory Mites in Indoor Grow Tents',
+      desc: 'Integrated pest management strategies to keep spider mites and fungus gnats out of your indoor garden.',
+      link: 'https://www.planetnatural.com/',
+      img: 'images/mock4.png'
+    }
+  ],
+
+  techFallbackPool: [
+    {
+      category: 'tech',
+      source: 'HACKADAY',
+      title: 'Building Custom Environmental Telemetry Nodes & Retro Hardware Mods',
+      desc: 'From 8-bit Sinclair ZX81 keyboard conversions to modern microcontroller sensor arrays and automated relays.',
+      link: 'https://hackaday.com/',
+      img: 'images/server.png'
+    },
+    {
+      category: 'tech',
+      source: 'SERVETHEHOME',
+      title: 'Quiet Home Lab Server Builds, Wake-on-LAN Automation & Power Efficiency',
+      desc: 'Configuring headless nodes, remote packet wake triggers, and low-wattage 24/7 home lab clusters.',
+      link: 'https://www.servethehome.com/',
+      img: 'images/server2.png'
+    },
+    {
+      category: 'tech',
+      source: 'ARS TECHNICA',
+      title: 'Cloud Infrastructure, AI Workloads & Next-Gen Networking Protocols',
+      desc: 'Inside the hardware architectures powering modern distributed computing and local edge servers.',
+      link: 'https://arstechnica.com/',
+      img: 'images/VS_thumb1.png'
+    }
+  ]
+};
+
+
+/* ==================================================
+   DASHBOARD ENGINE
+   ================================================== */
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ==========================================================================
-     LIVE CLOCK SYNC
-     ========================================================================== */
-  const updateTimestamp = () => {
-    const now = new Date();
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-    const timeString = `${hours}:${minutes}:${seconds}`;
+  // ==========================================
+  // 0. SHARED UTILITIES
+  // ==========================================
+  const escapeHtml = (str = '') => String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
-    const timestampElem = document.getElementById('live-timestamp');
-    const modalTimestampElem = document.getElementById('modal-live-timestamp');
-
-    if (timestampElem) timestampElem.textContent = timeString;
-    if (modalTimestampElem) modalTimestampElem.textContent = timeString;
-  };
-
-  setInterval(updateTimestamp, 1000);
-  updateTimestamp();
-
-
-  /* ==========================================================================
-     LIVING GARDEN MULTI-FEED CYCLE LOGIC
-     ========================================================================== */
-  let activeFeedIndex = 0;
-  
-  const feedLayers = [
-    document.getElementById('feed-layer-1'),
-    document.getElementById('feed-layer-2'),
-    document.getElementById('feed-layer-3'),
-    document.getElementById('feed-layer-4')
-  ];
-  
-  const modalLayers = [
-    document.getElementById('modal-modal-layer-1'),
-    document.getElementById('modal-modal-layer-2'),
-    document.getElementById('modal-modal-layer-3'),
-    document.getElementById('modal-modal-layer-4')
-  ];
-
-  const gardenTitleLabel = document.getElementById('garden-title-label');
-  const modalGardenTitleLabel = document.getElementById('modal-garden-title-label');
-
-  const feedData = [
-    { title: "LIVING GARDEN", modalTitle: "LIVING GARDEN // FULL MONITOR FEED" },
-    { title: "LIVING GARDEN 2", modalTitle: "LIVING GARDEN 2 // FULL MONITOR FEED" },
-    { title: "SERVER ROOM // BAY 01", modalTitle: "SERVER ROOM BAY 01 // FULL MONITOR FEED" },
-    { title: "SERVER ROOM // BAY 02", modalTitle: "SERVER ROOM BAY 02 // FULL MONITOR FEED" }
-  ];
-
-  const updateAllFeeds = (index) => {
-    activeFeedIndex = index;
-    
-    // Update dashboard mini-card
-    feedLayers.forEach((layer, idx) => {
-      if (layer) layer.classList.toggle('active', idx === activeFeedIndex);
-    });
-
-    // Update modal full-view card
-    modalLayers.forEach((layer, idx) => {
-      if (layer) {
-        const isActive = idx === activeFeedIndex;
-        layer.classList.toggle('active', isActive);
-        
-        // Handle custom animations per feed type
-        layer.classList.remove('garden-rock-anim', 'server-flicker-anim');
-        if (isActive) {
-          if (idx === 0 || idx === 1) {
-            layer.classList.add('garden-rock-anim');
-          } else if (idx === 2 || idx === 3) {
-            layer.classList.add('server-flicker-anim');
-          }
-        }
+  const bindCardKeyboard = (cardEl) => {
+    if (!cardEl) return;
+    cardEl.addEventListener('keydown', (e) => {
+      if (e.target !== cardEl) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cardEl.click();
       }
     });
-
-    // Sync titles
-    const currentFeed = feedData[activeFeedIndex];
-    if (gardenTitleLabel) gardenTitleLabel.textContent = currentFeed.title;
-    if (modalGardenTitleLabel) modalGardenTitleLabel.textContent = currentFeed.modalTitle;
   };
 
-  const autoCycleFeeds = () => {
-    const nextIndex = (activeFeedIndex + 1) % feedLayers.length;
-    updateAllFeeds(nextIndex);
-  };
+  // ==========================================
+  // 1. UNIVERSAL MODAL & TOUCH SWIPE SYSTEM
+  // ==========================================
+  const activeModals = new Set();
+  let lastFocusedElement = null;
+  let lastGlobalSwipeAt = 0;
 
-  let feedInterval = setInterval(autoCycleFeeds, 8000);
+  const isSwipeGuarded = () => Date.now() - lastGlobalSwipeAt < 350;
 
-  // Voltage Fluctuation Visual Effect
-  const voltageOverlays = document.querySelectorAll('.voltage-room-shadow-overlay');
-  const triggerVoltageDrop = () => {
-    voltageOverlays.forEach(overlay => {
-      overlay.style.animationDuration = (Math.random() * 3 + 4) + 's';
-    });
-    setTimeout(triggerVoltageDrop, Math.random() * 6000 + 4000);
-  };
-  triggerVoltageDrop();
-
-
-  /* ==========================================================================
-     RSS FEED INTEGRATIONS (TECH DECK & GROW FEED)
-     ========================================================================== */
-     
-  const fetchAndRenderRSS = async (rssUrl, config) => {
-    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-
-    try {
-      const response = await fetch(apiUrl);
-      if (!response.ok) throw new Error('Network response was not ok');
-      const data = await response.json();
-
-      if (data && data.status === 'ok' && data.items.length > 0) {
-        const posts = data.items.slice(0, 6);
-        let currentIndex = 0;
-
-        const renderPost = (post) => {
-          if (config.titleElem) {
-            config.titleElem.textContent = post.title.toUpperCase();
-            config.titleElem.setAttribute('href', post.link);
-          }
-          if (config.descElem) {
-            const cleanDesc = post.description.replace(/<[^>]*>?/gm, '');
-            config.descElem.textContent = cleanDesc;
-            config.descElem.setAttribute('href', post.link);
-          }
-          if (config.thumbElem && config.linkImgElem) {
-            let imageUrl = post.thumbnail || (post.enclosure && post.enclosure.link);
-            if (imageUrl) config.thumbElem.setAttribute('src', imageUrl);
-            config.linkImgElem.setAttribute('href', post.link);
-          }
-        };
-
-        renderPost(posts[currentIndex]);
-
-        setTimeout(() => {
-          setInterval(() => {
-            if (config.cardElem) {
-              config.cardElem.classList.add('feed-flipping-out');
-              setTimeout(() => {
-                currentIndex = (currentIndex + 1) % posts.length;
-                renderPost(posts[currentIndex]);
-                config.cardElem.classList.remove('feed-flipping-out');
-                config.cardElem.classList.add('feed-flipping-in');
-                setTimeout(() => config.cardElem.classList.remove('feed-flipping-in'), 350);
-              }, 350);
-            }
-          }, 12000);
-        }, config.staggerDelay || 0);
-      }
-    } catch (error) {
-      console.error(`Failed to load RSS feed (${rssUrl}):`, error);
-      if (config.titleElem) config.titleElem.textContent = config.errorText;
-    }
-  };
-
-  fetchAndRenderRSS('https://feeds.arstechnica.com/arstechnica/technology-lab', {
-    cardElem: document.getElementById('music-card'),
-    titleElem: document.getElementById('rss-link-title'),
-    descElem: document.getElementById('rss-link-desc'),
-    thumbElem: document.getElementById('rss-thumb'),
-    linkImgElem: document.getElementById('rss-link-img'),
-    errorText: "SUB-ROUTINE // FEED OFFLINE",
-    staggerDelay: 0
-  });
-
-  fetchAndRenderRSS('https://www.planetnatural.com/feed/', {
-    cardElem: document.getElementById('green-sub-card'),
-    titleElem: document.getElementById('grow-link-title'),
-    descElem: document.getElementById('grow-link-desc'),
-    thumbElem: document.getElementById('grow-thumb'),
-    linkImgElem: document.getElementById('grow-link-img'),
-    errorText: "GROW FEED // OFFLINE",
-    staggerDelay: 6000
-  });
-
-
-  /* ==========================================================================
-     MODALS & NAVIGATION LOGIC
-     ========================================================================== */
-     
-  const setupModal = (openBtns, modal, closeBtn, onOpen = null) => {
+  const closeModal = (modal) => {
     if (!modal) return;
-    
-    const triggers = (openBtns instanceof NodeList || Array.isArray(openBtns)) ? openBtns : [openBtns];
-    
-    triggers.forEach(btn => {
-      if (btn) {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          modal.style.display = 'flex';
-          document.body.style.overflow = 'hidden';
-          if (onOpen) onOpen();
-        });
+    modal.style.display = 'none';
+    activeModals.delete(modal);
+    if (activeModals.size === 0) {
+      document.body.style.overflow = '';
+      document.querySelectorAll('.dock-nav-link').forEach(l => {
+        l.classList.toggle('active', l.getAttribute('data-target') === 'home');
+      });
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
       }
-    });
-
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-      });
-    }
-
-    window.addEventListener('click', (event) => {
-      if (event.target === modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-      }
-    });
-  };
-
-  // Init About Me Modal (Triggers off whole card)
-  setupModal(
-    document.getElementById('about-me-card'), 
-    document.getElementById('about-me-modal'), 
-    document.getElementById('close-about-modal')
-  );
-
-  // Init Living Garden Full View Modal (Linked to navbar GROWTH)
-  setupModal(
-    [document.getElementById('open-garden-modal'), document.getElementById('nav-growth')], 
-    document.getElementById('living-garden-modal'), 
-    document.getElementById('close-garden-modal'),
-    () => updateAllFeeds(activeFeedIndex)
-  );
-
-  const modalCamPrev = document.getElementById('modal-cam-prev');
-  const modalCamNext = document.getElementById('modal-cam-next');
-
-  if (modalCamPrev && modalCamNext) {
-    modalCamPrev.addEventListener('click', () => {
-      let target = activeFeedIndex - 1;
-      if (target < 0) target = feedLayers.length - 1;
-      updateAllFeeds(target);
-    });
-
-    modalCamNext.addEventListener('click', () => {
-      let target = activeFeedIndex + 1;
-      if (target >= feedLayers.length) target = 0;
-      updateAllFeeds(target);
-    });
-  }
-
-  // --- Featured Projects Carousel Logic ---
-  const slides = document.querySelectorAll('.project-slide');
-  const projectThumbs = document.querySelectorAll('.open-project-modal-btn');
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
-  let currentSlide = 0;
-
-  const showSlide = (index) => {
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('active', i === index);
-      const slideDots = slide.querySelectorAll('.carousel-dot');
-      slideDots.forEach(dot => {
-        const dotIndex = parseInt(dot.getAttribute('data-index'));
-        dot.classList.toggle('active', dotIndex === index);
-      });
-    });
-    currentSlide = index;
-  };
-
-  if (prevBtn && nextBtn && slides.length > 0) {
-    prevBtn.addEventListener('click', () => {
-      let target = currentSlide - 1;
-      if (target < 0) target = slides.length - 1;
-      showSlide(target);
-    });
-
-    nextBtn.addEventListener('click', () => {
-      let target = currentSlide + 1;
-      if (target >= slides.length) target = 0;
-      showSlide(target);
-    });
-
-    slides.forEach((slide) => {
-      const slideDots = slide.querySelectorAll('.carousel-dot');
-      slideDots.forEach(dot => {
-        dot.addEventListener('click', (e) => {
-          showSlide(parseInt(e.target.getAttribute('data-index')));
-        });
-      });
-    });
-  }
-
-  // Init Featured Project Popup Modal (Linked to navbar PROJECTS)
-  const projectModal = document.getElementById('featured-project-modal');
-  const modalImg = document.getElementById('modal-project-img');
-  const modalTitle = document.getElementById('modal-project-title');
-  const modalDesc = document.getElementById('modal-project-desc');
-  const modalDots = document.querySelectorAll('#modal-dots-container .carousel-dot');
-
-  const updateProjectModalContent = (index) => {
-    if (slides[index]) {
-      if (modalTitle) modalTitle.textContent = slides[index].querySelector('.project-slide-title').textContent;
-      if (modalDesc) modalDesc.textContent = slides[index].querySelector('.project-slide-desc').textContent;
-      if (modalImg) modalImg.setAttribute('src', slides[index].querySelector('.project-thumb-img').getAttribute('src'));
-
-      modalDots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
-      });
     }
   };
 
-  setupModal(
-    [...projectThumbs, document.getElementById('nav-projects')], 
-    projectModal, 
-    document.getElementById('close-project-modal'),
-    () => updateProjectModalContent(currentSlide)
-  );
+  const openModal = (modal) => {
+    if (!modal) return;
+    if (activeModals.size === 0) {
+      lastFocusedElement = document.activeElement;
+    }
+    modal.style.display = 'flex';
+    activeModals.add(modal);
+    document.body.style.overflow = 'hidden';
+    const closeBtn = modal.querySelector('.close-btn');
+    if (closeBtn) closeBtn.focus();
+  };
 
-  const modalPrevBtn = document.getElementById('modal-prev');
-  const modalNextBtn = document.getElementById('modal-next');
+  const bindModalCloseEvents = (modal, customOnClose = null) => {
+    if (!modal) return;
+    const closeBtn = modal.querySelector('.close-btn');
+    const handleClose = () => {
+      if (customOnClose) customOnClose();
+      else closeModal(modal);
+    };
 
-  if (modalPrevBtn && modalNextBtn) {
-    modalPrevBtn.addEventListener('click', () => {
-      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-      updateProjectModalContent(currentSlide);
-      showSlide(currentSlide);
+    if (closeBtn) closeBtn.addEventListener('click', handleClose);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) handleClose();
     });
+  };
 
-    modalNextBtn.addEventListener('click', () => {
-      currentSlide = (currentSlide + 1) % slides.length;
-      updateProjectModalContent(currentSlide);
-      showSlide(currentSlide);
-    });
-  }
-
-  modalDots.forEach(dot => {
-    dot.addEventListener('click', (e) => {
-      currentSlide = parseInt(e.target.getAttribute('data-index'));
-      updateProjectModalContent(currentSlide);
-      showSlide(currentSlide);
+  document.querySelectorAll('.dock-nav-link').forEach(navEl => {
+    navEl.addEventListener('click', () => {
+      document.querySelectorAll('.dock-nav-link').forEach(l => l.classList.remove('active'));
+      navEl.classList.add('active');
     });
   });
 
-
-  /* ==========================================================================
-     ART ARCHIVE AUTO-FADE CYCLER & MODAL ARROWS
-     ========================================================================== */
-  const artImages = [
-    "images/art/angry.jpg",
-    "images/art/bell.jpg",
-    "images/art/cansig5.jpg",
-    "images/art/close1.jpg",
-    "images/art/cross3.gif",
-    "images/art/elkong.jpg",
-    "images/art/eltigre.jpg",
-    "images/art/evel2.jpg",
-    "images/art/Grimstone_by_ashtreyhead.jpg",
-    "images/art/Lanigan__s_Bluff_by_ashtreyhead.jpg",
-    "images/art/limestone-peak1.jpg",
-    "images/art/Lone_Pools_by_ashtreyhead.jpg",
-    "images/art/lusty.gif",
-    "images/art/Messiah_by_ashtreyhead.jpg",
-    "images/art/Mustang_Gulch_by_ashtreyhead.jpg",
-    "images/art/Peewee-1.jpg",
-    "images/art/pray.jpg",
-    "images/art/Revereb_by_ashtreyhead.jpg",
-    "images/art/rogues.jpg",
-    "images/art/seal2.jpg",
-    "images/art/thievesavitest1.jpg",
-    "images/art/thunder.jpg",
-    "images/art/tiger1eyes.gif",
-    "images/art/trillian_by_ashtreyhead.jpg",
-    "images/art/turningtospring.jpg",
-    "images/art/Valerai_by_ashtreyhead.jpg",
-    "images/art/wally.jpg",
-    "images/art/Xaivier_by_ashtreyhead.jpg"
-  ];
-
-  let currentArtIndex = Math.floor(Math.random() * artImages.length);
-
-  const artCardThumb = document.getElementById('art-card-thumb');
-  const artCardTitle = document.getElementById('art-card-title');
-  const modalArtImg = document.getElementById('modal-art-img');
-  const modalArtDesc = document.getElementById('modal-art-desc');
-  const modalArtPrev = document.getElementById('modal-art-prev');
-  const modalArtNext = document.getElementById('modal-art-next');
-
-  const loadArtImage = (index) => {
-    const imagePath = artImages[index];
-    const filename = imagePath.split('/').pop().split('.')[0];
-    const cleanTitle = filename.replace(/_by_ashtreyhead/gi, '').replace(/[-_]/g, ' ').toUpperCase();
-
-    if (artCardTitle) artCardTitle.textContent = `${cleanTitle} — Early 2000s digital landscape/render.`;
-    if (modalArtImg) modalArtImg.setAttribute('src', imagePath);
-    if (modalArtDesc) {
-      modalArtDesc.innerHTML = `<strong>${cleanTitle}</strong> — Rendered using Bryce/Terragen on a daisy-chained multi-CPU setup. Early 2000s.`;
-    }
-
-    if (artCardThumb) {
-      artCardThumb.classList.add('fade-out');
-      setTimeout(() => {
-        artCardThumb.setAttribute('src', imagePath);
-        artCardThumb.classList.remove('fade-out');
-      }, 500);
-    }
-  };
-
-  // Load initial random art piece on page load
-  loadArtImage(currentArtIndex);
-
-  // Auto-cycle dashboard art thumbnail with fade every 6 seconds
-  let artCycleInterval = setInterval(() => {
-    currentArtIndex = (currentArtIndex + 1) % artImages.length;
-    loadArtImage(currentArtIndex);
-  }, 6000);
-
-  // Wire up External Modal Art Navigation Arrows
-  if (modalArtPrev && modalArtNext) {
-    modalArtPrev.addEventListener('click', () => {
-      clearInterval(artCycleInterval);
-      currentArtIndex = (currentArtIndex - 1 + artImages.length) % artImages.length;
-      loadArtImage(currentArtIndex);
-    });
-
-    modalArtNext.addEventListener('click', () => {
-      clearInterval(artCycleInterval);
-      currentArtIndex = (currentArtIndex + 1) % artImages.length;
-      loadArtImage(currentArtIndex);
-    });
-  }
-
-  // Init Digital Archives Modal (Triggers off whole card)
-  setupModal(
-    [document.getElementById('art-card'), document.getElementById('nav-archives')],
-    document.getElementById('digital-archives-modal'),
-    document.getElementById('close-archive-modal'),
-    () => loadArtImage(currentArtIndex)
-  );
-
-
-  /* ==========================================================================
-     UNIVERSAL MOBILE TOUCH SWIPE SUPPORT
-     ========================================================================== */
-  const enableSwipe = (element, onSwipeLeft, onSwipeRight) => {
+  const attachTouchSwipe = (element, onSwipeLeft, onSwipeRight, ignoreSelector = null) => {
     if (!element) return;
     let startX = 0;
-    let endX = 0;
+    let startY = 0;
+    let lastSwipeAt = 0;
+    let shouldIgnore = false;
 
     element.addEventListener('touchstart', (e) => {
-      startX = e.changedTouches[0].screenX;
+      if (!e.touches || e.touches.length === 0) return;
+      shouldIgnore = Boolean(ignoreSelector && e.target.closest(ignoreSelector));
+      if (shouldIgnore) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
     }, { passive: true });
 
     element.addEventListener('touchend', (e) => {
-      endX = e.changedTouches[0].screenX;
-      const threshold = 40;
-      const diff = startX - endX;
+      if (shouldIgnore || !e.changedTouches || e.changedTouches.length === 0) {
+        shouldIgnore = false;
+        return;
+      }
+      const diffX = e.changedTouches[0].clientX - startX;
+      const diffY = e.changedTouches[0].clientY - startY;
 
-      if (Math.abs(diff) > threshold) {
-        if (diff > 0) {
-          if (onSwipeLeft) onSwipeLeft();
-        } else {
-          if (onSwipeRight) onSwipeRight();
-        }
+      if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+        lastSwipeAt = Date.now();
+        lastGlobalSwipeAt = lastSwipeAt;
+        if (diffX < 0 && onSwipeLeft) onSwipeLeft();
+        if (diffX > 0 && onSwipeRight) onSwipeRight();
       }
     }, { passive: true });
+
+    element.addEventListener('click', (e) => {
+      if (Date.now() - lastSwipeAt < 350) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
   };
 
-  // 1. Swipe Featured Projects Carousel
-  enableSwipe(
-    document.querySelector('.project-carousel-container'),
-    () => {
-      let target = currentSlide + 1;
-      if (target >= slides.length) target = 0;
-      showSlide(target);
-      updateProjectModalContent(target);
-    },
-    () => {
-      let target = currentSlide - 1;
-      if (target < 0) target = slides.length - 1;
-      showSlide(target);
-      updateProjectModalContent(target);
+  // About Me Modal
+  const aboutModal = document.getElementById('about-me-modal');
+  const aboutCard = document.getElementById('about-card');
+  bindCardKeyboard(aboutCard);
+
+  document.querySelectorAll('.open-about-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(aboutModal);
+    });
+  });
+  bindModalCloseEvents(aboutModal);
+
+  // ==========================================
+  // 2. FLAGSHIP PROJECT CARD CYCLING & MODAL
+  // ==========================================
+  const projectsData = SITE_CONFIG.projects;
+  const PROJECT_CYCLE_MS = SITE_CONFIG.timings.projectCycleMs;
+  const projectsCard = document.getElementById('projects');
+  const flagshipPreviewImg = document.getElementById('flagship-preview-img');
+  const flagshipPreviewTag = document.getElementById('flagship-preview-tag');
+
+  const projectModal = document.getElementById('featured-project-modal');
+  const modalProjImg = document.getElementById('modal-project-img');
+  const modalProjHeading = document.getElementById('modal-project-heading');
+  const modalProjDesc = document.getElementById('modal-project-desc');
+  const modalProjPills = document.getElementById('modal-project-pills');
+  const modalProjNotes = document.getElementById('modal-project-notes');
+  const modalProjTitle = document.getElementById('modal-project-title');
+  const modalProjCounter = document.getElementById('modal-project-counter');
+
+  let currentPreviewIndex = 0;
+  let currentSlide = 0;
+  let projectFadeTimer = null;
+
+  bindCardKeyboard(projectsCard);
+
+  // Preload project screenshots for seamless card crossfades
+  projectsData.forEach(item => {
+    const preloadImg = new Image();
+    preloadImg.src = item.img;
+  });
+
+  const updateProjectCardPreview = (index, animate = true) => {
+    currentPreviewIndex = (index + projectsData.length) % projectsData.length;
+    const shot = projectsData[currentPreviewIndex];
+
+    if (!flagshipPreviewImg) return;
+    if (projectFadeTimer) {
+      clearTimeout(projectFadeTimer);
+      projectFadeTimer = null;
     }
+
+    const applyShot = () => {
+      flagshipPreviewImg.src = shot.img;
+      flagshipPreviewImg.alt = shot.title;
+      if (flagshipPreviewTag) flagshipPreviewTag.textContent = shot.tag;
+    };
+
+    if (!animate) {
+      flagshipPreviewImg.classList.remove('is-fading');
+      applyShot();
+      return;
+    }
+
+    flagshipPreviewImg.classList.add('is-fading');
+    projectFadeTimer = setTimeout(() => {
+      applyShot();
+      requestAnimationFrame(() => {
+        flagshipPreviewImg.classList.remove('is-fading');
+      });
+      projectFadeTimer = null;
+    }, 240);
+  };
+
+  let projectInterval = setInterval(() => {
+    updateProjectCardPreview(currentPreviewIndex + 1, true);
+  }, PROJECT_CYCLE_MS);
+
+  const resetProjectInterval = () => {
+    clearInterval(projectInterval);
+    projectInterval = setInterval(() => {
+      updateProjectCardPreview(currentPreviewIndex + 1, true);
+    }, PROJECT_CYCLE_MS);
+  };
+
+  if (projectsCard) {
+    projectsCard.addEventListener('mouseenter', () => clearInterval(projectInterval));
+    projectsCard.addEventListener('mouseleave', () => {
+      if (!activeModals.has(projectModal)) resetProjectInterval();
+    });
+  }
+
+  const updateProjectSlide = (index) => {
+    currentSlide = (index + projectsData.length) % projectsData.length;
+    const activeData = projectsData[currentSlide];
+
+    if (modalProjImg) {
+      modalProjImg.src = activeData.img;
+      modalProjImg.alt = activeData.title;
+    }
+    if (modalProjTitle) modalProjTitle.textContent = `// ${activeData.title.toUpperCase()}`;
+    if (modalProjHeading) modalProjHeading.textContent = activeData.title;
+    if (modalProjDesc) modalProjDesc.textContent = activeData.desc;
+    if (modalProjNotes) modalProjNotes.textContent = activeData.notes;
+    if (modalProjCounter) modalProjCounter.textContent = `${currentSlide + 1} / ${projectsData.length}`;
+
+    if (modalProjPills) {
+      modalProjPills.innerHTML = activeData.pills
+        .map(p => `<span class="tech-pill">${escapeHtml(p)}</span>`)
+        .join('');
+    }
+  };
+
+  const modalProjPrev = document.getElementById('modal-proj-prev');
+  const modalProjNext = document.getElementById('modal-proj-next');
+  if (modalProjPrev) {
+    modalProjPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateProjectSlide(currentSlide - 1);
+    });
+  }
+  if (modalProjNext) {
+    modalProjNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateProjectSlide(currentSlide + 1);
+    });
+  }
+
+  attachTouchSwipe(
+    document.getElementById('modal-project-touch'),
+    () => updateProjectSlide(currentSlide + 1),
+    () => updateProjectSlide(currentSlide - 1)
   );
 
-  // 2. Swipe Art Card to Cycle Renders
-  enableSwipe(
-    document.getElementById('art-card'),
-    () => {
-      clearInterval(artCycleInterval);
-      currentArtIndex = (currentArtIndex + 1) % artImages.length;
-      loadArtImage(currentArtIndex);
-    },
-    () => {
-      clearInterval(artCycleInterval);
-      currentArtIndex = (currentArtIndex - 1 + artImages.length) % artImages.length;
-      loadArtImage(currentArtIndex);
+  document.querySelectorAll('.open-project-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (isSwipeGuarded()) return;
+      e.preventDefault();
+      clearInterval(projectInterval);
+      const idxAttr = btn.getAttribute('data-project-index');
+      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : currentPreviewIndex;
+      updateProjectSlide(Number.isNaN(targetIdx) ? currentPreviewIndex : targetIdx);
+      openModal(projectModal);
+    });
+  });
+
+  bindModalCloseEvents(projectModal, () => {
+    closeModal(projectModal);
+    updateProjectCardPreview(currentSlide, false);
+    resetProjectInterval();
+  });
+
+  // ==========================================
+  // 3. DIGITAL ARCHIVES / ART GALLERY
+  // ==========================================
+  const artItems = SITE_CONFIG.artItems;
+  const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
+  const artAnimTimers = new WeakMap();
+
+  const triggerArtSwipe = (el, direction) => {
+    if (!el || !direction) return;
+    const prevTimer = artAnimTimers.get(el);
+    if (prevTimer) clearTimeout(prevTimer);
+
+    const animClass = direction === 'prev' ? 'art-swipe-prev' : 'art-swipe-next';
+    el.classList.remove('art-swipe-next', 'art-swipe-prev');
+    void el.offsetWidth;
+    el.classList.add(animClass);
+
+    artAnimTimers.set(el, setTimeout(() => {
+      el.classList.remove('art-swipe-next', 'art-swipe-prev');
+    }, 220));
+  };
+
+  const formatArtTitle = (filename) => {
+    const raw = filename
+      .replace(/_by_ashtreyhead/gi, '')
+      .replace(/\.(jpg|jpeg|png|gif)$/i, '')
+      .replace(/__/g, "'")
+      .replace(/[_-]+/g, ' ')
+      .replace(/([a-z])(\d)/gi, '$1 $2')
+      .trim();
+    return raw.replace(/(^|\s)\w/g, c => c.toUpperCase());
+  };
+
+  let currentArtIndex = Math.floor(Math.random() * artItems.length);
+
+  const archivesCard = document.getElementById('archives');
+  const artCardThumb = document.getElementById('art-card-thumb');
+  const artCardBackdrop = document.getElementById('art-card-backdrop');
+  const artCardTitle = document.getElementById('art-card-title');
+  const artCardTag = document.getElementById('art-card-tag');
+  const artCardDesc = document.getElementById('art-card-desc');
+  const cardArtCounter = document.getElementById('card-art-counter');
+
+  const artModal = document.getElementById('digital-archives-modal');
+  const modalArtTitle = document.getElementById('art-modal-title');
+  const modalArtImg = document.getElementById('modal-art-img');
+  const modalArtBackdrop = document.getElementById('modal-art-backdrop');
+  const modalArtHeading = document.getElementById('modal-art-heading');
+  const modalArtDesc = document.getElementById('modal-art-desc');
+  const modalArtCounter = document.getElementById('modal-art-counter');
+
+  bindCardKeyboard(archivesCard);
+
+  const updateArtDisplay = (index, direction = null) => {
+    currentArtIndex = (index + artItems.length) % artItems.length;
+    const item = artItems[currentArtIndex];
+    const category = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
+    const cleanTitle = item.title || formatArtTitle(item.file);
+    const fullPath = `images/art/${item.file}`;
+    const countLabel = `${currentArtIndex + 1} / ${artItems.length}`;
+
+    if (artCardBackdrop) artCardBackdrop.src = fullPath;
+    if (artCardThumb) {
+      artCardThumb.src = fullPath;
+      artCardThumb.alt = cleanTitle;
     }
+    if (artCardTitle) artCardTitle.textContent = cleanTitle;
+    if (artCardTag) artCardTag.textContent = category.tag;
+    if (artCardDesc) artCardDesc.textContent = category.cardDesc;
+    if (cardArtCounter) cardArtCounter.textContent = countLabel;
+
+    if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES — ${category.tag}`;
+    if (modalArtBackdrop) modalArtBackdrop.src = fullPath;
+    if (modalArtImg) {
+      modalArtImg.src = fullPath;
+      modalArtImg.alt = cleanTitle;
+    }
+    if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
+    if (modalArtDesc) modalArtDesc.textContent = `${category.modalDesc} (${item.file})`;
+    if (modalArtCounter) modalArtCounter.textContent = countLabel;
+
+    if (direction) {
+      triggerArtSwipe(artCardThumb, direction);
+      if (activeModals.has(artModal)) {
+        triggerArtSwipe(modalArtImg, direction);
+      }
+    }
+  };
+
+  updateArtDisplay(currentArtIndex);
+
+  let artInterval = setInterval(() => updateArtDisplay(currentArtIndex + 1), ART_CYCLE_MS);
+  const resetArtInterval = () => {
+    clearInterval(artInterval);
+    artInterval = setInterval(() => updateArtDisplay(currentArtIndex + 1), ART_CYCLE_MS);
+  };
+
+  if (archivesCard) {
+    archivesCard.addEventListener('mouseenter', () => clearInterval(artInterval));
+    archivesCard.addEventListener('mouseleave', () => {
+      if (!activeModals.has(artModal)) resetArtInterval();
+    });
+  }
+
+  document.querySelectorAll('.open-archive-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (isSwipeGuarded()) return;
+      e.preventDefault();
+      clearInterval(artInterval);
+      updateArtDisplay(currentArtIndex);
+      openModal(artModal);
+    });
+  });
+
+  bindModalCloseEvents(artModal, () => {
+    closeModal(artModal);
+    resetArtInterval();
+  });
+
+  const modalArtPrev = document.getElementById('modal-art-prev');
+  const modalArtNext = document.getElementById('modal-art-next');
+  if (modalArtPrev) {
+    modalArtPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateArtDisplay(currentArtIndex - 1, 'prev');
+    });
+  }
+  if (modalArtNext) {
+    modalArtNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateArtDisplay(currentArtIndex + 1, 'next');
+    });
+  }
+
+  attachTouchSwipe(
+    document.getElementById('art-card-touch'),
+    () => { updateArtDisplay(currentArtIndex + 1, 'next'); resetArtInterval(); },
+    () => { updateArtDisplay(currentArtIndex - 1, 'prev'); resetArtInterval(); }
+  );
+  attachTouchSwipe(
+    document.getElementById('modal-art-touch'),
+    () => updateArtDisplay(currentArtIndex + 1, 'next'),
+    () => updateArtDisplay(currentArtIndex - 1, 'prev')
   );
 
-  // 3. Swipe Living Garden Feed Card
-  enableSwipe(
-    document.getElementById('living-garden-card'),
-    () => {
-      clearInterval(feedInterval);
-      let target = (activeFeedIndex + 1) % feedLayers.length;
-      updateAllFeeds(target);
-    },
-    () => {
-      clearInterval(feedInterval);
-      let target = (activeFeedIndex - 1 + feedLayers.length) % feedLayers.length;
-      updateAllFeeds(target);
+  // ==========================================
+  // 4. LIVE FEED VIDEO TELEMETRY
+  // ==========================================
+  const gardenFeeds = SITE_CONFIG.gardenFeeds;
+  const GARDEN_CYCLE_MS = SITE_CONFIG.timings.gardenCycleMs;
+  let currentGardenIndex = 0;
+
+  const growthCard = document.getElementById('growth');
+  const cardGardenStage = document.getElementById('card-garden-stage');
+  const cardFeedVideo = document.getElementById('card-feed-video');
+  const gardenFeedNum = document.getElementById('garden-feed-num');
+  const gardenClock = document.getElementById('garden-clock');
+
+  const gardenModal = document.getElementById('living-garden-modal');
+  const modalGardenStage = document.getElementById('modal-garden-stage');
+  const modalFeedVideo = document.getElementById('modal-feed-video');
+  const modalGardenTitle = document.getElementById('modal-garden-title');
+  const modalGardenHeading = document.getElementById('modal-garden-heading');
+  const modalGardenDesc = document.getElementById('modal-garden-desc');
+  const modalGardenClock = document.getElementById('modal-garden-clock');
+
+  bindCardKeyboard(growthCard);
+
+  const triggerCRTGlitch = (stageEl) => {
+    if (!stageEl) return;
+    stageEl.classList.remove('crt-glitch-active');
+    void stageEl.offsetWidth;
+    stageEl.classList.add('crt-glitch-active');
+    setTimeout(() => {
+      stageEl.classList.remove('crt-glitch-active');
+    }, 300);
+  };
+
+  const loadAndPlayVideo = (videoEl, src, syncTime = 0) => {
+    if (!videoEl) return;
+    if (videoEl.getAttribute('src') !== src) {
+      videoEl.setAttribute('src', src);
+      videoEl.load();
     }
+    try {
+      videoEl.currentTime = syncTime;
+    } catch (e) {}
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  };
+
+  const updateGardenFeed = (index, withGlitch = true) => {
+    currentGardenIndex = (index + gardenFeeds.length) % gardenFeeds.length;
+    const feed = gardenFeeds[currentGardenIndex];
+
+    if (withGlitch) {
+      triggerCRTGlitch(cardGardenStage);
+      if (activeModals.has(gardenModal)) {
+        triggerCRTGlitch(modalGardenStage);
+      }
+    }
+
+    if (gardenFeedNum) gardenFeedNum.textContent = feed.num;
+    loadAndPlayVideo(cardFeedVideo, feed.video, 0);
+
+    if (modalGardenTitle) modalGardenTitle.textContent = feed.title;
+    if (modalGardenHeading) modalGardenHeading.textContent = feed.heading;
+    if (modalGardenDesc) modalGardenDesc.textContent = feed.desc;
+
+    if (activeModals.has(gardenModal)) {
+      loadAndPlayVideo(modalFeedVideo, feed.video, 0);
+    }
+  };
+
+  updateGardenFeed(0, false);
+
+  const updateTelemetryClocks = () => {
+    const timeStr = new Date().toTimeString().split(' ')[0];
+    if (gardenClock) gardenClock.textContent = timeStr;
+    if (modalGardenClock) modalGardenClock.textContent = timeStr;
+  };
+  updateTelemetryClocks();
+  setInterval(updateTelemetryClocks, 1000);
+
+  let gardenInterval = setInterval(() => updateGardenFeed(currentGardenIndex + 1, true), GARDEN_CYCLE_MS);
+  const resetGardenInterval = () => {
+    clearInterval(gardenInterval);
+    gardenInterval = setInterval(() => updateGardenFeed(currentGardenIndex + 1, true), GARDEN_CYCLE_MS);
+  };
+
+  if (growthCard) {
+    growthCard.addEventListener('mouseenter', () => clearInterval(gardenInterval));
+    growthCard.addEventListener('mouseleave', () => {
+      if (!activeModals.has(gardenModal)) resetGardenInterval();
+    });
+  }
+
+  document.querySelectorAll('.open-garden-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (isSwipeGuarded()) return;
+      e.preventDefault();
+      clearInterval(gardenInterval);
+      const feed = gardenFeeds[currentGardenIndex];
+      const syncTime = cardFeedVideo ? cardFeedVideo.currentTime || 0 : 0;
+
+      if (modalGardenTitle) modalGardenTitle.textContent = feed.title;
+      if (modalGardenHeading) modalGardenHeading.textContent = feed.heading;
+      if (modalGardenDesc) modalGardenDesc.textContent = feed.desc;
+
+      openModal(gardenModal);
+      loadAndPlayVideo(modalFeedVideo, feed.video, syncTime);
+      triggerCRTGlitch(modalGardenStage);
+    });
+  });
+
+  bindModalCloseEvents(gardenModal, () => {
+    if (modalFeedVideo) modalFeedVideo.pause();
+    closeModal(gardenModal);
+    resetGardenInterval();
+  });
+
+  const modalGardenPrev = document.getElementById('modal-garden-prev');
+  const modalGardenNext = document.getElementById('modal-garden-next');
+  if (modalGardenPrev) {
+    modalGardenPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateGardenFeed(currentGardenIndex - 1, true);
+    });
+  }
+  if (modalGardenNext) {
+    modalGardenNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateGardenFeed(currentGardenIndex + 1, true);
+    });
+  }
+
+  attachTouchSwipe(
+    cardGardenStage,
+    () => { updateGardenFeed(currentGardenIndex + 1, true); resetGardenInterval(); },
+    () => { updateGardenFeed(currentGardenIndex - 1, true); resetGardenInterval(); }
+  );
+  attachTouchSwipe(
+    modalGardenStage,
+    () => updateGardenFeed(currentGardenIndex + 1, true),
+    () => updateGardenFeed(currentGardenIndex - 1, true)
   );
 
-  // 4. Swipe Featured Project Pop-up Modal
-  enableSwipe(
-    document.getElementById('featured-project-modal'),
-    () => {
-      currentSlide = (currentSlide + 1) % slides.length;
-      updateProjectModalContent(currentSlide);
-      showSlide(currentSlide);
-    },
-    () => {
-      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-      updateProjectModalContent(currentSlide);
-      showSlide(currentSlide);
-    }
-  );
+  // ==========================================
+  // 5. KEYBOARD NAVIGATION (ESC & ARROWS)
+  // ==========================================
+  window.addEventListener('keydown', (e) => {
+    if (activeModals.size === 0) return;
 
-  // 5. Swipe Digital Archives Pop-up Modal
-  enableSwipe(
-    document.getElementById('digital-archives-modal'),
-    () => {
-      clearInterval(artCycleInterval);
-      currentArtIndex = (currentArtIndex + 1) % artImages.length;
-      loadArtImage(currentArtIndex);
-    },
-    () => {
-      clearInterval(artCycleInterval);
-      currentArtIndex = (currentArtIndex - 1 + artImages.length) % artImages.length;
-      loadArtImage(currentArtIndex);
+    if (e.key === 'Escape') {
+      const wasProjectOpen = activeModals.has(projectModal);
+      if (activeModals.has(gardenModal) && modalFeedVideo) {
+        modalFeedVideo.pause();
+      }
+      Array.from(activeModals).forEach(modal => closeModal(modal));
+      if (wasProjectOpen) {
+        updateProjectCardPreview(currentSlide, false);
+        resetProjectInterval();
+      }
+      resetArtInterval();
+      resetGardenInterval();
+    } else if (e.key === 'ArrowLeft') {
+      if (activeModals.has(projectModal)) updateProjectSlide(currentSlide - 1);
+      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex - 1, 'prev');
+      if (activeModals.has(gardenModal)) updateGardenFeed(currentGardenIndex - 1, true);
+    } else if (e.key === 'ArrowRight') {
+      if (activeModals.has(projectModal)) updateProjectSlide(currentSlide + 1);
+      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex + 1, 'next');
+      if (activeModals.has(gardenModal)) updateGardenFeed(currentGardenIndex + 1, true);
     }
-  );
+  });
 
-  // 6. Swipe Living Garden Full View Pop-up Modal
-  enableSwipe(
-    document.getElementById('living-garden-modal'),
-    () => {
-      clearInterval(feedInterval);
-      let target = (activeFeedIndex + 1) % feedLayers.length;
-      updateAllFeeds(target);
-    },
-    () => {
-      clearInterval(feedInterval);
-      let target = (activeFeedIndex - 1 + feedLayers.length) % feedLayers.length;
-      updateAllFeeds(target);
+  // ==========================================
+  // 6. UNIFIED DAILY FEED (GROW / TECH)
+  // ==========================================
+  const stripHtmlToText = (html) => {
+    if (!html) return '';
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    let text = (temp.textContent || temp.innerText || '').replace(/\s+/g, ' ').trim();
+
+    text = text
+      .replace(/\s*The post\s+.+?\s+(?:appeared first|first appeared)\s+on\s+[^.]+\.?/gi, '')
+      .replace(/^The post\s+.+?\s+(?:is by|by)\s+[^.]+\.\s*/i, '')
+      .replace(/\s*(?:Continue reading|Read more)\s*(?:»|\.{0,3}|…)?$/gi, '')
+      .trim();
+
+    return text.length > 130 ? `${text.substring(0, 130).trimEnd()}...` : text;
+  };
+
+  const extractImageFromHtml = (html) => {
+    if (!html) return null;
+    const match = html.match(/<img[^>]+src=["']([^"'>]+)["']/i);
+    if (match && match[1] && !match[1].includes('1x1') && !match[1].includes('pixel')) {
+      return match[1];
     }
-  );
+    return null;
+  };
+
+  const fetchViaRss2Json = async (sourceObj, defaultFallbackImg) => {
+    const endpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(sourceObj.url)}`;
+    const res = await fetch(endpoint);
+    if (!res.ok) throw new Error('rss2json HTTP error');
+    const data = await res.json();
+    if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
+      throw new Error('rss2json empty');
+    }
+    return data.items.slice(0, 2).map(item => {
+      const img =
+        item.thumbnail ||
+        (item.enclosure && (item.enclosure.link || item.enclosure.thumbnail)) ||
+        extractImageFromHtml(item.content || item.description) ||
+        defaultFallbackImg;
+      return {
+        category: sourceObj.category,
+        source: sourceObj.name,
+        title: item.title,
+        desc: stripHtmlToText(item.description || item.content) || `Latest update from ${sourceObj.name}.`,
+        link: item.link,
+        img
+      };
+    });
+  };
+
+  const fetchViaXmlProxy = async (sourceObj, defaultFallbackImg) => {
+    const proxies = [
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(sourceObj.url)}`,
+      `https://corsproxy.io/?${encodeURIComponent(sourceObj.url)}`
+    ];
+
+    for (const proxyUrl of proxies) {
+      try {
+        const res = await fetch(proxyUrl);
+        if (!res.ok) continue;
+        const xmlText = await res.text();
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+
+        const items = Array.from(xmlDoc.querySelectorAll('item, entry')).slice(0, 2);
+        if (items.length === 0) continue;
+
+        return items.map(node => {
+          const title = (node.querySelector('title')?.textContent || '').trim();
+          const linkNode = node.querySelector('link');
+          const link = (linkNode?.getAttribute('href') || linkNode?.textContent || '').trim();
+          const rawDesc =
+            node.querySelector('description')?.textContent ||
+            node.querySelector('summary')?.textContent ||
+            node.querySelector('content')?.textContent ||
+            '';
+          const encoded = node.getElementsByTagNameNS('*', 'encoded')[0]?.textContent || '';
+
+          let img = null;
+          const mediaContent = node.getElementsByTagNameNS('*', 'content')[0];
+          const mediaThumb = node.getElementsByTagNameNS('*', 'thumbnail')[0];
+          const enclosure = node.querySelector('enclosure');
+
+          if (mediaContent && mediaContent.getAttribute('url')) {
+            img = mediaContent.getAttribute('url');
+          } else if (mediaThumb && mediaThumb.getAttribute('url')) {
+            img = mediaThumb.getAttribute('url');
+          } else if (enclosure && enclosure.getAttribute('url')) {
+            img = enclosure.getAttribute('url');
+          } else {
+            img = extractImageFromHtml(encoded || rawDesc);
+          }
+
+          return {
+            category: sourceObj.category,
+            source: sourceObj.name,
+            title: title || `Latest from ${sourceObj.name}`,
+            desc: stripHtmlToText(rawDesc || encoded) || `Read the full article on ${sourceObj.name}.`,
+            link: link || 'https://github.com/PaulBKeys',
+            img: img || defaultFallbackImg
+          };
+        });
+      } catch (e) {}
+    }
+    throw new Error('All XML proxies failed');
+  };
+
+  const applyFeedThumbnail = (imgEl, newSrc, fallbackSrc) => {
+    if (!imgEl) return;
+    const safeFallback = fallbackSrc || 'images/livinggarden.png';
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.src = safeFallback;
+    };
+    imgEl.src = newSrc || safeFallback;
+  };
+
+  const initUnifiedDailyFeed = async () => {
+    const DAILY_CYCLE_MS = SITE_CONFIG.timings.dailyFeedCycleMs;
+    const FEED_CACHE_KEY = SITE_CONFIG.storageKeys.dailyFeed;
+    const CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
+
+    const cardEl = document.getElementById('daily-feed-card') || document.getElementById('daily-feed-link');
+    const linkEl = document.getElementById('daily-feed-link');
+    const headerLabelEl = document.getElementById('daily-feed-header-label');
+    const badgeEl = document.getElementById('daily-source-badge');
+    const titleEl = document.getElementById('daily-link-title');
+    const descEl = document.getElementById('daily-link-desc');
+    const imgEl = document.getElementById('daily-link-img');
+    const textWrapEl = document.getElementById('daily-text-wrap');
+    const filterBtns = document.querySelectorAll('.feed-filter-btn');
+
+    if (!cardEl || !linkEl || !titleEl) return;
+
+    const { growFeedSources, techFeedSources, growFallbackPool, techFallbackPool } = SITE_CONFIG;
+
+    let masterPool = [
+      growFallbackPool[0],
+      techFallbackPool[0],
+      growFallbackPool[1],
+      techFallbackPool[1],
+      growFallbackPool[2],
+      techFallbackPool[2]
+    ];
+    let currentIndex = 0;
+    let feedRenderTimer = null;
+
+    const syncFilterPills = (category) => {
+      filterBtns.forEach(btn => {
+        const isActive = btn.getAttribute('data-feed-mode') === category;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    };
+
+    const renderDailyItem = (item, immediate = false) => {
+      if (!item) return;
+      if (feedRenderTimer) {
+        clearTimeout(feedRenderTimer);
+        feedRenderTimer = null;
+      }
+
+      const isTech = item.category === 'tech';
+      const defaultFallback = isTech ? 'images/server2.png' : 'images/livinggarden.png';
+
+      cardEl.classList.toggle('theme-cyan', isTech);
+      cardEl.classList.toggle('theme-green', !isTech);
+      syncFilterPills(item.category);
+      if (headerLabelEl) {
+        headerLabelEl.textContent = isTech ? 'TECH DECK' : 'GROW FEED';
+      }
+
+      const applyContent = () => {
+        if (badgeEl) badgeEl.textContent = item.source;
+        titleEl.textContent = item.title;
+        if (descEl) descEl.textContent = item.desc;
+        linkEl.href = item.link;
+        linkEl.title = `[${item.source}] ${item.title}`;
+        applyFeedThumbnail(imgEl, item.img, defaultFallback);
+      };
+
+      if (immediate) {
+        if (textWrapEl) textWrapEl.classList.remove('feed-fade-transition');
+        applyContent();
+        return;
+      }
+
+      if (textWrapEl) textWrapEl.classList.add('feed-fade-transition');
+
+      feedRenderTimer = setTimeout(() => {
+        applyContent();
+        if (textWrapEl) textWrapEl.classList.remove('feed-fade-transition');
+        feedRenderTimer = null;
+      }, 160);
+    };
+
+    const stepFeed = (delta = 1) => {
+      if (masterPool.length === 0) return;
+      currentIndex = (currentIndex + delta + masterPool.length) % masterPool.length;
+      renderDailyItem(masterPool[currentIndex]);
+    };
+
+    const jumpToCategory = (category) => {
+      if (masterPool.length === 0) return;
+      for (let offset = 1; offset <= masterPool.length; offset++) {
+        const idx = (currentIndex + offset) % masterPool.length;
+        if (masterPool[idx].category === category) {
+          currentIndex = idx;
+          renderDailyItem(masterPool[currentIndex]);
+          return;
+        }
+      }
+    };
+
+    let dailyTimer = setInterval(() => stepFeed(1), DAILY_CYCLE_MS);
+    const resetDailyTimer = () => {
+      clearInterval(dailyTimer);
+      dailyTimer = setInterval(() => stepFeed(1), DAILY_CYCLE_MS);
+    };
+
+    cardEl.addEventListener('mouseenter', () => clearInterval(dailyTimer));
+    cardEl.addEventListener('mouseleave', resetDailyTimer);
+
+    attachTouchSwipe(
+      cardEl,
+      () => { stepFeed(1); resetDailyTimer(); },
+      () => { stepFeed(-1); resetDailyTimer(); },
+      '.feed-mode-pills'
+    );
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const targetCategory = btn.getAttribute('data-feed-mode');
+        if (targetCategory) {
+          jumpToCategory(targetCategory);
+          resetDailyTimer();
+        }
+      });
+    });
+
+    let didInitialRender = false;
+    try {
+      const cachedRaw = localStorage.getItem(FEED_CACHE_KEY);
+      if (cachedRaw) {
+        const cachedObj = JSON.parse(cachedRaw);
+        if (cachedObj && Array.isArray(cachedObj.items) && cachedObj.items.length > 0) {
+          masterPool = cachedObj.items;
+          currentIndex = 0;
+          renderDailyItem(masterPool[0], true);
+          didInitialRender = true;
+          if (Date.now() - cachedObj.timestamp < CACHE_TTL_MS) {
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+
+    if (!didInitialRender) {
+      renderDailyItem(masterPool[0], true);
+    }
+
+    const allSources = [...growFeedSources, ...techFeedSources];
+    const fetchedLists = await Promise.all(
+      allSources.map(async (src) => {
+        const fallbackImg = src.category === 'tech' ? 'images/server2.png' : 'images/livinggarden.png';
+        try {
+          return await fetchViaRss2Json(src, fallbackImg);
+        } catch (e1) {
+          try {
+            return await fetchViaXmlProxy(src, fallbackImg);
+          } catch (e2) {
+            return [];
+          }
+        }
+      })
+    );
+
+    const growLists = fetchedLists.slice(0, growFeedSources.length).flat();
+    const techLists = fetchedLists.slice(growFeedSources.length).flat();
+
+    const interleaved = [];
+    const maxLen = Math.max(growLists.length, techLists.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (growLists[i]) interleaved.push(growLists[i]);
+      if (techLists[i]) interleaved.push(techLists[i]);
+    }
+
+    if (interleaved.length > 0) {
+      const activeCategory = masterPool[currentIndex]?.category;
+      masterPool = interleaved;
+      const matchIdx = activeCategory
+        ? masterPool.findIndex(item => item.category === activeCategory)
+        : 0;
+      currentIndex = matchIdx >= 0 ? matchIdx : 0;
+      renderDailyItem(masterPool[currentIndex]);
+      try {
+        localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({
+          timestamp: Date.now(),
+          items: interleaved
+        }));
+      } catch (e) {}
+    }
+  };
+
+  initUnifiedDailyFeed();
+
+  // ==========================================
+  // 7. GITHUB TELEMETRY
+  // ==========================================
+  const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
+  const GH_API_BASE = SITE_CONFIG.github.apiBase;
+  const GH_CACHE_KEY = SITE_CONFIG.storageKeys.github;
+  const GH_CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
+  const defaultLangSplit = SITE_CONFIG.github.defaultLangSplit;
+
+  const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
+    const commitsHtml = commitsList.slice(0, 3).map(c => {
+      const safeUrl = escapeHtml(c.url || GH_REPO_URL);
+      const safeDate = escapeHtml(c.dateStr);
+      const safeHash = escapeHtml(c.hash);
+      const safeMsg = escapeHtml(c.msg);
+      return `
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="github-commit-link" title="View commit on GitHub: ${safeMsg}">
+          <span class="gh-commit-date">${safeDate}</span> <span class="gh-commit-hash">#${safeHash}</span>
+          <span class="github-commit-msg">${safeMsg}</span>
+        </a>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="gh-commits-list">
+        ${commitsHtml}
+      </div>
+      <div class="gh-telemetry-wrap">
+        <div class="gh-lang-bar" title="Repository Code Composition">
+          <span class="gh-lang-seg gh-seg-html" style="width: ${langSplit.html}%"></span>
+          <span class="gh-lang-seg gh-seg-css" style="width: ${langSplit.css}%"></span>
+          <span class="gh-lang-seg gh-seg-js" style="width: ${langSplit.js}%"></span>
+        </div>
+        <div class="gh-lang-legend">
+          <div class="gh-legend-items">
+            <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-html"></i>HTML ${langSplit.html}%</span>
+            <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-css"></i>CSS ${langSplit.css}%</span>
+            <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-js"></i>JS ${langSplit.js}%</span>
+          </div>
+          <span class="gh-branch-tag">MAIN &#10003;</span>
+        </div>
+      </div>
+    `;
+  };
+
+  const fetchGitHub = async () => {
+    const container = document.getElementById('github-feed-content');
+    if (!container) return;
+
+    let cachedData = null;
+    try {
+      const cachedRaw = localStorage.getItem(GH_CACHE_KEY);
+      if (cachedRaw) {
+        cachedData = JSON.parse(cachedRaw);
+        if (cachedData && Array.isArray(cachedData.commits) && cachedData.commits.length > 0) {
+          renderGitHubTelemetry(container, cachedData.commits, cachedData.langSplit || defaultLangSplit);
+          if (Date.now() - cachedData.timestamp < GH_CACHE_TTL_MS) {
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+
+    let langSplit = (cachedData && cachedData.langSplit) ? { ...cachedData.langSplit } : { ...defaultLangSplit };
+
+    try {
+      const [commitsRes, langsRes] = await Promise.all([
+        fetch(`${GH_API_BASE}/commits?per_page=3`),
+        fetch(`${GH_API_BASE}/languages`)
+      ]);
+
+      if (langsRes.ok) {
+        const langBytes = await langsRes.json();
+        const hBytes = langBytes.HTML || 0;
+        const cBytes = langBytes.CSS || 0;
+        const jBytes = langBytes.JavaScript || 0;
+        const total = hBytes + cBytes + jBytes;
+        if (total > 0) {
+          const htmlPct = Math.max(5, Math.round((hBytes / total) * 100));
+          const cssPct = Math.max(5, Math.round((cBytes / total) * 100));
+          const jsPct = Math.max(5, 100 - htmlPct - cssPct);
+          langSplit = { html: htmlPct, css: cssPct, js: jsPct };
+        }
+      }
+
+      if (commitsRes.ok) {
+        const commits = await commitsRes.json();
+        if (Array.isArray(commits) && commits.length > 0) {
+          const formattedCommits = commits.slice(0, 3).map(c => {
+            const hash = c.sha.substring(0, 7);
+            const d = new Date(c.commit.author.date);
+            const dateStr = `[${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}]`;
+            const msg = c.commit.message.split('\n')[0];
+            const url = c.html_url || GH_REPO_URL;
+            return { hash, dateStr, msg, url };
+          });
+
+          try {
+            localStorage.setItem(GH_CACHE_KEY, JSON.stringify({
+              timestamp: Date.now(),
+              commits: formattedCommits,
+              langSplit
+            }));
+          } catch (e) {}
+
+          renderGitHubTelemetry(container, formattedCommits, langSplit);
+          return;
+        }
+      }
+    } catch (err) {}
+
+    if (cachedData && Array.isArray(cachedData.commits) && cachedData.commits.length > 0) {
+      renderGitHubTelemetry(container, cachedData.commits, langSplit);
+      return;
+    }
+
+    renderGitHubTelemetry(container, SITE_CONFIG.github.fallbackCommits, langSplit);
+  };
+
+  fetchGitHub();
+
+  // ==========================================
+  // 8. SPOTIFY PLAYBACK STATUS LISTENER
+  // ==========================================
+  const audioDeckCard = document.getElementById('audio-deck-card');
+  const audioStatusBadge = document.getElementById('audio-status-badge');
+
+  window.addEventListener('message', (e) => {
+    if (!e.origin || !e.origin.includes('spotify.com')) return;
+    try {
+      const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      if (data && data.type === 'playback_update' && data.payload && audioDeckCard) {
+        const isPlaying = !data.payload.isPaused;
+        audioDeckCard.classList.toggle('audio-playing', isPlaying);
+        if (audioStatusBadge) {
+          audioStatusBadge.textContent = isPlaying ? 'PLAYING' : 'STANDBY';
+        }
+      }
+    } catch (err) {}
+  });
+
+  // ==========================================
+  // 9. DARK / LIGHT THEME SWITCHER
+  // ==========================================
+  const THEME_STORAGE_KEY = SITE_CONFIG.storageKeys.theme;
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const darkOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-dark') : null;
+  const lightOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-light') : null;
+
+  const applyTheme = (themeId) => {
+    const isLight = themeId === 'light';
+    if (isLight) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+
+    if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', String(isLight));
+    if (darkOpt) darkOpt.classList.toggle('active', !isLight);
+    if (lightOpt) lightOpt.classList.toggle('active', isLight);
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
+    } catch (e) {}
+  };
+
+  let savedTheme = 'dark';
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') savedTheme = stored;
+  } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isCurrentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
+      applyTheme(isCurrentlyLight ? 'dark' : 'light');
+    });
+  }
 
 });

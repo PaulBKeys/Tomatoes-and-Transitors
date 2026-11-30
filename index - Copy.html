@@ -3,381 +3,446 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tomatoes & Transistors</title>
+  <title>Tomatoes &amp; Transistors</title>
+  <meta name="description" content="Tomatoes &amp; Transistors — The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
+  <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
+  <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and indoor horticulture.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tomatoesandtransistors.com/">
+  <meta property="og:image" content="https://tomatoesandtransistors.com/images/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060c' stroke='%23334155' stroke-width='3'/%3E%3Crect x='12' y='4' width='40' height='3' rx='1.5' fill='%23FF2A2A'/%3E%3Ctext x='18' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23FF2A2A'%3ET%3C/text%3E%3Ccircle cx='32' cy='35' r='4' fill='%2300E639'/%3E%3Ctext x='46' y='43' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%23f4f7fb'%3ET%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme flash before stylesheet loads -->
+  <script>
+    try {
+      if (localStorage.getItem('tt_site_theme_v1') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
-  <div class="page-wrapper">
-    
-    <!-- NAVBAR CONTAINER -->
-    <nav class="navbar">
-      <div class="navbar-links-container">
-        <a href="#home" class="nav-link" id="nav-home">HOME</a>
-        <a href="#projects" class="nav-link" id="nav-projects">PROJECTS</a>
-        <a href="#growth" class="nav-link" id="nav-growth">GROWTH</a>
-        <a href="#archives" class="nav-link" id="nav-archives">ARCHIVES</a>
-      </div>
-    </nav>
-    
-    <!-- HERO BANNER SECTION -->
-    <header class="hero-section">
-      <img src="images/banner.png" alt="Tomatoes & Transistors Banner" class="banner">
-      <div class="hero-title-overlay">
-        <h1 class="banner-title-top">TOMATOES</h1>
-        <div class="banner-divider-row">
-          <div class="line-left"></div>
-          <span class="divider-amp">&amp;</span>
-          <div class="line-right"></div>
+
+  <!-- AMBIENT BACKGROUND GLOW & BENCH GRID -->
+  <div class="ambient-glow"></div>
+
+  <!-- ========================================== -->
+  <!-- 1. HERO HEADER                             -->
+  <!-- ========================================== -->
+  <div class="hero-outer-wrapper" id="home">
+    <header class="global-hero">
+
+      <!-- Left Column: Nav & Logo Plaque -->
+      <div class="hero-identity-dock">
+
+        <nav class="dock-nav" aria-label="Main Navigation">
+          <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
+          <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects">PROJECTS</a>
+          <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth">GROWTH</a>
+          <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives">ARCHIVES</a>
+          <div class="dock-nav-tools">
+            <button type="button" class="nav-tool-btn open-about-modal" data-target="about-card" title="About Paul Keys" aria-label="About Paul Keys">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>ABOUT</span>
+            </button>
+            <span class="nav-tool-divider"></span>
+            <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="nav-tool-btn nav-linkedin-btn" title="Connect on LinkedIn" aria-label="LinkedIn Profile">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LINKEDIN</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="logo-plaque" aria-label="Tomatoes & Transistors">
+          <div class="plaque-title-red">TOMATOES</div>
+          <div class="plaque-divider-wrap">
+            <span class="plaque-line"></span>
+            <span class="plaque-amp">&amp;</span>
+            <span class="plaque-line"></span>
+          </div>
+          <div class="plaque-title-white">TRANSISTORS</div>
+          <div class="plaque-subtitles">
+            <span class="sub-green">GROWING IDEAS.</span>
+            <span class="sub-red">BUILDING TECHNOLOGY.</span>
+            <span class="sub-muted">SHARING KNOWLEDGE.</span>
+          </div>
         </div>
-        <h1 class="banner-title-bottom">TRANSISTORS</h1>
-        <p class="banner-tagline">
-          <span class="text-green">GROWING IDEAS.</span> 
-          <span class="text-red">BUILDING TECHNOLOGY.</span> 
-          SHARING KNOWLEDGE.
-        </p>
+
       </div>
+
+      <!-- Right Column: Workshop Banner & Floating Theme Switch -->
+      <div class="hero-media-wrap">
+        <img src="images/banner.png" alt="Tomatoes & Transistors Workshop" class="hero-banner-img">
+        <button type="button" id="theme-toggle-btn" class="theme-pill-switch floating-theme-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
+          <span class="theme-opt theme-opt-dark active">DARK</span>
+          <span class="theme-opt theme-opt-light">LIGHT</span>
+        </button>
+      </div>
+
     </header>
+  </div>
 
-    <!-- CONTENT GRID SECTION -->
-    <section class="content-grid-section">
-      <div class="dashboard-main-area planb-grid-container">
-        
-        <!-- LEFT COLUMN -->
-        <div class="planb-left-column">
-          
-          <!-- FEATURED PROJECTS CARD -->
-          <article class="site-card planb-card card-lists card-featured-red" id="featured-projects-card">
-            <div class="unified-card-header">
-              <span class="header-title-wrapper">
-                <span class="card-header-icon"></span>
-                FEATURED PROJECTS
-              </span>
+  <!-- ========================================== -->
+  <!-- 2. MAIN DASHBOARD (BENTO GRID)             -->
+  <!-- ========================================== -->
+  <div class="dashboard-wrapper">
+    <main class="bento-grid">
+
+      <!-- COLUMN 1: LEFT (Featured Project + About & GitHub) -->
+      <div class="bento-col-left">
+
+        <!-- FEATURED PROJECT CARD -->
+        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span>FEATURED PROJECT</span>
             </div>
-            <div class="card-inner-content project-carousel-container">
-              
-              <!-- Carousel Slides -->
-              <div class="project-slides-wrapper">
-                
-                <!-- Slide 1 -->
-                <div class="project-slide active" data-index="0">
-                  <div class="project-thumb-wrapper open-project-modal-btn" title="Click to expand">
-                    <img src="images/mock1.png" alt="Project 1 Mockup" class="project-thumb-img">
-                  </div>
-                  
-                  <div class="project-text-wrapper">
-                    <h4 class="project-slide-title">TOMATOES &amp; TRANSISTORS</h4>
-                    <p class="project-slide-desc">A retro CRT-styled personal dashboard hub built from scratch using custom CSS grid layouts and vanilla JavaScript.</p>
-                  </div>
-                </div>
+            <div class="header-controls-group">
+              <span class="hud-badge">3 SHOTS</span>
+              <span class="hud-badge">[ FULL VIEW &#8599; ]</span>
+            </div>
+          </div>
 
-                <!-- Slide 2 -->
-                <div class="project-slide" data-index="1">
-                  <div class="project-thumb-wrapper open-project-modal-btn" title="Click to expand">
-                    <img src="images/mock2.png" alt="Project 2 Mockup" class="project-thumb-img">
-                  </div>
-                  <div class="carousel-dots-container">
-                    <span class="carousel-dot" data-index="0"></span>
-                    <span class="carousel-dot active" data-index="1"></span>
-                    <span class="carousel-dot" data-index="2"></span>
-                  </div>
-                  <div class="project-text-wrapper">
-                    <h4 class="project-slide-title">LIVING GARDEN MONITOR</h4>
-                    <p class="project-slide-desc">An automated environment tracker logging VPD, temperature curves, and canopy health metrics in real time.</p>
-                  </div>
-                </div>
+          <div class="flagship-body">
+            <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors &mdash; Personal Telemetry Dashboard</h2>
+            <p class="bento-desc">
+              Built this bento-grid workshop dashboard from scratch with plain HTML, CSS, and vanilla JavaScript&mdash;bringing live GitHub repo stats, looping video feeds, daily RSS streams, and my 28-piece early-2000s digital art archive together on one bench.
+            </p>
 
-                <!-- Slide 3 -->
-                <div class="project-slide" data-index="2">
-                  <div class="project-thumb-wrapper open-project-modal-btn" title="Click to expand">
-                    <img src="images/mock3.png" alt="Project 3 Mockup" class="project-thumb-img">
-                  </div>
-                  <div class="carousel-dots-container">
-                    <span class="carousel-dot" data-index="0"></span>
-                    <span class="carousel-dot" data-index="1"></span>
-                    <span class="carousel-dot active" data-index="2"></span>
-                  </div>
-                  <div class="project-text-wrapper">
-                    <h4 class="project-slide-title">SYSTEM TERMINAL LOG</h4>
-                    <p class="project-slide-desc">An interactive retro computing fact engine mimicking vintage command-line data output streams.</p>
-                  </div>
-                </div>
+            <div class="tech-stack-pills" aria-label="Tech stack">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS Grid</span>
+              <span class="tech-pill">Vanilla JS (ES6+)</span>
+              <span class="tech-pill">GitHub REST API</span>
+              <span class="tech-pill">Git &amp; GitHub Pages</span>
+              <span class="tech-pill">Custom DNS</span>
+            </div>
 
+            <div class="flagship-media-preview">
+              <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
+              <span id="flagship-preview-tag" class="preview-corner-tag">VS CODE // MAIN.JS</span>
+            </div>
+
+            <ul class="project-highlights-list">
+              <li><strong>Live GitHub Telemetry:</strong> Pulls recent commit hashes, messages, and language splits straight from the GitHub REST API with local caching and offline fallbacks.</li>
+              <li><strong>Framework-Free Bento Layout:</strong> Hand-coded CSS Grid dashboard with HUD modals, touch-swipe carousels, and Dark/Light switching&mdash;zero frameworks or build steps.</li>
+              <li><strong>Built &amp; Shipped End-to-End:</strong> Written in VS Code, tracked across 50+ Git commits, and deployed straight from GitHub Pages to a custom domain.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Bottom-Left Split: About Me & GitHub Telemetry -->
+        <div class="bento-split">
+
+          <!-- ABOUT ME CARD -->
+          <div id="about-card" class="bento-card theme-amber open-about-modal stretch-card clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>ABOUT ME</span>
               </div>
-
-              
-
+              <span class="hud-badge">[ BIO ]</span>
             </div>
-          </article>
 
-          <!-- BOTTOM SPLIT ROW FOR ABOUT ME & ART CARDS -->
-          <div class="left-bottom-split-row">
-            
-            <!-- ABOUT ME CARD (Amber Theme) -->
-            <article class="site-card planb-card card-lists" id="about-me-card" title="Click to read bio">
-              <div class="card-inner-content about-single-container">
-                <div class="about-thumb-wrapper">
-                  <img src="images/ABthumb.png" alt="Paul Portrait" class="about-thumb-img">
-                </div>
-                <div class="about-text-wrapper">
-                  <div style="display: flex; align-items: center; margin-bottom: 4px;">
-                    <span class="card-header-icon" style="background-color: #f59e0b !important; box-shadow: 0 0 8px #f59e0b !important; width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
-                    <span style="font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1.2px; color: #f59e0b;">ABOUT ME</span>
+            <div class="about-expanded-body">
+              <div class="about-top-row">
+                <img src="images/ABthumb.png" alt="Paul Keys" class="bento-avatar">
+                <div class="about-headline-group">
+                  <div class="bento-title title-tight">Paul Keys</div>
+                  <div class="about-role-sub">Networking Student &bull; Builder</div>
+                  <div class="about-mini-pills">
+                    <span class="mini-pill">Networking @ DSCC</span>
+                    <span class="mini-pill">Web &amp; AI</span>
+                    <span class="mini-pill">Maker</span>
                   </div>
-                  <p class="about-bio-text">Air Force avionics vet and former diesel mechanic. Today, I'm channeling decades of troubleshooting into studying Computer & Information Systems at Dyersburg State.</p>
                 </div>
               </div>
-            </article>
-
-            <!-- ART CARD (Synthwave Purple Theme with Auto-Fade Cycler) -->
-            <article class="site-card planb-card card-lists" id="art-card" title="Click to open gallery">
-              <div class="card-inner-content about-single-container">
-                <div class="about-thumb-wrapper archive-thumb-wrapper">
-                  <img id="art-card-thumb" src="" alt="3D Art Render" class="about-thumb-img archive-thumb-img">
-                </div>
-                <div class="about-text-wrapper">
-                  <div style="display: flex; align-items: center; margin-bottom: 4px;">
-                    <span class="card-header-icon" style="background-color: #a855f7 !important; box-shadow: 0 0 8px #a855f7 !important; width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
-                    <span style="font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1.2px; color: #a855f7;">ART</span>
-                  </div>
-                  <p class="about-bio-text" id="art-card-title">Early 2000s digital landscape and 3D render archive.</p>
-                </div>
+              <div class="bento-desc clamp-3 about-bio-desc">
+                From soldering 1980s Sinclair ZX81 keyboards and spending 15 years as a diesel mechanic to full-time Networking studies, web development, and indoor horticulture.
               </div>
-            </article>
+            </div>
 
+            <div class="about-card-footer">
+              <span class="about-footer-hint">CLICK FOR FULL BIO &rarr;</span>
+            </div>
           </div>
 
-        </div>
-
-        <!-- RIGHT COLUMN -->
-        <div class="planb-right-column">
-          <div class="unified-right-container" id="unified-right-container">
-            
-            <!-- LIVING GARDEN MONITOR -->
-            <article class="site-card planb-card card-garden card-bg-locked" id="living-garden-card">
-              <div class="garden-viewport-window">
-                <div class="garden-zoom-content feed-layer feed-1 active" id="feed-layer-1"></div>
-                <div class="garden-zoom-content feed-layer feed-2" id="feed-layer-2"></div>
-                <div class="garden-zoom-content feed-layer feed-3" id="feed-layer-3"></div>
-                <div class="garden-zoom-content feed-layer feed-4" id="feed-layer-4"></div>
-
-                <!-- Voltage Fluctuation Room Lighting & Shadow Overlay Layer -->
-                <div class="voltage-room-shadow-overlay"></div>
-
-                <div class="garden-viewport-overlay-header">
-                  <div class="garden-header-left">
-                    <span class="card-header-icon flash-dot"></span>
-                    <span class="garden-viewport-title" id="garden-title-label">LIVING GARDEN</span>
-                    <span id="live-timestamp" class="garden-timestamp">00:00:00</span>
-                  </div>
-                  <button type="button" class="garden-full-view-btn" id="open-garden-modal">[ FULL VIEW ]</button>
-                </div>
+          <!-- GITHUB TELEMETRY CARD -->
+          <div class="bento-card theme-red github-compact-card stretch-card">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>GITHUB TELEMETRY</span>
               </div>
-            </article>
-
-            <!-- BOTTOM SPLIT ROW: System Grow Feed & Tech Feed -->
-            <div class="bottom-split-row">
-              
-              <!-- SYSTEM GROW FEED CARD -->
-              <article class="site-card planb-card card-lists card-green-sub" id="green-sub-card">
-                <div class="unified-card-header green-header">
-                  <span class="header-title-wrapper">
-                    <span class="card-header-icon green-icon"></span>
-                    SYSTEM TELEMETRY // GROW FEED
-                  </span>
-                </div>
-                
-                <div class="card-inner-content feed-mock-container">
-                  <div class="feed-thumb-wrapper-top">
-                    <a href="#" id="grow-link-img" class="feed-link-wrapper" target="_blank" rel="noopener noreferrer" title="Open Original Grow Post">
-                      <img id="grow-thumb" src="images/livinggarden.png" alt="Grow Canopy Feed Mockup" class="feed-thumb-img-top">
-                    </a>
-                  </div>
-                  
-                  <div class="feed-text-wrapper-bottom">
-                    <h4 class="feed-track-title">
-                      <a href="#" id="grow-link-title" class="feed-title-link green-link" target="_blank" rel="noopener noreferrer">LOADING GROW STREAM...</a>
-                    </h4>
-                    <p class="feed-track-desc">
-                      <a href="#" id="grow-link-desc" class="feed-desc-link" target="_blank" rel="noopener noreferrer">Fetching live botanical telemetry and horticulture feed articles...</a>
-                    </p>
-                  </div>
-                </div>
-              </article>
-
-              <!-- TECH DECK FEED CARD -->
-              <article class="site-card planb-card card-lists" id="music-card">
-                <div class="unified-card-header blue-header">
-                  <span class="header-title-wrapper">
-                    <span class="card-header-icon blue-icon"></span>
-                    TECH DECK // SUB-ROUTINE FEED
-                  </span>
-                </div>
-                
-                <div class="card-inner-content feed-mock-container">
-                  <div class="feed-thumb-wrapper-top blue-border">
-                    <a href="#" id="rss-link-img" class="feed-link-wrapper" target="_blank" rel="noopener noreferrer" title="Open Original Post">
-                      <img id="rss-thumb" src="images/server.png" alt="Tech Sub-Routine Mockup" class="feed-thumb-img-top">
-                    </a>
-                  </div>
-                  
-                  <div class="feed-text-wrapper-bottom">
-                    <h4 class="feed-track-title">
-                      <a href="#" id="rss-link-title" class="feed-title-link blue-link" target="_blank" rel="noopener noreferrer">LOADING SUB-ROUTINE STREAM...</a>
-                    </h4>
-                    <p class="feed-track-desc">
-                      <a href="#" id="rss-link-desc" class="feed-desc-link" target="_blank" rel="noopener noreferrer">Fetching live network diagnostics and telemetry data from remote feed source...</a>
-                    </p>
-                  </div>
-                </div>
-              </article>
-
+              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
             </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- BOTTOM BANNER SECTION -->
-    <div class="bottom-banner-wrapper">
-      <div class="bottom-bar-quote">&gt; SYSTEM ARCHITECTURE VERIFIED // TOMATOES &amp; TRANSISTORS 2026</div>
-    </div>
-
-  </div>
-
-  <!-- ==========================================================
-       MODALS 
-       ========================================================== -->
-
-  <!-- ABOUT ME MODAL -->
-  <div id="about-me-modal" class="about-modal-overlay">
-    <div class="about-modal-container">
-      
-      <!-- Pinned Header -->
-      <div class="about-modal-header">
-        <h3 class="about-modal-heading">ABOUT ME</h3>
-        <button class="about-modal-close" id="close-about-modal">&times;</button>
-      </div>
-
-      <!-- Scrollable Grid Body -->
-      <div class="about-modal-grid">
-        <div class="about-modal-image-col">
-          <img src="images/abmethumb.png" alt="Paul Portrait" class="about-modal-img">
-        </div>
-        <div class="about-modal-text-col" id="about-modal-scroll-area">
-          <p>I spent a good part of my life moving around as a military brat, growing up mostly in Germany and the Philippines. For a long time, I lived a nomadic lifestyle, wandering through different places and jobs because I hadn't found my true direction yet.</p>
-          <p>Before I ever figured out where I was headed, I worked through a lifetime of varied experiences. I served in the U.S. Air Force until 1993, working as an avionics repair technician on LANTIRN systems for F-15 and F-16 aircraft. From there, my path took me through a relentless mix of heavy hands-on work—wiring massive server power distribution racks, mass-flashed software and BIOS updates across complex hardware configurations, and repairing a wide range of technical devices. I spent three years as a sawyer at a sawmill, ran a forklift at a chicken plant, turned wrenches as a diesel mechanic for a decade, and managed a resort in Wyoming with a team of fifteen.</p>
-          <p>My journey with technology started way back in the 1980s. One of my earliest memories is wiring up a mechanical keyboard with my dad to replace the soft-pad keyboard on our Sinclair ZX81. From there, I graduated to cracking small codes on a Commodore 64 using DOS and floppies, and took GW-BASIC and Pascal in high school. I can still remember pushing my school assignments all the way from the Philippines to Japan over a sluggish 9.6k baud modem. In the early 2000s, I dove headfirst into digital art and 3D design—using Terragen, Bryce, Vue 5 Infinite, Photoshop, and Swish just for the love of creating.</p>
-          <p>After that era, I stepped away from tech for a long time, and when I finally looked back, the whole landscape had transformed.</p>
-          <p>Today, I’m finally building my direction. I am a full-time student at Dyersburg State Community College pursuing an Associate of Applied Science in Business with a concentration in Computer and Information Systems, with my sights set on graduating in December 2028.</p>
-          <p>I've always been fascinated by how people communicate and analyze conversations, even though I've never considered myself much of a natural communicator—it's definitely an edge I'm working hard to smooth out. Coming back to school and putting myself out there is about more than just a degree; it's about taking everything I've lived, built, and repaired over the decades and finally channeling it into something permanent.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- LIVING GARDEN FULL VIEW MODAL -->
-  <div id="living-garden-modal" class="about-modal-overlay">
-    <div class="about-modal-container garden-modal-container-steel">
-      
-      <!-- Pinned Header -->
-      <div class="about-modal-header garden-modal-header-steel">
-        <button class="about-modal-close garden-modal-close-steel" id="close-garden-modal">&times;</button>
-      </div>
-      
-      <!-- Viewport Body -->
-      <div class="garden-modal-viewport">
-        <div class="garden-zoom-content modal-garden-pane active" id="modal-modal-layer-1"></div>
-        <div class="garden-zoom-content modal-garden-pane" id="modal-modal-layer-2"></div>
-        <div class="garden-zoom-content modal-garden-pane" id="modal-modal-layer-3"></div>
-        <div class="garden-zoom-content modal-garden-pane" id="modal-modal-layer-4"></div>
-
-        <!-- Voltage Fluctuation Room Lighting & Shadow Overlay Layer for Modal -->
-        <div class="voltage-room-shadow-overlay"></div>
-
-        <div class="garden-viewport-overlay-header" style="top: 16px; left: 16px; right: 16px;">
-          <div class="garden-header-left">
-            <span class="card-header-icon flash-dot"></span>
-            <span class="garden-viewport-title" id="modal-garden-title-label">LIVING GARDEN // FULL MONITOR FEED</span>
-            <span id="modal-live-timestamp" class="garden-timestamp">00:00:00</span>
-          </div>
-        </div>
-
-        <button type="button" class="carousel-nav-btn garden-nav-btn-steel prev-btn" id="modal-cam-prev" style="left: 20px;">&#10094;</button>
-        <button type="button" class="carousel-nav-btn garden-nav-btn-steel next-btn" id="modal-cam-next" style="right: 20px;">&#10095;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FEATURED PROJECT POPUP MODAL -->
-  <div id="featured-project-modal" class="about-modal-overlay">
-    <div class="about-modal-container project-modal-container-red">
-      
-      <!-- Pinned Header -->
-      <div class="about-modal-header project-modal-header-red">
-        <h3 id="modal-project-title" class="about-modal-heading project-modal-heading-red">PROJECT TITLE</h3>
-        <button class="about-modal-close project-modal-close-red" id="close-project-modal">&times;</button>
-      </div>
-      
-      <!-- Scrollable Grid Body -->
-      <div class="about-modal-grid project-modal-grid-red">
-        <div class="project-modal-img-wrapper">
-          <img id="modal-project-img" src="" alt="Project Expanded View" class="project-modal-img">
-        </div>
-        
-        <div class="project-modal-text-col">
-          <p id="modal-project-desc" class="project-modal-desc">Project description goes here.</p>
-          
-          <div class="project-modal-footer">
-            <div class="carousel-dots-container" id="modal-dots-container">
-              <span class="carousel-dot active" data-index="0"></span>
-              <span class="carousel-dot" data-index="1"></span>
-              <span class="carousel-dot" data-index="2"></span>
-            </div>
-            <div class="project-modal-nav-group">
-              <button type="button" class="carousel-nav-btn" id="modal-prev" style="position: static; transform: none;">&#10094;</button>
-              <button type="button" class="carousel-nav-btn" id="modal-next" style="position: static; transform: none;">&#10095;</button>
+            <div class="bento-terminal" id="github-feed-content">
+              Syncing repository telemetry...
             </div>
           </div>
+
         </div>
+
       </div>
 
-    </div>
-  </div>
+      <!-- COLUMN 2: MIDDLE (Combined Daily Feed + Live Feed) -->
+      <div class="bento-col-mid">
 
-  <!-- DIGITAL ARCHIVES MODAL -->
-  <div id="digital-archives-modal" class="about-modal-overlay">
-    <div class="about-modal-container archive-modal-container-purple">
-      
-      <!-- Pinned Header -->
-      <div class="about-modal-header archive-modal-header-purple">
-        <h3 class="about-modal-heading archive-modal-heading-purple">DIGITAL ARCHIVES // ART RENDERS</h3>
-        <button class="about-modal-close archive-modal-close-purple" id="close-archive-modal">&times;</button>
-      </div>
-      
-      <!-- Gallery Body -->
-      <div class="archive-modal-body">
-        <div class="archive-gallery-flex-row">
-          <button type="button" class="archive-external-nav-btn" id="modal-art-prev">&#10094;</button>
-          <div class="archive-modal-img-wrapper">
-            <img id="modal-art-img" src="" alt="3D Art Render" class="archive-modal-img">
+        <!-- DAILY FEED CARD -->
+        <div id="daily-feed-card" class="bento-card theme-green sync-top-card swipe-surface">
+          <div class="bento-header header-split daily-feed-header">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span id="daily-feed-header-label" class="daily-header-label">GROW FEED</span>
+            </div>
+            <div class="header-controls-group">
+              <div class="feed-mode-pills" role="group" aria-label="Feed Category Toggle">
+                <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
+                <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
+              </div>
+              <span class="hud-badge source-badge" id="daily-source-badge">EPIC GARDENING</span>
+            </div>
           </div>
-          <button type="button" class="archive-external-nav-btn" id="modal-art-next">&#10095;</button>
+
+          <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" id="daily-feed-link" class="card-link daily-content-link">
+            <div class="rss-img-wrap">
+              <img src="images/livinggarden.png" id="daily-link-img" data-fallback="images/livinggarden.png" referrerpolicy="no-referrer" alt="Daily Feed" class="bento-img rss-locked-img">
+            </div>
+            <div class="rss-text-wrap" id="daily-text-wrap">
+              <div class="bento-title clamp-2" id="daily-link-title">Soil Perlite Ratios, Fabric Grow Bags &amp; Root Zone Oxygenation Guide</div>
+              <div class="bento-desc clamp-2" id="daily-link-desc">How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.</div>
+            </div>
+          </a>
         </div>
-        
-        <div class="archive-modal-text-col" style="text-align: center; margin-top: 8px;">
-          <p id="modal-art-desc" class="project-modal-desc" style="margin: 0;"><strong>ARCHIVE RENDER</strong> — Early 2000s 3D digital landscape & render work.</p>
+
+        <!-- LIVE FEED CARD -->
+        <div id="growth" class="bento-card theme-amber stretch-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot pulse-dot"></span>
+              <span>LIVE FEED</span>
+              <span id="garden-feed-num" class="feed-cam-num">01</span>
+            </div>
+            <div class="header-controls-group">
+              <span id="garden-clock" class="hud-badge hud-time">00:00:00</span>
+              <span class="hud-badge">[ FULL VIEW ]</span>
+            </div>
+          </div>
+          <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
+            <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
         </div>
+
       </div>
 
+      <!-- COLUMN 3: RIGHT (Art Archive + Spotify Deck) -->
+      <div class="bento-col-right">
+
+        <!-- ART ARCHIVE CARD -->
+        <div id="archives" class="bento-card theme-purple sync-top-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span>ART ARCHIVE</span>
+            </div>
+            <div class="header-controls-group">
+              <span class="hud-badge" id="card-art-counter">1 / 28</span>
+              <span class="hud-badge">[ FULL VIEW ]</span>
+            </div>
+          </div>
+          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
+            <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
+            <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
+          </div>
+          <div class="rss-text-wrap">
+            <div class="art-caption-top">
+              <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
+              <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
+            </div>
+            <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
+          </div>
+        </div>
+
+        <!-- SPOTIFY AUDIO DECK -->
+        <div id="audio-deck-card" class="bento-card theme-gray stretch-card spotify-card">
+          <div class="bento-header header-split spotify-card-header">
+            <div class="header-title-group">
+              <span class="dot audio-status-dot"></span>
+              <span>AUDIO DECK</span>
+            </div>
+            <div class="header-controls-group">
+              <span class="hud-badge audio-status-badge" id="audio-status-badge">STANDBY</span>
+            </div>
+          </div>
+          <div class="spotify-frame-wrap">
+            <iframe
+              id="spotify-embed-iframe"
+              src="https://open.spotify.com/embed/playlist/02vLeYRWOdh9Nw9fRkVuyZ?utm_source=generator&theme=0"
+              allowfullscreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title="Fave - Tomatoes & Transistors | Spotify"
+              class="spotify-iframe">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 3. BOTTOM STATUS BAR                       -->
+  <!-- ========================================== -->
+  <div class="status-bar-wrapper">
+    <footer class="system-footer">
+      <span class="status-indicator-dot"></span>
+      <span class="footer-meta">&gt; BENCH ONLINE // COFFEE: NOMINAL // TOMATOES &amp; TRANSISTORS 2026<span class="terminal-cursor" aria-hidden="true"></span></span>
+    </footer>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 4. HUD MODALS                              -->
+  <!-- ========================================== -->
+
+  <!-- MODAL 1: ABOUT ME -->
+  <div id="about-me-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="hud-modal about-modal-wide theme-gray-modal modal-accent-amber">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span class="dot modal-dot-amber"></span>
+          <span class="title modal-title-amber" id="about-modal-title">// ABOUT PAUL KEYS</span>
+        </div>
+        <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body profile-layout">
+        <div class="profile-img-frame">
+          <img src="images/ABthumb.png" alt="Paul Keys" class="modal-img-full">
+        </div>
+        <div class="modal-text">
+          <h3 class="modal-bio-headline">Lifelong Tinkerer, Troubleshooter &amp; Systems Builder</h3>
+          <p>My obsession with how things work started in the 1980s—soldering a mechanical keyboard onto a Sinclair ZX81, writing GW-BASIC and Pascal on early home computers, and scripting MS-DOS batch files in Edlin. Before circling back to tech full-time, I spent decades troubleshooting complex systems in the real world: fifteen years turning wrenches as a diesel mechanic, running sawmills, repairing hardware at Zebra Technologies, and briefly working on fighter jet electronics in the early ’90s.</p>
+          <p>Today, at 53, I’m proof that it’s never too late to start a new chapter. I’m a full-time Networking student at Dyersburg State Community College, a remote AI data evaluator, and the builder behind <em>Tomatoes &amp; Transistors</em>. Whether I’m coding frontend interfaces in VS Code, exploring cloud and machine learning on Microsoft Learn, or dialing in VPD, LED spectrums, and canopy airflow in my indoor garden, I love building systems from the ground up.</p>
+          <div class="modal-badge-row">
+            <span class="modal-skill-pill">AAS Networking @ Dyersburg State</span>
+            <span class="modal-skill-pill">HTML / CSS / JS</span>
+            <span class="modal-skill-pill">AI &amp; Cloud Fundamentals</span>
+            <span class="modal-skill-pill">Indoor Horticulture &amp; VPD</span>
+            <span class="modal-skill-pill">Retro Computing &amp; 3D Art</span>
+          </div>
+          <div class="modal-links-row">
+            <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer" class="modal-action-link">GitHub Profile &rarr;</a>
+            <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="modal-action-link modal-linkedin-link">LinkedIn Profile &rarr;</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <!-- MODAL 2: FEATURED PROJECT CASE STUDY -->
+  <div id="featured-project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div id="project-modal-shell" class="hud-modal wide-modal theme-gray-modal modal-accent-red">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span id="modal-project-dot" class="dot modal-dot-red"></span>
+          <span class="title modal-title-red" id="modal-project-title">// PROJECT CASE STUDY</span>
+        </div>
+        <div class="modal-header-controls">
+          <span class="hud-badge" id="modal-project-counter">1 / 3</span>
+          <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body project-layout">
+        <div class="media-frame modal-carousel-frame swipe-surface" id="modal-project-touch">
+          <img id="modal-project-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js">
+        </div>
+        <div class="modal-text modal-caption-block">
+          <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous Screenshot">&#10094;</button>
+          <div class="modal-caption-text">
+            <h3 id="modal-project-heading" class="modal-item-heading">Tomatoes &amp; Transistors — VS Code Architecture</h3>
+            <p id="modal-project-desc" class="modal-clean-desc"></p>
+            <div id="modal-project-pills" class="tech-stack-pills modal-pills-center"></div>
+            <p id="modal-project-notes" class="modal-arch-notes"></p>
+          </div>
+          <button type="button" class="modal-nav-btn next" id="modal-proj-next" aria-label="Next Screenshot">&#10095;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DIGITAL ARCHIVES / ART GALLERY -->
+  <div id="digital-archives-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
+    <div class="hud-modal wide-modal theme-gray-modal modal-accent-purple">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span class="dot modal-dot-purple"></span>
+          <span class="title modal-title-purple" id="art-modal-title">// DIGITAL ARCHIVES — TERRAGEN + PS</span>
+        </div>
+        <div class="modal-header-controls">
+          <span class="hud-badge" id="modal-art-counter">1 / 28</span>
+          <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body project-layout">
+        <div class="media-frame modal-carousel-frame art-modal-stage swipe-surface" id="modal-art-touch">
+          <img id="modal-art-backdrop" src="images/art/limestone-peak1.jpg" alt="" aria-hidden="true" class="art-backdrop-img">
+          <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Limestone Peak 1" class="modal-art-foreground">
+        </div>
+        <div class="modal-text modal-caption-block">
+          <button type="button" class="modal-nav-btn prev" id="modal-art-prev" aria-label="Previous Render">&#10094;</button>
+          <div class="modal-caption-text">
+            <h3 id="modal-art-heading" class="modal-item-heading">Limestone Peak 1</h3>
+            <p id="modal-art-desc" class="modal-clean-desc">Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.</p>
+          </div>
+          <button type="button" class="modal-nav-btn next" id="modal-art-next" aria-label="Next Render">&#10095;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: LIVE FEED TELEMETRY -->
+  <div id="living-garden-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-garden-title">
+    <div class="hud-modal wide-modal theme-gray-modal modal-accent-amber">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span class="dot modal-dot-amber pulse-dot"></span>
+          <span class="title modal-title-amber" id="modal-garden-title">// LIVE FEED TELEMETRY — NODE 01</span>
+        </div>
+        <div class="modal-header-controls">
+          <span class="hud-badge hud-time" id="modal-garden-clock">00:00:00</span>
+          <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body project-layout">
+        <div class="media-frame modal-carousel-frame crt-viewport live-feed-stage swipe-surface" id="modal-garden-stage">
+          <video id="modal-feed-video" class="live-feed-video" src="images/growroom_2.mp4" muted loop playsinline preload="none"></video>
+        </div>
+        <div class="modal-text modal-caption-block">
+          <button type="button" class="modal-nav-btn prev" id="modal-garden-prev" aria-label="Previous Feed">&#10094;</button>
+          <div class="modal-caption-text">
+            <h3 id="modal-garden-heading" class="modal-item-heading">Canopy Feed 01 — Subterranean Cavern Sector</h3>
+            <p id="modal-garden-desc" class="modal-clean-desc">Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.</p>
+          </div>
+          <button type="button" class="modal-nav-btn next" id="modal-garden-next" aria-label="Next Feed">&#10095;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
