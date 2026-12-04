@@ -2,6 +2,10 @@
    TOMATOES & TRANSISTORS — SITE CONFIGURATION
    ================================================== */
 const SITE_CONFIG = {
+  contact: {
+    email: 'your.email@example.com'
+  },
+
   timings: {
     projectCycleMs: 11000,
     artCycleMs: 14000,
@@ -45,26 +49,26 @@ const SITE_CONFIG = {
   projects: [
     {
       tag: 'VS CODE // MAIN.JS',
-      title: 'Tomatoes & Transistors — VS Code Architecture (main.js)',
-      desc: 'Written in plain vanilla JavaScript with zero external dependencies—handling live API telemetry, modal controls, touch swipes, and media syncing from scratch.',
-      pills: ['HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Git & GitHub Pages', 'Custom DNS'],
-      notes: 'Workflow: Developed locally in VS Code with Git branching, Chrome DevTools debugging, and cached fallback states so cards stay online even when external feeds stall.',
+      title: 'Tomatoes & Transistors: Architecture & Debugging (main.js)',
+      desc: 'Assembled and debugged in plain vanilla JavaScript through an AI-assisted workflow, coordinating live API telemetry, modal controls, touch swipes, and media syncing with zero external dependencies.',
+      pills: ['AI-Assisted Dev', 'HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools'],
+      notes: 'Workflow: Managed locally in VS Code with Git commits, Chrome DevTools inspection, and cached fallback states so cards stay online even when external feeds stall.',
       img: 'images/VS_Dual.png'
     },
     {
       tag: 'DUAL MONITOR // LIVE DEV',
-      title: 'Tomatoes & Transistors — Dual-Monitor Live Development',
-      desc: 'Side-by-side layout work across the live bento dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
-      pills: ['VS Code', 'Chrome DevTools', 'Responsive CSS Grid', 'Git Workflow', 'Live Server'],
+      title: 'Tomatoes & Transistors: Dual-Monitor Live Debugging',
+      desc: 'Side-by-side layout tuning and visual QA across the live bento dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
+      pills: ['VS Code', 'Chrome DevTools', 'Visual QA', 'Responsive CSS Grid', 'Live Server'],
       notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
       img: 'images/Site_VS_Dual.png'
     },
     {
       tag: 'GITHUB // REPOSITORY',
-      title: 'Tomatoes & Transistors — GitHub Repository & Deployment',
-      desc: 'Public repository tracking 50+ commits across HTML, CSS, and JS—powering both the hosted site and the live commit telemetry card on the dashboard.',
-      pills: ['Git & GitHub', 'GitHub Pages', 'Custom CNAME / DNS', 'Version Control', 'README Documentation'],
-      notes: 'Deployment: Static hosting straight off the main branch via GitHub Pages with custom CNAME DNS routing and live repo stats pulled through the REST API.',
+      title: 'Tomatoes & Transistors: Deployment, DNS & Search Indexing',
+      desc: 'Public repository tracking 50+ commits across HTML, CSS, and JS, powering both the hosted site and the live commit telemetry card on the dashboard.',
+      pills: ['Git & GitHub Pages', 'Custom CNAME / DNS', 'Google Search Console', 'Favicon Suite', 'Version Control'],
+      notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, multi-device favicons, and live REST API stats.',
       img: 'images/Github_thumb.png'
     }
   ],
@@ -365,6 +369,58 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   bindModalCloseEvents(aboutModal);
+
+  // Contact Modal & One-Click Copy Email
+  const contactModal = document.getElementById('contact-modal');
+  const contactEmailDisplay = document.getElementById('contact-email-display');
+  const contactMailtoLink = document.getElementById('contact-mailto-link');
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const contactEmail = SITE_CONFIG.contact.email;
+  let copyResetTimer = null;
+
+  if (contactEmailDisplay) contactEmailDisplay.textContent = contactEmail;
+  if (contactMailtoLink) contactMailtoLink.href = `mailto:${contactEmail}`;
+
+  document.querySelectorAll('.open-contact-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(contactModal);
+    });
+  });
+  bindModalCloseEvents(contactModal);
+
+  const copyTextToClipboard = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand('copy');
+    document.body.removeChild(helper);
+  };
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await copyTextToClipboard(contactEmail);
+        copyEmailBtn.textContent = 'COPIED \u2713';
+        copyEmailBtn.classList.add('is-copied');
+      } catch (err) {
+        copyEmailBtn.textContent = 'COPY FAILED';
+      }
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyEmailBtn.textContent = 'COPY EMAIL';
+        copyEmailBtn.classList.remove('is-copied');
+      }, 2200);
+    });
+  }
 
   // ==========================================
   // 2. FLAGSHIP PROJECT CARD CYCLING & MODAL

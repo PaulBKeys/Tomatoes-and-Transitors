@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tomatoes &amp; Transistors</title>
-  <meta name="description" content="Tomatoes &amp; Transistors — The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
+  <meta name="description" content="Tomatoes &amp; Transistors: The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
   <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
   <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and indoor horticulture.">
   <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -57,12 +57,22 @@
   <div class="hero-outer-wrapper" id="home">
     <header class="global-hero">
 
-      <!-- Theme Switch (Floats top-right on desktop; stacks above nav on mobile) -->
+      <!-- Combined Utility Pill: Contact + Theme Switch -->
       <div class="hero-theme-bar">
-        <button type="button" id="theme-toggle-btn" class="theme-pill-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
-          <span class="theme-opt theme-opt-dark active">DARK</span>
-          <span class="theme-opt theme-opt-light">LIGHT</span>
-        </button>
+        <div class="hero-utility-pill">
+          <button type="button" id="contact-trigger-btn" class="utility-contact-btn open-contact-modal" title="Get in touch with Paul Keys" aria-label="Get in touch">
+            <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>GET IN TOUCH</span>
+          </button>
+          <span class="utility-pill-divider" aria-hidden="true"></span>
+          <button type="button" id="theme-toggle-btn" class="theme-pill-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
+            <span class="theme-opt theme-opt-dark active">DARK</span>
+            <span class="theme-opt theme-opt-light">LIGHT</span>
+          </button>
+        </div>
       </div>
 
       <!-- Left Column: Nav & Logo Plaque -->
@@ -124,7 +134,7 @@
   <div class="dashboard-wrapper">
     <main class="bento-grid">
 
-      <!-- COLUMN 1: LEFT (Featured Project + About & GitHub) -->
+      <!-- COLUMN 1: LEFT (Featured Project + Daily Feed & Art Archive) -->
       <div class="bento-col-left">
 
         <!-- FEATURED PROJECT CARD -->
@@ -141,18 +151,18 @@
           </div>
 
           <div class="flagship-body">
-            <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors &mdash; Personal Telemetry Dashboard</h2>
+            <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
             <p class="bento-desc">
-              Built this bento-grid workshop dashboard from scratch with plain HTML, CSS, and vanilla JavaScript&mdash;bringing live GitHub repo stats, looping video feeds, daily RSS streams, and my 28-piece early-2000s digital art archive together on one bench.
+              Designed and deployed this bento-grid workshop dashboard using an AI-assisted workflow (HTML, CSS, and vanilla JS), bringing live GitHub repo stats, looping video feeds, daily RSS streams, and my 28-piece early-2000s digital art archive onto one bench.
             </p>
 
             <div class="tech-stack-pills" aria-label="Tech stack">
-              <span class="tech-pill">HTML5</span>
-              <span class="tech-pill">CSS Grid</span>
+              <span class="tech-pill">AI-Assisted Dev</span>
+              <span class="tech-pill">HTML5 / CSS Grid</span>
               <span class="tech-pill">Vanilla JS (ES6+)</span>
               <span class="tech-pill">GitHub REST API</span>
               <span class="tech-pill">Git &amp; GitHub Pages</span>
-              <span class="tech-pill">Custom DNS</span>
+              <span class="tech-pill">Custom DNS &amp; SEO</span>
             </div>
 
             <div class="flagship-media-preview">
@@ -162,59 +172,64 @@
 
             <ul class="project-highlights-list">
               <li><strong>Live GitHub Telemetry:</strong> Pulls recent commit hashes, messages, and language splits straight from the GitHub REST API with local caching and offline fallbacks.</li>
-              <li><strong>Framework-Free Bento Layout:</strong> Hand-coded CSS Grid dashboard with HUD modals, touch-swipe carousels, and Dark/Light switching&mdash;zero frameworks or build steps.</li>
-              <li><strong>Built &amp; Shipped End-to-End:</strong> Written in VS Code, tracked across 50+ Git commits, and deployed straight from GitHub Pages to a custom domain.</li>
+              <li><strong>AI-Assisted Build &amp; Debugging:</strong> Directed, customized, and debugged a lightweight CSS Grid layout with HUD modals, touch-swipe carousels, and Dark/Light switching with zero frameworks or build steps.</li>
+              <li><strong>Deployed, Verified &amp; Indexed:</strong> Maintained in VS Code across 50+ Git commits, deployed via GitHub Pages with custom DNS, multi-device favicons, and Google Search Console verification.</li>
             </ul>
           </div>
         </article>
 
-        <!-- Bottom-Left Split: About Me & GitHub Telemetry -->
+        <!-- Bottom-Left Split: Daily Feed & Art Archive -->
         <div class="bento-split">
 
-          <!-- ABOUT ME CARD -->
-          <div id="about-card" class="bento-card theme-amber open-about-modal stretch-card clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
-            <div class="bento-header header-split">
+          <!-- DAILY FEED CARD -->
+          <div id="daily-feed-card" class="bento-card theme-green stretch-card swipe-surface">
+            <div class="bento-header header-split daily-feed-header">
               <div class="header-title-group">
                 <span class="dot"></span>
-                <span>ABOUT ME</span>
+                <span id="daily-feed-header-label">GROW FEED</span>
               </div>
-              <span class="hud-badge">[ BIO ]</span>
-            </div>
-
-            <div class="about-expanded-body">
-              <div class="about-top-row">
-                <img src="images/ABthumb.png" alt="Paul Keys" class="bento-avatar">
-                <div class="about-headline-group">
-                  <div class="bento-title title-tight">Paul Keys</div>
-                  <div class="about-role-sub">Networking Student &bull; Builder</div>
-                  <div class="about-mini-pills">
-                    <span class="mini-pill">Networking @ DSCC</span>
-                    <span class="mini-pill">Web &amp; AI</span>
-                    <span class="mini-pill">Maker</span>
-                  </div>
+              <div class="header-controls-group">
+                <div class="feed-mode-pills" role="group" aria-label="Feed Category Toggle">
+                  <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
+                  <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
                 </div>
-              </div>
-              <div class="bento-desc clamp-3 about-bio-desc">
-                From soldering 1980s Sinclair ZX81 keyboards and spending 15 years as a diesel mechanic to full-time Networking studies, web development, and indoor horticulture.
+                <span class="hud-badge source-badge" id="daily-source-badge">EPIC GARDENING</span>
               </div>
             </div>
 
-            <div class="about-card-footer">
-              <span class="about-footer-hint">CLICK FOR FULL BIO &rarr;</span>
-            </div>
+            <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" id="daily-feed-link" class="card-link daily-content-link">
+              <div class="rss-img-wrap">
+                <img src="images/livinggarden.png" id="daily-link-img" referrerpolicy="no-referrer" alt="Daily Feed" class="bento-img rss-locked-img">
+              </div>
+              <div class="rss-text-wrap" id="daily-text-wrap">
+                <div class="bento-title clamp-2" id="daily-link-title">Soil Perlite Ratios, Fabric Grow Bags &amp; Root Zone Oxygenation Guide</div>
+                <div class="bento-desc clamp-2" id="daily-link-desc">How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.</div>
+              </div>
+            </a>
           </div>
 
-          <!-- GITHUB TELEMETRY CARD -->
-          <div class="bento-card theme-red github-compact-card stretch-card">
+          <!-- ART ARCHIVE CARD -->
+          <div id="archives" class="bento-card theme-purple stretch-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot"></span>
-                <span>GITHUB TELEMETRY</span>
+                <span>ART ARCHIVE</span>
               </div>
-              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
+              <div class="header-controls-group">
+                <span class="hud-badge" id="card-art-counter">1 / 28</span>
+                <span class="hud-badge">[ FULL VIEW ]</span>
+              </div>
             </div>
-            <div class="bento-terminal" id="github-feed-content">
-              Syncing repository telemetry...
+            <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
+              <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
+              <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
+            </div>
+            <div class="rss-text-wrap">
+              <div class="art-caption-top">
+                <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
+                <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
+              </div>
+              <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
             </div>
           </div>
 
@@ -222,58 +237,53 @@
 
       </div>
 
-      <!-- COLUMNS 2 & 3: RIGHT SUB-GRID (Daily Feed / Art Archive + Live Feed / Audio Deck + Spanning Bay) -->
+      <!-- COLUMNS 2 & 3: RIGHT SUB-GRID (About Me / GitHub Telemetry + Live Feed / Audio Deck + Spanning Bay) -->
       <div class="bento-right-zone">
 
-        <!-- DAILY FEED CARD -->
-        <div id="daily-feed-card" class="bento-card theme-green sync-top-card swipe-surface">
-          <div class="bento-header header-split daily-feed-header">
-            <div class="header-title-group">
-              <span class="dot"></span>
-              <span id="daily-feed-header-label">GROW FEED</span>
-            </div>
-            <div class="header-controls-group">
-              <div class="feed-mode-pills" role="group" aria-label="Feed Category Toggle">
-                <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
-                <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
-              </div>
-              <span class="hud-badge source-badge" id="daily-source-badge">EPIC GARDENING</span>
-            </div>
-          </div>
-
-          <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" id="daily-feed-link" class="card-link daily-content-link">
-            <div class="rss-img-wrap">
-              <img src="images/livinggarden.png" id="daily-link-img" referrerpolicy="no-referrer" alt="Daily Feed" class="bento-img rss-locked-img">
-            </div>
-            <div class="rss-text-wrap" id="daily-text-wrap">
-              <div class="bento-title clamp-2" id="daily-link-title">Soil Perlite Ratios, Fabric Grow Bags &amp; Root Zone Oxygenation Guide</div>
-              <div class="bento-desc clamp-2" id="daily-link-desc">How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.</div>
-            </div>
-          </a>
-        </div>
-
-        <!-- ART ARCHIVE CARD -->
-        <div id="archives" class="bento-card theme-purple sync-top-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+        <!-- ABOUT ME CARD -->
+        <div id="about-card" class="bento-card theme-amber sync-top-card open-about-modal clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
-              <span>ART ARCHIVE</span>
+              <span>ABOUT ME</span>
             </div>
-            <div class="header-controls-group">
-              <span class="hud-badge" id="card-art-counter">1 / 28</span>
-              <span class="hud-badge">[ FULL VIEW ]</span>
+            <span class="hud-badge">[ BIO ]</span>
+          </div>
+
+          <div class="about-expanded-body">
+            <div class="about-top-row">
+              <img src="images/ABthumb.png" alt="Paul Keys" class="bento-avatar">
+              <div class="about-headline-group">
+                <div class="bento-title title-tight">Paul Keys</div>
+                <div class="about-role-sub">Networking Student &bull; Builder</div>
+                <div class="about-mini-pills">
+                  <span class="mini-pill">Networking @ DSCC</span>
+                  <span class="mini-pill">Web &amp; AI</span>
+                  <span class="mini-pill">Maker</span>
+                </div>
+              </div>
+            </div>
+            <div class="bento-desc clamp-3 about-bio-desc">
+              From soldering 1980s Sinclair ZX81 keyboards and spending 15 years as a diesel mechanic to full-time Networking studies, web development, and indoor horticulture.
             </div>
           </div>
-          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
-            <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
-            <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
+
+          <div class="about-card-footer">
+            <span class="about-footer-hint">CLICK FOR FULL BIO &rarr;</span>
           </div>
-          <div class="rss-text-wrap">
-            <div class="art-caption-top">
-              <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
-              <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
+        </div>
+
+        <!-- GITHUB TELEMETRY CARD -->
+        <div class="bento-card theme-red github-compact-card sync-top-card">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span>GITHUB TELEMETRY</span>
             </div>
-            <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
+            <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
+          </div>
+          <div class="bento-terminal" id="github-feed-content">
+            Syncing repository telemetry...
           </div>
         </div>
 
@@ -372,8 +382,8 @@
         </div>
         <div class="modal-text">
           <h3 class="modal-bio-headline">Lifelong Tinkerer, Troubleshooter &amp; Systems Builder</h3>
-          <p>My obsession with how things work started in the 1980s—soldering a mechanical keyboard onto a Sinclair ZX81, writing GW-BASIC and Pascal on early home computers, and scripting MS-DOS batch files in Edlin. Before circling back to tech full-time, I spent decades troubleshooting complex systems in the real world: fifteen years turning wrenches as a diesel mechanic, running sawmills, repairing hardware at Zebra Technologies, and briefly working on fighter jet electronics in the early ’90s.</p>
-          <p>Today, at 53, I’m proof that it’s never too late to start a new chapter. I’m a full-time Networking student at Dyersburg State Community College, a remote AI data evaluator, and the builder behind <em>Tomatoes &amp; Transistors</em>. Whether I’m coding frontend interfaces in VS Code, exploring cloud and machine learning on Microsoft Learn, or dialing in VPD, LED spectrums, and canopy airflow in my indoor garden, I love building systems from the ground up.</p>
+          <p>My obsession with how things work started in the 1980s: soldering a mechanical keyboard onto a Sinclair ZX81, writing GW-BASIC and Pascal on early home computers, and scripting MS-DOS batch files in Edlin. Before circling back to tech full-time, I spent decades troubleshooting complex systems in the real world: fifteen years turning wrenches as a diesel mechanic, running sawmills, repairing hardware at Zebra Technologies, and briefly working on fighter jet electronics in the early ’90s.</p>
+          <p>Today, at 53, I’m proof that it’s never too late to start a new chapter. I’m a full-time Networking student at Dyersburg State Community College, a remote AI data evaluator, and the builder behind <em>Tomatoes &amp; Transistors</em>. Whether I’m debugging frontend interfaces in VS Code, exploring cloud and machine learning on Microsoft Learn, or dialing in VPD, LED spectrums, and canopy airflow in my indoor garden, I love building systems from the ground up.</p>
           <div class="modal-badge-row">
             <span class="modal-skill-pill">AAS Networking @ Dyersburg State</span>
             <span class="modal-skill-pill">HTML / CSS / JS</span>
@@ -410,7 +420,7 @@
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous Screenshot">&#10094;</button>
           <div class="modal-caption-text">
-            <h3 id="modal-project-heading" class="modal-item-heading">Tomatoes &amp; Transistors — VS Code Architecture</h3>
+            <h3 id="modal-project-heading" class="modal-item-heading">Tomatoes &amp; Transistors: Architecture &amp; Debugging</h3>
             <p id="modal-project-desc" class="modal-clean-desc"></p>
             <div id="modal-project-pills" class="tech-stack-pills modal-pills-center"></div>
             <p id="modal-project-notes" class="modal-arch-notes"></p>
@@ -480,11 +490,51 @@
     </div>
   </div>
 
+  <!-- MODAL 5: GET IN TOUCH / CONTACT -->
+  <div id="contact-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="hud-modal contact-modal-compact theme-gray-modal modal-accent-cyan">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span class="dot modal-dot-cyan"></span>
+          <span class="title modal-title-cyan" id="contact-modal-title">// GET IN TOUCH</span>
+        </div>
+        <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body contact-modal-body">
+        <p class="contact-modal-intro">
+          Open to IT, networking, technical QA, and support roles. Copy my email with one click or connect directly below.
+        </p>
+
+        <div class="contact-email-box">
+          <div class="contact-email-meta">
+            <span class="contact-field-label">DIRECT EMAIL</span>
+            <span id="contact-email-display" class="contact-email-value">your.email@example.com</span>
+          </div>
+          <div class="contact-email-actions">
+            <button type="button" id="copy-email-btn" class="contact-copy-btn">COPY EMAIL</button>
+            <a id="contact-mailto-link" href="mailto:your.email@example.com" class="contact-mail-btn" title="Open default email app">MAIL &#8599;</a>
+          </div>
+        </div>
+
+        <div class="contact-links-grid">
+          <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="contact-link-btn contact-link-linkedin">
+            <span class="contact-link-title">LinkedIn</span>
+            <span class="contact-link-sub">Connect &amp; message &#8599;</span>
+          </a>
+          <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer" class="contact-link-btn contact-link-github">
+            <span class="contact-link-title">GitHub</span>
+            <span class="contact-link-sub">View repos &amp; commits &#8599;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MOBILE RETURN TO TOP -->
   <button type="button" id="mobile-back-to-top" class="mobile-back-to-top" aria-label="Return to top">
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
