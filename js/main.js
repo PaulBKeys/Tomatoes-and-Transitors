@@ -14,30 +14,35 @@ const SITE_CONFIG = {
   storageKeys: {
     theme: 'tt_site_theme_v1',
     dailyFeed: 'tt_unified_daily_pool_v2',
-    github: 'tt_github_telemetry_v3'
+    github: 'tt_github_telemetry_v4'
   },
 
   github: {
+    repoLabel: 'PaulBKeys / Tomatoes-and-Transitors',
     repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
     apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
-    defaultLangSplit: { html: 26, css: 43, js: 31 },
+    commitLimit: 10,
+    defaultLangSplit: { html: 21, css: 42, js: 37 },
     fallbackCommits: [
       {
-        dateStr: '[2026-10-17]',
-        hash: 'b45718c',
-        msg: 'Change_V9: Layout & telemetry updates',
+        dateStr: '[2026-12-10]',
+        hash: '93df6fb',
+        msg: 'Scan_line_V!',
+        author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-10-16]',
-        hash: '757754e',
-        msg: 'Change_V8: Live video feeds & Bento polish',
+        dateStr: '[2026-12-10]',
+        hash: '0d14370',
+        msg: 'UI_Polish_V10: Top bar, expanded plaque, mobile swipe & Inter/IBM Plex Mono',
+        author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-10-16]',
-        hash: 'fff7f2e',
-        msg: 'Change_V7: Unified telemetry & layout refinements',
+        dateStr: '[2026-12-10]',
+        hash: '7bdf9e7',
+        msg: 'SEO_&_Contact_Rev.1',
+        author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       }
     ]
@@ -47,8 +52,8 @@ const SITE_CONFIG = {
     {
       tag: 'VS CODE // MAIN.JS',
       title: 'Tomatoes & Transistors: Architecture & Debugging (main.js)',
-      desc: 'Assembled and debugged in plain vanilla JavaScript through an AI-assisted workflow, coordinating live API telemetry, modal controls, touch swipes, and media syncing with zero external dependencies.',
-      pills: ['AI-Assisted Dev', 'HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools'],
+      desc: 'Architected and debugged in plain vanilla JavaScript, coordinating live REST API telemetry, local caching, HUD modals, touch swipes, and media syncing with zero external dependencies.',
+      pills: ['HTML5 / CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools', 'AI-Assisted Workflow'],
       notes: 'Workflow: Managed locally in VS Code with Git commits, Chrome DevTools inspection, and cached fallback states so cards stay online even when external feeds stall.',
       img: 'images/VS_Dual.png'
     },
@@ -1183,12 +1188,101 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initUnifiedDailyFeed();
 
-  // GitHub telemetry
+  // GitHub telemetry & 10-commit repository modal
+  const GH_REPO_LABEL = SITE_CONFIG.github.repoLabel;
   const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
   const GH_API_BASE = SITE_CONFIG.github.apiBase;
+  const GH_COMMIT_LIMIT = SITE_CONFIG.github.commitLimit || 10;
   const GH_CACHE_KEY = SITE_CONFIG.storageKeys.github;
   const GH_CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
   const defaultLangSplit = SITE_CONFIG.github.defaultLangSplit;
+
+  const githubCard = document.getElementById('github-card');
+  const githubModal = document.getElementById('github-repo-modal');
+  const githubModalRepoName = document.getElementById('github-modal-repo-name');
+  const githubModalRepoBadge = document.getElementById('github-modal-repo-badge');
+  const githubModalRepoLink = document.getElementById('github-modal-repo-link');
+  const githubModalCommitsLink = document.getElementById('github-modal-commits-link');
+  const githubModalCount = document.getElementById('github-modal-count');
+  const githubModalLangBar = document.getElementById('github-modal-lang-bar');
+  const githubModalLangLegend = document.getElementById('github-modal-lang-legend');
+  const githubModalCommits = document.getElementById('github-modal-commits');
+
+  bindCardKeyboard(githubCard);
+
+  if (githubModalRepoName) githubModalRepoName.textContent = GH_REPO_LABEL;
+  if (githubModalRepoBadge) githubModalRepoBadge.href = GH_REPO_URL;
+  if (githubModalRepoLink) githubModalRepoLink.href = GH_REPO_URL;
+  if (githubModalCommitsLink) githubModalCommitsLink.href = `${GH_REPO_URL}/commits/main`;
+
+  document.querySelectorAll('.open-github-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      e.preventDefault();
+      openModal(githubModal);
+    });
+  });
+  bindModalCloseEvents(githubModal);
+
+  const buildLangBarSegmentsHtml = (langSplit) => `
+    <span class="gh-lang-seg gh-seg-html" style="width: ${langSplit.html}%"></span>
+    <span class="gh-lang-seg gh-seg-css" style="width: ${langSplit.css}%"></span>
+    <span class="gh-lang-seg gh-seg-js" style="width: ${langSplit.js}%"></span>
+  `;
+
+  const buildLangLegendItemsHtml = (langSplit) => `
+    <div class="gh-legend-items">
+      <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-html"></i>HTML ${langSplit.html}%</span>
+      <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-css"></i>CSS ${langSplit.css}%</span>
+      <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-js"></i>JS ${langSplit.js}%</span>
+    </div>
+  `;
+
+  const renderGitHubModal = (commitsList, langSplit = defaultLangSplit) => {
+    const visibleCommits = commitsList.slice(0, GH_COMMIT_LIMIT);
+
+    if (githubModalCount) {
+      const label = visibleCommits.length === 1 ? '1 COMMIT' : `${visibleCommits.length} COMMITS`;
+      githubModalCount.textContent = `LAST ${label}`;
+    }
+
+    if (githubModalLangBar) {
+      githubModalLangBar.innerHTML = buildLangBarSegmentsHtml(langSplit);
+    }
+
+    if (githubModalLangLegend) {
+      githubModalLangLegend.innerHTML = `
+        ${buildLangLegendItemsHtml(langSplit)}
+        <span class="gh-branch-tag">SYNCED LIVE</span>
+      `;
+    }
+
+    if (!githubModalCommits) return;
+
+    githubModalCommits.innerHTML = visibleCommits.map((c, idx) => {
+      const numStr = String(idx + 1).padStart(2, '0');
+      const safeUrl = escapeHtml(c.url || GH_REPO_URL);
+      const safeDate = escapeHtml(c.dateStr);
+      const safeHash = escapeHtml(c.hash);
+      const safeMsg = escapeHtml(c.msg);
+      const safeAuthor = escapeHtml(c.author || 'PaulBKeys');
+
+      return `
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="github-modal-commit-row" title="Open commit #${safeHash} on GitHub">
+          <span class="gh-modal-index">${numStr}</span>
+          <div class="gh-modal-commit-body">
+            <div class="gh-modal-commit-meta">
+              <span class="gh-commit-date">${safeDate}</span>
+              <span class="gh-commit-hash">#${safeHash}</span>
+              <span class="gh-modal-author">@${safeAuthor}</span>
+            </div>
+            <div class="gh-modal-commit-msg">${safeMsg}</div>
+          </div>
+          <span class="gh-modal-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      `;
+    }).join('');
+  };
 
   const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
     const commitsHtml = commitsList.slice(0, 3).map(c => {
@@ -1210,20 +1304,16 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="gh-telemetry-wrap">
         <div class="gh-lang-bar" title="Repository Code Composition">
-          <span class="gh-lang-seg gh-seg-html" style="width: ${langSplit.html}%"></span>
-          <span class="gh-lang-seg gh-seg-css" style="width: ${langSplit.css}%"></span>
-          <span class="gh-lang-seg gh-seg-js" style="width: ${langSplit.js}%"></span>
+          ${buildLangBarSegmentsHtml(langSplit)}
         </div>
         <div class="gh-lang-legend">
-          <div class="gh-legend-items">
-            <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-html"></i>HTML ${langSplit.html}%</span>
-            <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-css"></i>CSS ${langSplit.css}%</span>
-            <span class="gh-legend-item"><i class="gh-legend-dot gh-seg-js"></i>JS ${langSplit.js}%</span>
-          </div>
+          ${buildLangLegendItemsHtml(langSplit)}
           <span class="gh-branch-tag">MAIN &#10003;</span>
         </div>
       </div>
     `;
+
+    renderGitHubModal(commitsList, langSplit);
   };
 
   const fetchGitHub = async () => {
@@ -1248,7 +1338,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const [commitsRes, langsRes] = await Promise.all([
-        fetch(`${GH_API_BASE}/commits?per_page=3`),
+        fetch(`${GH_API_BASE}/commits?per_page=${GH_COMMIT_LIMIT}`),
         fetch(`${GH_API_BASE}/languages`)
       ]);
 
@@ -1269,13 +1359,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (commitsRes.ok) {
         const commits = await commitsRes.json();
         if (Array.isArray(commits) && commits.length > 0) {
-          const formattedCommits = commits.slice(0, 3).map(c => {
+          const formattedCommits = commits.slice(0, GH_COMMIT_LIMIT).map(c => {
             const hash = c.sha.substring(0, 7);
             const d = new Date(c.commit.author.date);
             const dateStr = `[${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}]`;
             const msg = c.commit.message.split('\n')[0];
+            const author = (c.author && c.author.login) || (c.commit && c.commit.author && c.commit.author.name) || 'PaulBKeys';
             const url = c.html_url || GH_REPO_URL;
-            return { hash, dateStr, msg, url };
+            return { hash, dateStr, msg, author, url };
           });
 
           try {

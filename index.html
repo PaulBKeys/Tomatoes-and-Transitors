@@ -62,7 +62,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -99,6 +99,18 @@
       <span class="command-trace" aria-hidden="true"></span>
 
       <div class="hero-utility-pill">
+        <!-- Drop your PDF into files/Paul_Keys_Resume.pdf when ready -->
+        <a href="#" onclick="return false;" aria-disabled="true" id="resume-trigger-btn" class="utility-resume-btn" title="Resume PDF coming soon" aria-label="Resume PDF coming soon">
+          <svg class="utility-icon utility-resume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <line x1="10" y1="9" x2="8" y2="9"></line>
+          </svg>
+          <span>RESUME</span>
+        </a>
+        <span class="utility-pill-divider" aria-hidden="true"></span>
         <button type="button" id="contact-trigger-btn" class="utility-contact-btn open-contact-modal" title="Get in touch with Paul Keys" aria-label="Get in touch">
           <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -160,16 +172,16 @@
           <div class="flagship-body">
             <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
             <p class="bento-desc">
-              Designed and deployed this bento-grid workshop dashboard using an AI-assisted workflow (HTML, CSS, and vanilla JS), bringing live GitHub repo stats, looping video feeds, daily RSS streams, and my 28-piece early-2000s digital art archive onto one bench.
+              Architected and deployed a zero-framework bento-grid dashboard in HTML, CSS Grid, and vanilla JS&mdash;integrating live GitHub REST API telemetry, local caching, daily RSS feeds, looping media, and a 28-piece digital art archive onto one bench.
             </p>
 
             <div class="tech-stack-pills" aria-label="Tech stack">
-              <span class="tech-pill">AI-Assisted Dev</span>
               <span class="tech-pill">HTML5 / CSS Grid</span>
               <span class="tech-pill">Vanilla JS (ES6+)</span>
               <span class="tech-pill">GitHub REST API</span>
               <span class="tech-pill">Git &amp; GitHub Pages</span>
               <span class="tech-pill">Custom DNS &amp; SEO</span>
+              <span class="tech-pill">AI-Assisted Workflow</span>
             </div>
 
             <div id="flagship-preview-touch" class="flagship-media-preview swipe-surface">
@@ -179,7 +191,7 @@
 
             <ul class="project-highlights-list">
               <li><strong>Live GitHub Telemetry:</strong> Pulls recent commit hashes, messages, and language splits straight from the GitHub REST API with local caching and offline fallbacks.</li>
-              <li><strong>AI-Assisted Build &amp; Debugging:</strong> Directed, customized, and debugged a lightweight CSS Grid layout with HUD modals, touch-swipe carousels, and Dark/Light switching with zero frameworks or build steps.</li>
+              <li><strong>Zero-Framework UI &amp; Debugging:</strong> Built and debugged a responsive CSS Grid layout featuring HUD modals, touch-swipe carousels, and Dark/Light theme switching with no build steps, leveraging an AI-assisted workflow for rapid iteration.</li>
               <li><strong>Deployed, Verified &amp; Indexed:</strong> Maintained in VS Code across 50+ Git commits, deployed via GitHub Pages with custom DNS, multi-device favicons, and Google Search Console verification.</li>
             </ul>
           </div>
@@ -266,7 +278,7 @@
               </div>
             </div>
             <div class="bento-desc clamp-3 about-bio-desc">
-              From soldering 1980s Sinclair ZX81 keyboards and spending 15 years as a diesel mechanic to full-time Networking studies, web development, and indoor horticulture.
+              From 1980s ZX81 soldering and 15 years in diesel diagnostics to full-time Networking studies, hands-on IT labs, and indoor growing.
             </div>
           </div>
 
@@ -275,13 +287,15 @@
           </div>
         </div>
 
-        <div class="bento-card theme-red github-compact-card sync-top-card">
+        <div id="github-card" class="bento-card theme-red github-compact-card sync-top-card open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
               <span>GITHUB TELEMETRY</span>
             </div>
-            <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
+            <div class="header-controls-group">
+              <span class="hud-badge">[ FULL VIEW ]</span>
+            </div>
           </div>
           <div class="bento-terminal" id="github-feed-content">
             Syncing repository telemetry...
@@ -328,19 +342,19 @@
           </div>
         </div>
 
-        <section id="under-construction-card" class="bento-card theme-amber construction-card" aria-label="Module under construction">
+        <section id="under-construction-card" class="bento-card theme-amber construction-card" aria-label="Current bench project">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
-              <span>EXPANSION BAY // UNDER CONSTRUCTION</span>
+              <span>ON THE BENCH // NEXT UP</span>
             </div>
-            <span class="hud-badge construction-badge">WIP</span>
+            <span class="hud-badge construction-badge">IN PROGRESS</span>
           </div>
           <div class="construction-body">
             <div class="construction-hazard-bar" aria-hidden="true"></div>
             <div class="construction-copy">
-              <div class="bento-title title-tight">New Bench Module In Progress</div>
-              <p class="bento-desc">Wiring up the next telemetry panel for this slot. Stay tuned while the soldering iron heats up.</p>
+              <div class="bento-title title-tight">Networking Labs &amp; Interactive VPD Calculator</div>
+              <p class="bento-desc">Balancing full-time Networking coursework at DSCC while wiring up a vanilla JS Vapor Pressure Deficit (VPD) calculator module for this slot.</p>
             </div>
           </div>
         </section>
@@ -386,6 +400,7 @@
             <span class="modal-skill-pill">Retro Computing &amp; 3D Art</span>
           </div>
           <div class="modal-links-row">
+            <a href="files/Paul_Keys_Resume.pdf" target="_blank" rel="noopener noreferrer" class="modal-action-link">Resume (PDF) &rarr;</a>
             <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer" class="modal-action-link">GitHub Profile &rarr;</a>
             <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="modal-action-link modal-linkedin-link">LinkedIn Profile &rarr;</a>
           </div>
@@ -481,6 +496,48 @@
     </div>
   </div>
 
+  <div id="github-repo-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="github-modal-title">
+    <div class="hud-modal wide-modal github-modal theme-gray-modal modal-accent-red">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span class="dot modal-dot-red"></span>
+          <span class="title modal-title-red" id="github-modal-title">// GITHUB REPOSITORY — LAST 10 UPDATES</span>
+        </div>
+        <div class="modal-header-controls">
+          <a id="github-modal-repo-badge" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
+          <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body github-modal-body">
+        <div class="github-modal-summary">
+          <div class="github-modal-repo-row">
+            <div class="github-modal-repo-id">
+              <span class="github-modal-label">ACTIVE REPOSITORY</span>
+              <span id="github-modal-repo-name" class="github-modal-repo-path">PaulBKeys / Tomatoes-and-Transitors</span>
+            </div>
+            <div class="github-modal-meta-badges">
+              <span id="github-modal-count" class="hud-badge">10 COMMITS</span>
+              <span class="gh-branch-tag github-modal-branch">MAIN &#10003;</span>
+            </div>
+          </div>
+          <div class="gh-telemetry-wrap github-modal-telemetry">
+            <div class="gh-lang-bar" id="github-modal-lang-bar" title="Repository Code Composition"></div>
+            <div class="gh-lang-legend" id="github-modal-lang-legend"></div>
+          </div>
+        </div>
+
+        <div class="github-modal-list" id="github-modal-commits" aria-live="polite">
+          Syncing latest 10 commits...
+        </div>
+
+        <div class="github-modal-footer">
+          <a id="github-modal-repo-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="modal-action-link github-modal-action">Open Full Repository &rarr;</a>
+          <a id="github-modal-commits-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors/commits/main" target="_blank" rel="noopener noreferrer" class="modal-action-link github-modal-action">View Full Commit History &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="contact-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
     <div class="hud-modal contact-modal-compact theme-gray-modal modal-accent-cyan">
       <div class="modal-header">
@@ -524,6 +581,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
