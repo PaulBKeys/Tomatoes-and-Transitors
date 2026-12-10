@@ -3,7 +3,7 @@
    ================================================== */
 const SITE_CONFIG = {
   contact: {
-    email: 'your.email@example.com'
+    email: 'ashtreyhead@gmail.com'
   },
 
   timings: {

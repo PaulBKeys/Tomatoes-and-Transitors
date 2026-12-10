@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tomatoes &amp; Transistors</title>
+  <title>Paul Keys | Tomatoes &amp; Transistors</title>
   <meta name="description" content="Tomatoes &amp; Transistors: The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
   <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
   <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and indoor horticulture.">
@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://tomatoesandtransistors.com/images/banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://tomatoesandtransistors.com/">
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.ico">
@@ -25,14 +26,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Tomatoes & Transistors",
-    "url": "https://tomatoesandtransistors.com/",
-    "description": "The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.",
-    "primaryImageOfPage": {
-      "@type": "ImageObject",
-      "url": "https://tomatoesandtransistors.com/images/banner.png"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Paul Keys | Tomatoes & Transistors",
+        "url": "https://tomatoesandtransistors.com/",
+        "description": "The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://tomatoesandtransistors.com/images/banner.png"
+        },
+        "author": {
+          "@id": "https://tomatoesandtransistors.com/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://tomatoesandtransistors.com/#person",
+        "name": "Paul Keys",
+        "url": "https://tomatoesandtransistors.com/",
+        "image": "https://tomatoesandtransistors.com/images/ABthumb.png",
+        "jobTitle": "Networking Student & Builder",
+        "sameAs": [
+          "https://www.linkedin.com/in/paul-keys-077687a3/",
+          "https://github.com/PaulBKeys"
+        ]
+      }
+    ]
   }
   </script>
 
@@ -508,11 +528,11 @@
         <div class="contact-email-box">
           <div class="contact-email-meta">
             <span class="contact-field-label">DIRECT EMAIL</span>
-            <span id="contact-email-display" class="contact-email-value">your.email@example.com</span>
+            <span id="contact-email-display" class="contact-email-value">ashtreyhead@gmail.com</span>
           </div>
           <div class="contact-email-actions">
             <button type="button" id="copy-email-btn" class="contact-copy-btn">COPY EMAIL</button>
-            <a id="contact-mailto-link" href="mailto:your.email@example.com" class="contact-mail-btn" title="Open default email app">MAIL &#8599;</a>
+            <a id="contact-mailto-link" href="mailto:ashtreyhead@gmail.com" class="contact-mail-btn" title="Open default email app">MAIL &#8599;</a>
           </div>
         </div>
 
