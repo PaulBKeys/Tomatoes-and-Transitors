@@ -2,6 +2,10 @@
    TOMATOES & TRANSISTORS — SITE CONFIGURATION
    ================================================== */
 const SITE_CONFIG = {
+  contact: {
+    email: 'ashtreyhead@gmail.com'
+  },
+
   timings: {
     projectCycleMs: 11000,
     artCycleMs: 14000,
@@ -45,26 +49,26 @@ const SITE_CONFIG = {
   projects: [
     {
       tag: 'VS CODE // MAIN.JS',
-      title: 'Tomatoes & Transistors — VS Code Architecture (main.js)',
-      desc: 'Written in plain vanilla JavaScript with zero external dependencies—handling live API telemetry, modal controls, touch swipes, and media syncing from scratch.',
-      pills: ['HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Git & GitHub Pages', 'Custom DNS'],
-      notes: 'Workflow: Developed locally in VS Code with Git branching, Chrome DevTools debugging, and cached fallback states so cards stay online even when external feeds stall.',
+      title: 'Tomatoes & Transistors: Architecture & Debugging (main.js)',
+      desc: 'Assembled and debugged in plain vanilla JavaScript through an AI-assisted workflow, coordinating live API telemetry, modal controls, touch swipes, and media syncing with zero external dependencies.',
+      pills: ['AI-Assisted Dev', 'HTML5', 'CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools'],
+      notes: 'Workflow: Managed locally in VS Code with Git commits, Chrome DevTools inspection, and cached fallback states so cards stay online even when external feeds stall.',
       img: 'images/VS_Dual.png'
     },
     {
       tag: 'DUAL MONITOR // LIVE DEV',
-      title: 'Tomatoes & Transistors — Dual-Monitor Live Development',
-      desc: 'Side-by-side layout work across the live bento dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
-      pills: ['VS Code', 'Chrome DevTools', 'Responsive CSS Grid', 'Git Workflow', 'Live Server'],
+      title: 'Tomatoes & Transistors: Dual-Monitor Live Debugging',
+      desc: 'Side-by-side layout tuning and visual QA across the live bento dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
+      pills: ['VS Code', 'Chrome DevTools', 'Visual QA', 'Responsive CSS Grid', 'Live Server'],
       notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
       img: 'images/Site_VS_Dual.png'
     },
     {
       tag: 'GITHUB // REPOSITORY',
-      title: 'Tomatoes & Transistors — GitHub Repository & Deployment',
-      desc: 'Public repository tracking 50+ commits across HTML, CSS, and JS—powering both the hosted site and the live commit telemetry card on the dashboard.',
-      pills: ['Git & GitHub', 'GitHub Pages', 'Custom CNAME / DNS', 'Version Control', 'README Documentation'],
-      notes: 'Deployment: Static hosting straight off the main branch via GitHub Pages with custom CNAME DNS routing and live repo stats pulled through the REST API.',
+      title: 'Tomatoes & Transistors: Deployment, DNS & Search Indexing',
+      desc: 'Public repository tracking 50+ commits across HTML, CSS, and JS, powering both the hosted site and the live commit telemetry card on the dashboard.',
+      pills: ['Git & GitHub Pages', 'Custom CNAME / DNS', 'Google Search Console', 'Favicon Suite', 'Version Control'],
+      notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, multi-device favicons, and live REST API stats.',
       img: 'images/Github_thumb.png'
     }
   ],
@@ -251,10 +255,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. UNIVERSAL MODAL & TOUCH SWIPE SYSTEM
   // ==========================================
   const activeModals = new Set();
+  const backToTopBtn = document.getElementById('mobile-back-to-top');
   let lastFocusedElement = null;
   let lastGlobalSwipeAt = 0;
 
   const isSwipeGuarded = () => Date.now() - lastGlobalSwipeAt < 350;
+
+  const syncBackToTop = () => {
+    if (!backToTopBtn) return;
+    const shouldShow = window.scrollY > 320 && activeModals.size === 0;
+    backToTopBtn.classList.toggle('is-visible', shouldShow);
+  };
 
   const closeModal = (modal) => {
     if (!modal) return;
@@ -270,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lastFocusedElement = null;
       }
     }
+    syncBackToTop();
   };
 
   const openModal = (modal) => {
@@ -280,6 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.display = 'flex';
     activeModals.add(modal);
     document.body.style.overflow = 'hidden';
+    syncBackToTop();
     const closeBtn = modal.querySelector('.close-btn');
     if (closeBtn) closeBtn.focus();
   };
@@ -356,6 +369,58 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   bindModalCloseEvents(aboutModal);
+
+  // Contact Modal & One-Click Copy Email
+  const contactModal = document.getElementById('contact-modal');
+  const contactEmailDisplay = document.getElementById('contact-email-display');
+  const contactMailtoLink = document.getElementById('contact-mailto-link');
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const contactEmail = SITE_CONFIG.contact.email;
+  let copyResetTimer = null;
+
+  if (contactEmailDisplay) contactEmailDisplay.textContent = contactEmail;
+  if (contactMailtoLink) contactMailtoLink.href = `mailto:${contactEmail}`;
+
+  document.querySelectorAll('.open-contact-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(contactModal);
+    });
+  });
+  bindModalCloseEvents(contactModal);
+
+  const copyTextToClipboard = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand('copy');
+    document.body.removeChild(helper);
+  };
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await copyTextToClipboard(contactEmail);
+        copyEmailBtn.textContent = 'COPIED \u2713';
+        copyEmailBtn.classList.add('is-copied');
+      } catch (err) {
+        copyEmailBtn.textContent = 'COPY FAILED';
+      }
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyEmailBtn.textContent = 'COPY EMAIL';
+        copyEmailBtn.classList.remove('is-copied');
+      }, 2200);
+    });
+  }
 
   // ==========================================
   // 2. FLAGSHIP PROJECT CARD CYCLING & MODAL
@@ -503,6 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const artItems = SITE_CONFIG.artItems;
   const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
   const artAnimTimers = new WeakMap();
+  const preloadedArt = new Set();
 
   const triggerArtSwipe = (el, direction) => {
     if (!el || !direction) return;
@@ -511,23 +577,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const animClass = direction === 'prev' ? 'art-swipe-prev' : 'art-swipe-next';
     el.classList.remove('art-swipe-next', 'art-swipe-prev');
-    void el.offsetWidth;
-    el.classList.add(animClass);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.classList.add(animClass);
+      });
+    });
 
     artAnimTimers.set(el, setTimeout(() => {
       el.classList.remove('art-swipe-next', 'art-swipe-prev');
-    }, 220));
+    }, 240));
   };
 
-  const formatArtTitle = (filename) => {
-    const raw = filename
-      .replace(/_by_ashtreyhead/gi, '')
-      .replace(/\.(jpg|jpeg|png|gif)$/i, '')
-      .replace(/__/g, "'")
-      .replace(/[_-]+/g, ' ')
-      .replace(/([a-z])(\d)/gi, '$1 $2')
-      .trim();
-    return raw.replace(/(^|\s)\w/g, c => c.toUpperCase());
+  const preloadArtAt = (idx) => {
+    const target = artItems[(idx + artItems.length) % artItems.length];
+    if (!target || preloadedArt.has(target.file)) return;
+    preloadedArt.add(target.file);
+    const img = new Image();
+    img.src = `images/art/${target.file}`;
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
   };
 
   let currentArtIndex = Math.floor(Math.random() * artItems.length);
@@ -554,7 +624,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentArtIndex = (index + artItems.length) % artItems.length;
     const item = artItems[currentArtIndex];
     const category = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
-    const cleanTitle = item.title || formatArtTitle(item.file);
+    const cleanTitle = item.title;
     const fullPath = `images/art/${item.file}`;
     const countLabel = `${currentArtIndex + 1} / ${artItems.length}`;
 
@@ -584,6 +654,9 @@ document.addEventListener('DOMContentLoaded', () => {
         triggerArtSwipe(modalArtImg, direction);
       }
     }
+
+    preloadArtAt(currentArtIndex + 1);
+    preloadArtAt(currentArtIndex - 1);
   };
 
   updateArtDisplay(currentArtIndex);
@@ -668,11 +741,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const triggerCRTGlitch = (stageEl) => {
     if (!stageEl) return;
     stageEl.classList.remove('crt-glitch-active');
-    void stageEl.offsetWidth;
-    stageEl.classList.add('crt-glitch-active');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        stageEl.classList.add('crt-glitch-active');
+      });
+    });
     setTimeout(() => {
       stageEl.classList.remove('crt-glitch-active');
-    }, 300);
+    }, 320);
   };
 
   const loadAndPlayVideo = (videoEl, src, syncTime = 0) => {
@@ -939,7 +1015,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const FEED_CACHE_KEY = SITE_CONFIG.storageKeys.dailyFeed;
     const CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
 
-    const cardEl = document.getElementById('daily-feed-card') || document.getElementById('daily-feed-link');
+    const cardEl = document.getElementById('daily-feed-card');
     const linkEl = document.getElementById('daily-feed-link');
     const headerLabelEl = document.getElementById('daily-feed-header-label');
     const badgeEl = document.getElementById('daily-source-badge');
@@ -1303,6 +1379,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const isCurrentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
       applyTheme(isCurrentlyLight ? 'dark' : 'light');
     });
+  }
+
+  // ==========================================
+  // 10. MOBILE BACK-TO-TOP BUTTON
+  // ==========================================
+  if (backToTopBtn) {
+    window.addEventListener('scroll', syncBackToTop, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    syncBackToTop();
   }
 
 });

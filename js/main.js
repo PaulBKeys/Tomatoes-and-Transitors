@@ -1,6 +1,3 @@
-/* ==================================================
-   TOMATOES & TRANSISTORS — SITE CONFIGURATION
-   ================================================== */
 const SITE_CONFIG = {
   contact: {
     email: 'ashtreyhead@gmail.com'
@@ -224,15 +221,8 @@ const SITE_CONFIG = {
   ]
 };
 
-
-/* ==================================================
-   DASHBOARD ENGINE
-   ================================================== */
 document.addEventListener('DOMContentLoaded', () => {
-
-  // ==========================================
-  // 0. SHARED UTILITIES
-  // ==========================================
+  // Utilities
   const escapeHtml = (str = '') => String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -251,9 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  // ==========================================
-  // 1. UNIVERSAL MODAL & TOUCH SWIPE SYSTEM
-  // ==========================================
+  // Modals & touch swipe
   const activeModals = new Set();
   const backToTopBtn = document.getElementById('mobile-back-to-top');
   let lastFocusedElement = null;
@@ -357,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, true);
   };
 
-  // About Me Modal
+  // About & Contact modals
   const aboutModal = document.getElementById('about-me-modal');
   const aboutCard = document.getElementById('about-card');
   bindCardKeyboard(aboutCard);
@@ -370,7 +358,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   bindModalCloseEvents(aboutModal);
 
-  // Contact Modal & One-Click Copy Email
   const contactModal = document.getElementById('contact-modal');
   const contactEmailDisplay = document.getElementById('contact-email-display');
   const contactMailtoLink = document.getElementById('contact-mailto-link');
@@ -422,9 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 2. FLAGSHIP PROJECT CARD CYCLING & MODAL
-  // ==========================================
+  // Featured project cycling & modal
   const projectsData = SITE_CONFIG.projects;
   const PROJECT_CYCLE_MS = SITE_CONFIG.timings.projectCycleMs;
   const projectsCard = document.getElementById('projects');
@@ -446,7 +431,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   bindCardKeyboard(projectsCard);
 
-  // Preload project screenshots for seamless card crossfades
   projectsData.forEach(item => {
     const preloadImg = new Image();
     preloadImg.src = item.img;
@@ -501,6 +485,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!activeModals.has(projectModal)) resetProjectInterval();
     });
   }
+
+  attachTouchSwipe(
+    document.getElementById('flagship-preview-touch'),
+    () => { updateProjectCardPreview(currentPreviewIndex + 1, true); resetProjectInterval(); },
+    () => { updateProjectCardPreview(currentPreviewIndex - 1, true); resetProjectInterval(); }
+  );
 
   const updateProjectSlide = (index) => {
     currentSlide = (index + projectsData.length) % projectsData.length;
@@ -562,9 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resetProjectInterval();
   });
 
-  // ==========================================
-  // 3. DIGITAL ARCHIVES / ART GALLERY
-  // ==========================================
+  // Art archive gallery
   const artItems = SITE_CONFIG.artItems;
   const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
   const artAnimTimers = new WeakMap();
@@ -715,9 +703,7 @@ document.addEventListener('DOMContentLoaded', () => {
     () => updateArtDisplay(currentArtIndex - 1, 'prev')
   );
 
-  // ==========================================
-  // 4. LIVE FEED VIDEO TELEMETRY
-  // ==========================================
+  // Live video telemetry
   const gardenFeeds = SITE_CONFIG.gardenFeeds;
   const GARDEN_CYCLE_MS = SITE_CONFIG.timings.gardenCycleMs;
   let currentGardenIndex = 0;
@@ -862,9 +848,7 @@ document.addEventListener('DOMContentLoaded', () => {
     () => updateGardenFeed(currentGardenIndex - 1, true)
   );
 
-  // ==========================================
-  // 5. KEYBOARD NAVIGATION (ESC & ARROWS)
-  // ==========================================
+  // Modal keyboard controls
   window.addEventListener('keydown', (e) => {
     if (activeModals.size === 0) return;
 
@@ -891,9 +875,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ==========================================
-  // 6. UNIFIED DAILY FEED (GROW / TECH)
-  // ==========================================
+  // Daily RSS feed (Grow / Tech)
   const stripHtmlToText = (html) => {
     if (!html) return '';
     const temp = document.createElement('div');
@@ -1201,9 +1183,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initUnifiedDailyFeed();
 
-  // ==========================================
-  // 7. GITHUB TELEMETRY
-  // ==========================================
+  // GitHub telemetry
   const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
   const GH_API_BASE = SITE_CONFIG.github.apiBase;
   const GH_CACHE_KEY = SITE_CONFIG.storageKeys.github;
@@ -1322,9 +1302,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   fetchGitHub();
 
-  // ==========================================
-  // 8. SPOTIFY PLAYBACK STATUS LISTENER
-  // ==========================================
+  // Spotify playback status
   const audioDeckCard = document.getElementById('audio-deck-card');
   const audioStatusBadge = document.getElementById('audio-status-badge');
 
@@ -1342,9 +1320,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {}
   });
 
-  // ==========================================
-  // 9. DARK / LIGHT THEME SWITCHER
-  // ==========================================
+  // Theme switcher
   const THEME_STORAGE_KEY = SITE_CONFIG.storageKeys.theme;
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   const darkOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-dark') : null;
@@ -1381,9 +1357,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 10. MOBILE BACK-TO-TOP BUTTON
-  // ==========================================
+  // Mobile back-to-top
   if (backToTopBtn) {
     window.addEventListener('scroll', syncBackToTop, { passive: true });
     backToTopBtn.addEventListener('click', () => {
@@ -1391,5 +1365,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     syncBackToTop();
   }
-
 });
