@@ -1,3 +1,6 @@
+/* ==========================================================================
+   TOMATOES & TRANSISTORS — SITE CONFIGURATION
+   ========================================================================== */
 const SITE_CONFIG = {
   contact: {
     email: 'ashtreyhead@gmail.com'
@@ -60,7 +63,7 @@ const SITE_CONFIG = {
       tag: 'VS CODE // MAIN.JS',
       title: 'Tomatoes & Transistors: Architecture & Debugging (main.js)',
       desc: 'Architected and debugged in plain vanilla JavaScript, coordinating live REST API telemetry, local caching, HUD modals, touch swipes, and media syncing with zero external dependencies.',
-      pills: ['HTML5 / CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools', 'AI-Assisted Workflow'],
+      pills: ['HTML5 / CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools'],
       notes: 'Workflow: Managed locally in VS Code with Git commits, Chrome DevTools inspection, and cached fallback states so cards stay online even when external feeds stall.',
       img: 'images/VS_Dual.png'
     },
@@ -225,7 +228,7 @@ const SITE_CONFIG = {
     {
       category: 'tech',
       source: 'ARS TECHNICA',
-      title: 'Cloud Infrastructure, AI Workloads & Next-Gen Networking Protocols',
+      title: 'Cloud Infrastructure, Distributed Compute & Next-Gen Networking Protocols',
       desc: 'Inside the hardware architectures powering modern distributed computing and local edge servers.',
       link: 'https://arstechnica.com/',
       img: 'images/VS_thumb1.png'
@@ -233,8 +236,13 @@ const SITE_CONFIG = {
   ]
 };
 
+/* ==========================================================================
+   APPLICATION INITIALIZATION
+   ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
-  // Utilities
+  /* ------------------------------------------------------------------------
+     1. Utilities & Shared Helpers
+     ------------------------------------------------------------------------ */
   const escapeHtml = (str = '') => String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -253,7 +261,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  // Modals & touch swipe
+  const copyTextToClipboard = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand('copy');
+    document.body.removeChild(helper);
+  };
+
+  /* ------------------------------------------------------------------------
+     2. Modal Manager, Touch Swipe & Back-to-Top
+     ------------------------------------------------------------------------ */
   const activeModals = new Set();
   const backToTopBtn = document.getElementById('mobile-back-to-top');
   let lastFocusedElement = null;
@@ -357,7 +383,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }, true);
   };
 
-  // About & Contact modals
+  /* ------------------------------------------------------------------------
+     3. About & Contact Modals
+     ------------------------------------------------------------------------ */
   const aboutModal = document.getElementById('about-me-modal');
   const aboutCard = document.getElementById('about-card');
   bindCardKeyboard(aboutCard);
@@ -388,22 +416,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   bindModalCloseEvents(contactModal);
 
-  const copyTextToClipboard = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    const helper = document.createElement('textarea');
-    helper.value = text;
-    helper.setAttribute('readonly', '');
-    helper.style.position = 'fixed';
-    helper.style.opacity = '0';
-    document.body.appendChild(helper);
-    helper.select();
-    document.execCommand('copy');
-    document.body.removeChild(helper);
-  };
-
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
       try {
@@ -421,7 +433,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Featured project cycling & modal
+  /* ------------------------------------------------------------------------
+     4. Featured Project Carousel & Modal
+     ------------------------------------------------------------------------ */
   const projectsData = SITE_CONFIG.projects;
   const PROJECT_CYCLE_MS = SITE_CONFIG.timings.projectCycleMs;
   const projectsCard = document.getElementById('projects');
@@ -570,7 +584,9 @@ document.addEventListener('DOMContentLoaded', () => {
     resetProjectInterval();
   });
 
-  // Art archive gallery (Local Archive + Cleveland Museum of Art Open Access API)
+  /* ------------------------------------------------------------------------
+     5. Art Archive Gallery (Local Archive + Cleveland Museum of Art API)
+     ------------------------------------------------------------------------ */
   const artItems = SITE_CONFIG.artItems;
   const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
   const ART_MODE_SWITCH_EVERY = SITE_CONFIG.timings.artModeSwitchEvery || 2;
@@ -579,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const artAnimTimers = new WeakMap();
   const preloadedArt = new Set();
 
-  let artMode = 'local'; // 'local' | 'museum'
+  let artMode = 'local';
   let localArtIndex = Math.floor(Math.random() * artItems.length);
   let museumArtIndex = 0;
   let currentArtIndex = localArtIndex;
@@ -643,17 +659,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const getActiveArtPool = () => (artMode === 'museum' && museumItems.length > 0 ? museumItems : artItems);
 
+  const preloadImageUrl = (url) => {
+    if (!url || preloadedArt.has(url)) return;
+    preloadedArt.add(url);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
+  };
+
   const preloadArtAt = (idx) => {
     const pool = getActiveArtPool();
     if (!pool.length) return;
     const target = pool[(idx + pool.length) % pool.length];
-    const url = artMode === 'museum' && target.cardUrl ? target.cardUrl : `images/art/${target.file}`;
-    if (!url || preloadedArt.has(url)) return;
-    preloadedArt.add(url);
-    const img = new Image();
-    img.src = url;
-    if (typeof img.decode === 'function') {
-      img.decode().catch(() => {});
+    if (artMode === 'museum' && target.cardUrl) {
+      preloadImageUrl(target.cardUrl);
+      if (target.modalUrl && target.modalUrl !== target.cardUrl) {
+        preloadImageUrl(target.modalUrl);
+      }
+    } else if (target.file) {
+      preloadImageUrl(`images/art/${target.file}`);
     }
   };
 
@@ -723,14 +750,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const applyArtImageWithFallback = (imgEl, backdropEl, primaryUrl, fallbackUrl, altText) => {
     if (!imgEl) return;
-    imgEl.onerror = () => {
-      imgEl.onerror = null;
-      imgEl.src = fallbackUrl;
-      if (backdropEl) backdropEl.src = fallbackUrl;
+
+    const requestId = (Number(imgEl.dataset.artReqId) || 0) + 1;
+    imgEl.dataset.artReqId = String(requestId);
+
+    const commitImage = (url) => {
+      if (imgEl.dataset.artReqId !== String(requestId)) return;
+      imgEl.src = url;
+      imgEl.alt = altText;
+      if (backdropEl) backdropEl.src = url;
     };
-    imgEl.src = primaryUrl;
-    imgEl.alt = altText;
-    if (backdropEl) backdropEl.src = primaryUrl;
+
+    const loader = new Image();
+    loader.decoding = 'async';
+    loader.src = primaryUrl;
+
+    const ready = typeof loader.decode === 'function'
+      ? loader.decode()
+      : new Promise((resolve, reject) => {
+          loader.onload = resolve;
+          loader.onerror = reject;
+        });
+
+    ready
+      .then(() => commitImage(primaryUrl))
+      .catch(() => commitImage(fallbackUrl));
   };
 
   const updateArtDisplay = (index, direction = null) => {
@@ -862,7 +906,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncArtModeButtons();
   updateArtDisplay(currentArtIndex);
-  // Warm Cleveland Museum of Art cache quietly so auto-cycling to MUSEUM is instant
   loadMuseumArtBatch(false, true);
 
   let artInterval = setInterval(runArtAutoCycleTick, ART_CYCLE_MS);
@@ -946,7 +989,9 @@ document.addEventListener('DOMContentLoaded', () => {
     () => updateArtDisplay(currentArtIndex - 1, 'prev')
   );
 
-  // Live video telemetry
+  /* ------------------------------------------------------------------------
+     6. Live Video Telemetry & CRT Glitch Transitions
+     ------------------------------------------------------------------------ */
   const gardenFeeds = SITE_CONFIG.gardenFeeds;
   const GARDEN_CYCLE_MS = SITE_CONFIG.timings.gardenCycleMs;
   let currentGardenIndex = 0;
@@ -1091,7 +1136,9 @@ document.addEventListener('DOMContentLoaded', () => {
     () => updateGardenFeed(currentGardenIndex - 1, true)
   );
 
-  // Modal keyboard controls
+  /* ------------------------------------------------------------------------
+     7. Global Modal Keyboard Shortcuts
+     ------------------------------------------------------------------------ */
   window.addEventListener('keydown', (e) => {
     if (activeModals.size === 0) return;
 
@@ -1118,7 +1165,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Daily RSS feed (Grow / Tech)
+  /* ------------------------------------------------------------------------
+     8. Unified Daily RSS Feed (Grow / Tech)
+     ------------------------------------------------------------------------ */
   const stripHtmlToText = (html) => {
     if (!html) return '';
     const temp = document.createElement('div');
@@ -1426,7 +1475,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initUnifiedDailyFeed();
 
-  // GitHub telemetry & 10-commit repository modal
+  /* ------------------------------------------------------------------------
+     9. GitHub Telemetry & Repository Modal
+     ------------------------------------------------------------------------ */
   const GH_REPO_LABEL = SITE_CONFIG.github.repoLabel;
   const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
   const GH_API_BASE = SITE_CONFIG.github.apiBase;
@@ -1632,7 +1683,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   fetchGitHub();
 
-  // YouTube Audio Deck (YouTube IFrame Player API)
+  /* ------------------------------------------------------------------------
+     10. YouTube Audio Deck (YouTube IFrame Player API)
+     ------------------------------------------------------------------------ */
   const audioDeckCard = document.getElementById('audio-deck-card');
   const audioStatusBadge = document.getElementById('audio-status-badge');
   const ytTrackTitle = document.getElementById('yt-track-title');
@@ -1768,7 +1821,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ytPrevBtn) ytPrevBtn.addEventListener('click', () => runYtAction('prev'));
   if (ytMuteBtn) ytMuteBtn.addEventListener('click', () => runYtAction('mute'));
 
-  // Net / IP Telemetry (Privacy-safe on-demand WAN lookup + live client telemetry)
+  /* ------------------------------------------------------------------------
+     11. Net / IP Telemetry (On-Demand WAN Lookup + Client Diagnostics)
+     ------------------------------------------------------------------------ */
   const netStatusBadge = document.getElementById('net-status-badge');
   const netIpValue = document.getElementById('net-ip-value');
   const netLookupBtn = document.getElementById('net-lookup-btn');
@@ -1916,7 +1971,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Theme switcher
+  /* ------------------------------------------------------------------------
+     12. Theme Switcher (Dark / Light)
+     ------------------------------------------------------------------------ */
   const THEME_STORAGE_KEY = SITE_CONFIG.storageKeys.theme;
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   const darkOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-dark') : null;
@@ -1953,36 +2010,160 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Grow Bench tiles & agent prompt bar scaffolding
-  const GROW_BENCH_PROMPTS = {
-    vpd: 'Ask VPD (e.g., Target VPD for 77°F & 60% RH in veg?)...',
-    ppfd: 'Ask PPFD / DLI (e.g., How much light at day 20 on 18/6?)...',
-    ec: 'Ask EC / PPM (e.g., What EC should I feed at day 20?)...',
-    ph: 'Ask Root pH (e.g., Ideal soil pH range for nutrient uptake?)...'
+  /* ------------------------------------------------------------------------
+     13. Grow Bench Tiles & Interactive Calculator / Reference Advisor
+     ------------------------------------------------------------------------ */
+  const GROW_BENCH_DATA = {
+    vpd: {
+      tag: 'VPD // 1.05 kPa (VEG TARGET: 0.8–1.15 kPa)',
+      placeholder: 'Ask VPD (e.g., 78F 55% or target VPD in veg)...',
+      brief: 'At 77°F (25°C) air / ~75°F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg—driving steady transpiration without stomatal stress.'
+    },
+    ppfd: {
+      tag: 'PPFD / DLI // 650 µmol · 42.1 DLI (18/6 CYCLE)',
+      placeholder: 'Ask PPFD / DLI (e.g., 750 ppfd 18/6)...',
+      brief: '650 µmol/m²/s over an 18-hour photoperiod delivers 42.1 mol/m²/day DLI—ideal mid-to-late veg intensity before ramping toward 800+ µmol in bloom.'
+    },
+    ec: {
+      tag: 'NUTE EC // 1.6 mS/cm · 800 PPM (500 SCALE)',
+      placeholder: 'Ask EC / PPM (e.g., What EC at day 20?)...',
+      brief: '1.6 mS/cm (800 PPM on the 500 scale) supplies balanced veg nitrogen and calcium/magnesium. Watch runoff EC: if runoff climbs >0.3 above input, flush with plain pH-balanced water.'
+    },
+    ph: {
+      tag: 'ROOT pH // 6.2 pH (SOIL RANGE: 6.0–6.5)',
+      placeholder: 'Ask Root pH (e.g., Ideal soil pH range?)...',
+      brief: '6.2 pH keeps nitrogen, phosphorus, calcium, and magnesium unlocked in peat/coco-amended soil blends. Let pH drift gently between 6.0 and 6.5 across waterings.'
+    }
   };
 
+  const growBenchCard = document.getElementById('grow-bench-card');
   const growMetricTiles = document.querySelectorAll('.grow-metric-tile');
   const growPromptForm = document.getElementById('grow-prompt-form');
   const growPromptInput = document.getElementById('grow-prompt-input');
   const growPromptSubmit = document.getElementById('grow-prompt-submit');
-  let growPromptResetTimer = null;
 
-  const setActiveGrowBenchTab = (tabKey) => {
+  let growAgentBox = null;
+  let growAgentTag = null;
+  let growAgentText = null;
+
+  const ensureGrowAgentBox = () => {
+    if (growAgentBox || !growBenchCard || !growPromptForm) return;
+    growAgentBox = document.createElement('div');
+    growAgentBox.className = 'grow-agent-response';
+    growAgentBox.hidden = true;
+    growAgentBox.innerHTML = `
+      <div class="grow-agent-header">
+        <span class="grow-agent-tag" id="grow-agent-tag">BENCH READOUT</span>
+        <button type="button" class="grow-agent-clear" id="grow-agent-clear" aria-label="Dismiss readout">HIDE</button>
+      </div>
+      <div class="grow-agent-text" id="grow-agent-text"></div>
+    `;
+    growBenchCard.insertBefore(growAgentBox, growPromptForm);
+    growAgentTag = growAgentBox.querySelector('#grow-agent-tag');
+    growAgentText = growAgentBox.querySelector('#grow-agent-text');
+    const clearBtn = growAgentBox.querySelector('#grow-agent-clear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        growAgentBox.hidden = true;
+      });
+    }
+  };
+
+  const showGrowAgentAnswer = (tag, answer) => {
+    ensureGrowAgentBox();
+    if (!growAgentBox) return;
+    if (growAgentTag) growAgentTag.textContent = tag;
+    if (growAgentText) growAgentText.textContent = answer;
+    growAgentBox.hidden = false;
+  };
+
+  const computeVpdFromNumbers = (tempF, rh) => {
+    const tempC = (tempF - 32) * (5 / 9);
+    const leafC = tempC - 1.1;
+    const svpLeaf = 0.61078 * Math.exp((17.27 * leafC) / (leafC + 237.3));
+    const svpAir = 0.61078 * Math.exp((17.27 * tempC) / (tempC + 237.3));
+    const vpd = svpLeaf - (svpAir * (rh / 100));
+    return Math.max(0, vpd).toFixed(2);
+  };
+
+  const answerGrowBenchQuery = (rawQuery) => {
+    const q = rawQuery.toLowerCase();
+
+    const tempMatch = q.match(/(\d{2,3}(?:\.\d+)?)\s*°?\s*f/);
+    const rhMatch = q.match(/(\d{2}(?:\.\d+)?)\s*%/);
+    if (tempMatch && rhMatch) {
+      const tF = parseFloat(tempMatch[1]);
+      const rh = parseFloat(rhMatch[1]);
+      const vpd = computeVpdFromNumbers(tF, rh);
+      const zone = vpd < 0.8
+        ? 'low (clone/seedling zone)'
+        : vpd <= 1.2
+          ? 'optimal veg zone'
+          : vpd <= 1.55
+            ? 'flower zone'
+            : 'high transpiration stress';
+      return {
+        tag: `LIVE CALC // ${tF}°F @ ${rh}% RH`,
+        text: `Estimated canopy VPD is ${vpd} kPa (assuming ~2°F LED leaf offset) — ${zone}.`
+      };
+    }
+
+    const ppfdMatch = q.match(/(\d{3,4})\s*(?:ppfd|umol|µmol)/);
+    const hrsMatch = q.match(/(\d{1,2})\s*(?:\/\s*\d{1,2}|h|hr|hours)/);
+    if (ppfdMatch) {
+      const ppfd = parseFloat(ppfdMatch[1]);
+      const hrs = hrsMatch ? parseFloat(hrsMatch[1]) : 18;
+      const dli = ((ppfd * hrs * 3600) / 1000000).toFixed(1);
+      return {
+        tag: `DLI CALC // ${ppfd} µmol × ${hrs}H`,
+        text: `${ppfd} µmol/m²/s over ${hrs} hours equals ${dli} mol/m²/day DLI (Veg target: 30–45 DLI; Bloom target: 45–60 DLI).`
+      };
+    }
+
+    if (q.includes('vpd') || q.includes('humidity') || q.includes('rh') || q.includes('temp')) {
+      return { tag: GROW_BENCH_DATA.vpd.tag, text: GROW_BENCH_DATA.vpd.brief };
+    }
+    if (q.includes('ppfd') || q.includes('dli') || q.includes('light') || q.includes('evo')) {
+      return { tag: GROW_BENCH_DATA.ppfd.tag, text: GROW_BENCH_DATA.ppfd.brief };
+    }
+    if (q.includes('ec') || q.includes('ppm') || q.includes('feed') || q.includes('nute') || q.includes('nutrient')) {
+      return { tag: GROW_BENCH_DATA.ec.tag, text: GROW_BENCH_DATA.ec.brief };
+    }
+    if (q.includes('ph') || q.includes('soil') || q.includes('root') || q.includes('lockout')) {
+      return { tag: GROW_BENCH_DATA.ph.tag, text: GROW_BENCH_DATA.ph.brief };
+    }
+    if (q.includes('flower') || q.includes('bloom')) {
+      return {
+        tag: 'STAGE TARGET // FLOWER',
+        text: 'For bloom transition: step canopy VPD to 1.2–1.45 kPa (76°F / 50–55% RH), ramp PPFD to 800–950 µmol (12/12 = 35–41 DLI), and feed 1.8–2.1 mS/cm EC at pH 6.2–6.4.'
+      };
+    }
+
+    return {
+      tag: 'VEG // DAY 20 SNAPSHOT',
+      text: 'Current bench targets: 1.05 kPa VPD (77°F / 60% RH), 650 µmol PPFD (42.1 DLI on 18/6), 1.6 mS/cm EC (800 PPM), and 6.2 root pH. Try asking with numbers like "78F 55%" or "750 ppfd 18/6".'
+    };
+  };
+
+  const setActiveGrowBenchTab = (tabKey, revealBrief = false) => {
     growMetricTiles.forEach(tile => {
       const active = tile.getAttribute('data-grow-tab') === tabKey;
       tile.classList.toggle('is-active', active);
       tile.setAttribute('aria-selected', String(active));
     });
 
-    if (growPromptInput && GROW_BENCH_PROMPTS[tabKey]) {
-      growPromptInput.placeholder = GROW_BENCH_PROMPTS[tabKey];
+    const entry = GROW_BENCH_DATA[tabKey];
+    if (!entry) return;
+    if (growPromptInput) growPromptInput.placeholder = entry.placeholder;
+    if (revealBrief) {
+      showGrowAgentAnswer(entry.tag, entry.brief);
     }
   };
 
   growMetricTiles.forEach(tile => {
     tile.addEventListener('click', () => {
       const key = tile.getAttribute('data-grow-tab');
-      if (key) setActiveGrowBenchTab(key);
+      if (key) setActiveGrowBenchTab(key, true);
     });
   });
 
@@ -1990,19 +2171,15 @@ document.addEventListener('DOMContentLoaded', () => {
     growPromptForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const query = growPromptInput.value.trim();
-      if (!query) {
-        growPromptInput.focus();
-        return;
-      }
-      growPromptSubmit.textContent = 'QUEUED';
-      if (growPromptResetTimer) clearTimeout(growPromptResetTimer);
-      growPromptResetTimer = setTimeout(() => {
-        growPromptSubmit.textContent = 'ASK';
-      }, 1800);
+      const result = answerGrowBenchQuery(query || 'day 20 summary');
+      showGrowAgentAnswer(result.tag, result.text);
+      growPromptInput.value = '';
     });
   }
 
-  // Mobile back-to-top
+  /* ------------------------------------------------------------------------
+     14. Mobile Back-to-Top Button
+     ------------------------------------------------------------------------ */
   if (backToTopBtn) {
     window.addEventListener('scroll', syncBackToTop, { passive: true });
     backToTopBtn.addEventListener('click', () => {

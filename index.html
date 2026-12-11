@@ -62,14 +62,13 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
   <div class="ambient-glow"></div>
 
-  <!-- Top Command Bar & Hero -->
+  <!-- Top Command Bar -->
   <div class="hero-outer-wrapper" id="home">
-
     <div class="top-command-bar">
       <nav class="dock-nav" aria-label="Main Navigation">
         <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
@@ -99,7 +98,6 @@
       <span class="command-trace" aria-hidden="true"></span>
 
       <div class="hero-utility-pill">
-        <!-- Drop your PDF into files/Paul_Keys_Resume.pdf when ready -->
         <a href="#" onclick="return false;" aria-disabled="true" id="resume-trigger-btn" class="utility-resume-btn" title="Resume PDF coming soon" aria-label="Resume PDF coming soon">
           <svg class="utility-icon utility-resume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -125,145 +123,33 @@
         </button>
       </div>
     </div>
-
-    <header class="global-hero">
-      <div class="hero-identity-dock">
-        <div class="logo-plaque" aria-label="Tomatoes & Transistors">
-          <div class="plaque-title-red">TOMATOES</div>
-          <div class="plaque-divider-wrap">
-            <span class="plaque-line"></span>
-            <span class="plaque-amp">&amp;</span>
-            <span class="plaque-line"></span>
-          </div>
-          <div class="plaque-title-white">TRANSISTORS</div>
-          <div class="plaque-subtitles">
-            <span class="sub-green">GROWING IDEAS.</span>
-            <span class="sub-red">BUILDING TECHNOLOGY.</span>
-            <span class="sub-muted">SHARING KNOWLEDGE.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-media-wrap">
-        <img src="images/banner.png" alt="Tomatoes & Transistors Workshop" class="hero-banner-img">
-      </div>
-    </header>
-
   </div>
 
-  <!-- Bento Dashboard -->
+  <!-- 3-Column Asymmetric Console Dashboard -->
   <div class="dashboard-wrapper">
-    <main class="bento-grid">
+    <main class="console-grid">
 
-      <div class="bento-col-left">
+      <!-- LEFT RAIL: Identity, Bio, Audio Deck, Net Telemetry, Daily Feed -->
+      <aside class="rail-left">
 
-        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
-          <div class="bento-header header-split">
-            <div class="header-title-group">
-              <span class="dot"></span>
-              <span>FEATURED PROJECT</span>
+        <header class="bento-card theme-red identity-plaque-card">
+          <div class="logo-plaque" aria-label="Tomatoes & Transistors">
+            <div class="plaque-title-red">TOMATOES</div>
+            <div class="plaque-divider-wrap">
+              <span class="plaque-line"></span>
+              <span class="plaque-amp">&amp;</span>
+              <span class="plaque-line"></span>
             </div>
-            <div class="header-controls-group">
-              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
-            </div>
-          </div>
-
-          <div class="flagship-body">
-            <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
-            <p class="bento-desc">
-              Architected and deployed a zero-framework bento-grid dashboard in HTML, CSS Grid, and vanilla JS&mdash;integrating live GitHub REST API telemetry, local caching, daily RSS feeds, looping media, and a 28-piece digital art archive onto one bench.
-            </p>
-
-            <div class="tech-stack-pills" aria-label="Tech stack">
-              <span class="tech-pill">HTML5 / CSS Grid</span>
-              <span class="tech-pill">Vanilla JS (ES6+)</span>
-              <span class="tech-pill">GitHub REST API</span>
-              <span class="tech-pill">Git &amp; GitHub Pages</span>
-              <span class="tech-pill">Custom DNS &amp; SEO</span>
-              <span class="tech-pill">AI-Assisted Workflow</span>
-            </div>
-
-            <div id="flagship-preview-touch" class="flagship-preview-shell swipe-surface">
-              <div class="flagship-media-preview">
-                <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
-              </div>
-              <div class="preview-caption-bar">
-                <span id="flagship-preview-tag" class="preview-caption-label">VS CODE // MAIN.JS</span>
-                <span id="flagship-preview-counter" class="preview-caption-count">1 / 3</span>
-              </div>
-            </div>
-
-            <ul class="project-highlights-list">
-              <li><strong>Live GitHub Telemetry:</strong> Pulls recent commit hashes, messages, and language splits straight from the GitHub REST API with local caching and offline fallbacks.</li>
-              <li><strong>Zero-Framework UI &amp; Debugging:</strong> Built and debugged a responsive CSS Grid layout featuring HUD modals, touch-swipe carousels, and Dark/Light theme switching with no build steps, leveraging an AI-assisted workflow for rapid iteration.</li>
-              <li><strong>Deployed, Verified &amp; Indexed:</strong> Maintained in VS Code across 50+ Git commits, deployed via GitHub Pages with custom DNS, multi-device favicons, and Google Search Console verification.</li>
-            </ul>
-          </div>
-        </article>
-
-        <div class="bento-split">
-
-          <div id="daily-feed-card" class="bento-card theme-green stretch-card swipe-surface">
-            <div class="bento-header header-split daily-feed-header">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span id="daily-feed-header-label">GROW FEED</span>
-              </div>
-              <div class="header-controls-group">
-                <div class="feed-mode-pills" role="group" aria-label="Feed Category Toggle">
-                  <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
-                  <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
-                </div>
-                <span class="hud-badge source-badge" id="daily-source-badge">EPIC GARDENING</span>
-              </div>
-            </div>
-
-            <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" id="daily-feed-link" class="card-link daily-content-link">
-              <div class="rss-img-wrap">
-                <img src="images/livinggarden.png" id="daily-link-img" referrerpolicy="no-referrer" alt="Daily Feed" class="bento-img rss-locked-img">
-              </div>
-              <div class="rss-text-wrap" id="daily-text-wrap">
-                <div class="bento-title clamp-2" id="daily-link-title">Soil Perlite Ratios, Fabric Grow Bags &amp; Root Zone Oxygenation Guide</div>
-                <div class="bento-desc clamp-2" id="daily-link-desc">How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.</div>
-              </div>
-            </a>
-          </div>
-
-          <div id="archives" class="bento-card theme-purple stretch-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
-            <div class="bento-header header-split art-card-header">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span id="art-header-label">ART ARCHIVE</span>
-              </div>
-              <div class="header-controls-group">
-                <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Art Source Toggle">
-                  <button type="button" class="art-mode-btn active" data-art-mode="local" aria-pressed="true">MINE</button>
-                  <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
-                </div>
-                <button type="button" class="hud-badge art-shuffle-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
-                <span class="hud-badge" id="card-art-counter">1 / 28</span>
-              </div>
-            </div>
-            <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
-              <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
-              <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
-            </div>
-            <div class="rss-text-wrap">
-              <div class="art-caption-top">
-                <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
-                <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
-              </div>
-              <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
+            <div class="plaque-title-white">TRANSISTORS</div>
+            <div class="plaque-subtitles">
+              <span class="sub-green">GROWING IDEAS.</span>
+              <span class="sub-red">BUILDING TECH.</span>
+              <span class="sub-muted">SHARING KNOWLEDGE.</span>
             </div>
           </div>
+        </header>
 
-        </div>
-
-      </div>
-
-      <div class="bento-right-zone">
-
-        <div id="about-card" class="bento-card theme-amber sync-top-card open-about-modal clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
+        <div id="about-card" class="bento-card theme-amber open-about-modal clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -295,119 +181,124 @@
           </div>
         </div>
 
-        <div id="github-card" class="bento-card theme-red github-compact-card sync-top-card open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
+        <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card" aria-label="YouTube Audio Deck">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot audio-status-dot"></span>
+              <span>AUDIO DECK</span>
+            </div>
+            <div class="header-controls-group">
+              <span class="hud-badge audio-status-badge" id="audio-status-badge">STANDBY</span>
+            </div>
+          </div>
+
+          <div class="yt-audio-console">
+            <div class="yt-track-meta">
+              <span class="yt-track-label">PLAYLIST // TOMATOES &amp; TRANSISTORS</span>
+              <div class="yt-track-title clamp-1" id="yt-track-title">Ready — 27 Tracks Queued</div>
+            </div>
+            <div class="yt-transport-row">
+              <div class="yt-transport-controls" role="group" aria-label="Audio playback controls">
+                <button type="button" id="yt-prev-btn" class="yt-ctrl-btn" title="Previous track" aria-label="Previous track">&#9198;</button>
+                <button type="button" id="yt-play-btn" class="yt-ctrl-btn yt-play-btn" title="Play or Pause" aria-label="Play or Pause">&#9654; PLAY</button>
+                <button type="button" id="yt-next-btn" class="yt-ctrl-btn" title="Next track" aria-label="Next track">&#9197;</button>
+                <button type="button" id="yt-mute-btn" class="yt-ctrl-btn" title="Mute or Unmute" aria-label="Mute or Unmute">VOL</button>
+              </div>
+              <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="yt-open-link" title="Open playlist on YouTube Music">YT &#8599;</a>
+            </div>
+          </div>
+
+          <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true"></div>
+        </section>
+
+        <section id="net-telemetry-card" class="bento-card theme-cyan net-telemetry-card" aria-label="Network and IP Telemetry">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
-              <span>GITHUB TELEMETRY</span>
+              <span>NET // IP TELEMETRY</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge hud-action-badge">TOP 10 &#8599;</span>
+              <span class="hud-badge" id="net-status-badge">MASKED</span>
             </div>
           </div>
-          <div class="bento-terminal" id="github-feed-content">
-            Syncing repository telemetry...
+
+          <div class="net-telemetry-box">
+            <div class="net-wan-row">
+              <div class="net-wan-meta">
+                <span class="net-field-label">PUBLIC WAN IP</span>
+                <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
+              </div>
+              <div class="net-wan-actions">
+                <button type="button" id="net-lookup-btn" class="net-action-btn">RUN IP LOOKUP</button>
+                <button type="button" id="net-copy-btn" class="net-copy-btn" hidden title="Copy public IP" aria-label="Copy public IP">COPY</button>
+              </div>
+            </div>
+
+            <div class="net-stats-grid">
+              <div class="net-stat-cell">
+                <span class="net-stat-label">ISP / ASN</span>
+                <span class="net-stat-val" id="net-isp-val">On-demand</span>
+              </div>
+              <div class="net-stat-cell">
+                <span class="net-stat-label">LOCATION</span>
+                <span class="net-stat-val" id="net-loc-val">Masked</span>
+              </div>
+              <div class="net-stat-cell">
+                <span class="net-stat-label">LINK / RTT</span>
+                <span class="net-stat-val" id="net-link-val">Detecting...</span>
+              </div>
+              <div class="net-stat-cell">
+                <span class="net-stat-label">VIEWPORT / TZ</span>
+                <span class="net-stat-val" id="net-env-val">Detecting...</span>
+              </div>
+            </div>
           </div>
-          <div class="github-card-footer">
-            <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub">VIEW REPOSITORY ON GITHUB &#8599;</a>
+        </section>
+
+        <div id="daily-feed-card" class="bento-card theme-green swipe-surface">
+          <div class="bento-header header-split daily-feed-header">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span id="daily-feed-header-label">GROW FEED</span>
+            </div>
+            <div class="header-controls-group">
+              <div class="feed-mode-pills" role="group" aria-label="Feed Category Toggle">
+                <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
+                <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
+              </div>
+              <span class="hud-badge source-badge" id="daily-source-badge">EPIC GARDENING</span>
+            </div>
           </div>
+
+          <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" id="daily-feed-link" class="card-link daily-content-link">
+            <div class="rss-img-wrap">
+              <img src="images/livinggarden.png" id="daily-link-img" referrerpolicy="no-referrer" alt="Daily Feed" class="bento-img rss-locked-img">
+            </div>
+            <div class="rss-text-wrap" id="daily-text-wrap">
+              <div class="bento-title clamp-2" id="daily-link-title">Soil Perlite Ratios, Fabric Grow Bags &amp; Root Zone Oxygenation Guide</div>
+              <div class="bento-desc clamp-2" id="daily-link-desc">How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.</div>
+            </div>
+          </a>
         </div>
 
-        <div id="growth" class="bento-card theme-amber live-feed-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
+      </aside>
+
+      <!-- CENTER STAGE: Hero Banner, Grow Bench Telemetry, Compact Featured Project -->
+      <section class="stage-center">
+
+        <div class="bento-card theme-red hero-stage-card">
           <div class="bento-header header-split">
             <div class="header-title-group">
-              <span class="dot pulse-dot"></span>
-              <span>LIVE FEED</span>
-              <span id="garden-feed-num" class="feed-cam-num">01</span>
+              <span class="dot"></span>
+              <span>WORKBENCH // BOTANICAL TINKERER</span>
             </div>
             <div class="header-controls-group">
-              <span id="garden-clock" class="hud-badge hud-time">00:00:00</span>
-              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
+              <span class="hud-badge">PARIS, TN</span>
             </div>
           </div>
-          <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
-            <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="hero-stage-media">
+            <img src="images/banner.png" alt="Tomatoes & Transistors Workshop" class="hero-stage-img">
           </div>
-        </div>
-
-        <!-- Stacked Audio Deck + Net / IP Telemetry -->
-        <div class="right-stack-slot">
-
-          <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card" aria-label="YouTube Audio Deck">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot audio-status-dot"></span>
-                <span>AUDIO DECK</span>
-              </div>
-              <div class="header-controls-group">
-                <span class="hud-badge audio-status-badge" id="audio-status-badge">STANDBY</span>
-              </div>
-            </div>
-
-            <div class="yt-audio-console">
-              <div class="yt-track-meta">
-                <span class="yt-track-label">PLAYLIST // TOMATOES &amp; TRANSISTORS</span>
-                <div class="yt-track-title clamp-1" id="yt-track-title">Ready — 27 Tracks Queued</div>
-              </div>
-              <div class="yt-transport-row">
-                <div class="yt-transport-controls" role="group" aria-label="Audio playback controls">
-                  <button type="button" id="yt-prev-btn" class="yt-ctrl-btn" title="Previous track" aria-label="Previous track">&#9198;</button>
-                  <button type="button" id="yt-play-btn" class="yt-ctrl-btn yt-play-btn" title="Play or Pause" aria-label="Play or Pause">&#9654; PLAY</button>
-                  <button type="button" id="yt-next-btn" class="yt-ctrl-btn" title="Next track" aria-label="Next track">&#9197;</button>
-                  <button type="button" id="yt-mute-btn" class="yt-ctrl-btn" title="Mute or Unmute" aria-label="Mute or Unmute">VOL</button>
-                </div>
-                <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="yt-open-link" title="Open playlist on YouTube Music">YT &#8599;</a>
-              </div>
-            </div>
-
-            <!-- Hidden YouTube IFrame Player API host -->
-            <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true"></div>
-          </section>
-
-          <section id="net-telemetry-card" class="bento-card theme-cyan net-telemetry-card" aria-label="Network and IP Telemetry">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span>NET // IP TELEMETRY</span>
-              </div>
-              <div class="header-controls-group">
-                <span class="hud-badge" id="net-status-badge">MASKED</span>
-              </div>
-            </div>
-
-            <div class="net-telemetry-box">
-              <div class="net-wan-row">
-                <div class="net-wan-meta">
-                  <span class="net-field-label">PUBLIC WAN IP</span>
-                  <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
-                </div>
-                <div class="net-wan-actions">
-                  <button type="button" id="net-lookup-btn" class="net-action-btn">RUN IP LOOKUP</button>
-                  <button type="button" id="net-copy-btn" class="net-copy-btn" hidden title="Copy public IP" aria-label="Copy public IP">COPY</button>
-                </div>
-              </div>
-
-              <div class="net-stats-grid">
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">ISP / ASN</span>
-                  <span class="net-stat-val" id="net-isp-val">On-demand</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">LOCATION</span>
-                  <span class="net-stat-val" id="net-loc-val">Masked</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">LINK / RTT</span>
-                  <span class="net-stat-val" id="net-link-val">Detecting...</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">VIEWPORT / TZ</span>
-                  <span class="net-stat-val" id="net-env-val">Detecting...</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
         </div>
 
         <section id="grow-bench-card" class="bento-card theme-green grow-bench-card" aria-label="Grow Bench telemetry layout">
@@ -456,7 +347,111 @@
           </form>
         </section>
 
-      </div>
+        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span>FEATURED PROJECT</span>
+            </div>
+            <div class="header-controls-group">
+              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
+            </div>
+          </div>
+
+          <div class="flagship-body">
+            <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
+            <p class="bento-desc clamp-2">
+              Zero-framework bento dashboard in HTML, CSS Grid, and vanilla JS integrating live GitHub REST API telemetry, daily RSS feeds, looping media, and a 28-piece digital art archive.
+            </p>
+
+            <div class="tech-stack-pills" aria-label="Tech stack">
+              <span class="tech-pill">HTML5 / CSS Grid</span>
+              <span class="tech-pill">Vanilla JS (ES6+)</span>
+              <span class="tech-pill">GitHub REST API</span>
+              <span class="tech-pill">Git &amp; GitHub Pages</span>
+            </div>
+
+            <div id="flagship-preview-touch" class="flagship-preview-shell swipe-surface">
+              <div class="flagship-media-preview">
+                <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
+              </div>
+              <div class="preview-caption-bar">
+                <span id="flagship-preview-tag" class="preview-caption-label">VS CODE // MAIN.JS</span>
+                <span id="flagship-preview-counter" class="preview-caption-count">1 / 3</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- RIGHT RAIL: Live Feed, GitHub Telemetry, Art Archive -->
+      <aside class="rail-right">
+
+        <div id="growth" class="bento-card theme-amber live-feed-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot pulse-dot"></span>
+              <span>LIVE FEED</span>
+              <span id="garden-feed-num" class="feed-cam-num">01</span>
+            </div>
+            <div class="header-controls-group">
+              <span id="garden-clock" class="hud-badge hud-time">00:00:00</span>
+              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
+            </div>
+          </div>
+          <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
+            <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+        </div>
+
+        <div id="github-card" class="bento-card theme-red github-compact-card open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
+          <div class="bento-header header-split">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span>GITHUB TELEMETRY</span>
+            </div>
+            <div class="header-controls-group">
+              <span class="hud-badge hud-action-badge">TOP 10 &#8599;</span>
+            </div>
+          </div>
+          <div class="bento-terminal" id="github-feed-content">
+            Syncing repository telemetry...
+          </div>
+          <div class="github-card-footer">
+            <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub">VIEW REPOSITORY ON GITHUB &#8599;</a>
+          </div>
+        </div>
+
+        <div id="archives" class="bento-card theme-purple open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+          <div class="bento-header header-split art-card-header">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span id="art-header-label">ART ARCHIVE</span>
+            </div>
+            <div class="header-controls-group">
+              <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Art Source Toggle">
+                <button type="button" class="art-mode-btn active" data-art-mode="local" aria-pressed="true">MINE</button>
+                <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
+              </div>
+              <button type="button" class="hud-badge art-shuffle-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
+              <span class="hud-badge" id="card-art-counter">1 / 28</span>
+            </div>
+          </div>
+          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
+            <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
+            <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
+          </div>
+          <div class="rss-text-wrap">
+            <div class="art-caption-top">
+              <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
+              <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
+            </div>
+            <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
+          </div>
+        </div>
+
+      </aside>
 
     </main>
   </div>
@@ -684,6 +679,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=10"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>
