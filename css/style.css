@@ -1330,10 +1330,17 @@ body {
 }
 
 @container (max-width: 390px) {
-  .art-card-header {
+  .art-card-header,
+  .art-card-header .header-controls-group {
     flex-wrap: wrap;
     row-gap: 6px;
   }
+}
+.art-card-header .header-controls-group {
+  flex-wrap: wrap;
+  flex-shrink: 1;
+  min-width: 0;
+  row-gap: 6px;
 }
 
 /* Grow Bench Module (Multi-Accent Tiles + Agent Prompt Bar) */
@@ -2664,10 +2671,42 @@ body {
   .modal-header { padding: 14px 16px; gap: 8px; }
   .modal-header .title { font-size: 0.76rem; }
   .modal-header-controls { gap: 8px; }
-  .modal-body { padding: 18px; max-height: 85vh; max-height: 85dvh; }
-  .media-frame { height: 40vh; min-height: 240px; }
-  .modal-caption-block { gap: 10px; padding: 12px; }
+  .modal-body { padding: 12px; max-height: 88vh; max-height: 88dvh; }
+  .project-layout { gap: 10px; }
+  .media-frame { height: auto; min-height: 155px; max-height: 210px; }
+  .modal-caption-block { gap: 8px 12px; padding: 10px 12px; }
+  .modal-item-heading { font-size: 0.96rem; }
+  .modal-clean-desc { font-size: 0.8rem; line-height: 1.42; }
+  .modal-arch-notes { display: none; }
   .modal-nav-btn { width: 34px; height: 34px; font-size: 0.9rem; }
+  .modal-header {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .modal-header .header-title-group {
+    flex: 1 1 100%;
+  }
+  .modal-header-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .modal-caption-block {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+  .modal-caption-text {
+    order: 1;
+    flex: 1 1 100%;
+  }
+  .modal-caption-block .modal-nav-btn.prev {
+    order: 2;
+  }
+  .modal-caption-block .modal-nav-btn.next {
+    order: 3;
+  }
 
   .github-modal-summary { padding: 12px 14px; }
   .github-modal-commit-row {
