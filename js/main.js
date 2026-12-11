@@ -6,6 +6,7 @@ const SITE_CONFIG = {
   timings: {
     projectCycleMs: 11000,
     artCycleMs: 14000,
+    artModeSwitchEvery: 2,
     gardenCycleMs: 8000,
     dailyFeedCycleMs: 15000,
     cacheTtlMs: 30 * 60 * 1000
@@ -421,6 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectsCard = document.getElementById('projects');
   const flagshipPreviewImg = document.getElementById('flagship-preview-img');
   const flagshipPreviewTag = document.getElementById('flagship-preview-tag');
+  const flagshipPreviewCounter = document.getElementById('flagship-preview-counter');
 
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
@@ -456,6 +458,9 @@ document.addEventListener('DOMContentLoaded', () => {
       flagshipPreviewImg.src = shot.img;
       flagshipPreviewImg.alt = shot.title;
       if (flagshipPreviewTag) flagshipPreviewTag.textContent = shot.tag;
+      if (flagshipPreviewCounter) {
+        flagshipPreviewCounter.textContent = `${currentPreviewIndex + 1} / ${projectsData.length}`;
+      }
     };
 
     if (!animate) {
@@ -473,6 +478,8 @@ document.addEventListener('DOMContentLoaded', () => {
       projectFadeTimer = null;
     }, 240);
   };
+
+  updateProjectCardPreview(0, false);
 
   let projectInterval = setInterval(() => {
     updateProjectCardPreview(currentPreviewIndex + 1, true);
@@ -561,6 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Art archive gallery (Local Archive + Cleveland Museum of Art Open Access API)
   const artItems = SITE_CONFIG.artItems;
   const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
+  const ART_MODE_SWITCH_EVERY = SITE_CONFIG.timings.artModeSwitchEvery || 2;
   const MUSEUM_CACHE_KEY = SITE_CONFIG.storageKeys.museumArt;
   const MUSEUM_CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
   const artAnimTimers = new WeakMap();
@@ -573,6 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let museumItems = [];
   let museumBatchLoading = false;
   let museumShuffleCount = 0;
+  let artAutoTickCount = 0;
 
   const archivesCard = document.getElementById('archives');
   const artHeaderLabel = document.getElementById('art-header-label');
@@ -643,7 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const loadMuseumArtBatch = async (forceFresh = false) => {
+  const loadMuseumArtBatch = async (forceFresh = false, silent = false) => {
     if (museumBatchLoading) return museumItems.length > 0;
     museumBatchLoading = true;
 
@@ -661,8 +670,10 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) {}
     }
 
-    if (artCardTitle && artMode === 'museum') artCardTitle.textContent = 'Syncing museum archive...';
-    if (modalArtHeading && artMode === 'museum') modalArtHeading.textContent = 'Syncing museum archive...';
+    if (!silent) {
+      if (artCardTitle && artMode === 'museum') artCardTitle.textContent = 'Syncing museum archive...';
+      if (modalArtHeading && artMode === 'museum') modalArtHeading.textContent = 'Syncing museum archive...';
+    }
 
     try {
       const randomSkip = Math.floor(Math.random() * 1000);
@@ -785,24 +796,26 @@ document.addEventListener('DOMContentLoaded', () => {
     preloadArtAt(nextIdx - 1);
   };
 
-  const switchArtMode = async (targetMode) => {
+  const switchArtMode = async (targetMode, advanceBeforeShow = false) => {
     if (targetMode !== 'local' && targetMode !== 'museum') return;
     artMode = targetMode;
     syncArtModeButtons();
 
     if (artMode === 'museum') {
       if (museumItems.length === 0) {
-        const ok = await loadMuseumArtBatch(false);
+        const ok = await loadMuseumArtBatch(false, false);
         if (!ok) {
           artMode = 'local';
           syncArtModeButtons();
-          updateArtDisplay(localArtIndex, 'next');
+          updateArtDisplay(localArtIndex + (advanceBeforeShow ? 1 : 0), 'next');
           return;
         }
       }
-      updateArtDisplay(museumArtIndex, 'next');
+      const nextMuseumIdx = advanceBeforeShow ? museumArtIndex + 1 : museumArtIndex;
+      updateArtDisplay(nextMuseumIdx, 'next');
     } else {
-      updateArtDisplay(localArtIndex, 'next');
+      const nextLocalIdx = advanceBeforeShow ? localArtIndex + 1 : localArtIndex;
+      updateArtDisplay(nextLocalIdx, 'next');
     }
   };
 
@@ -810,7 +823,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (artMode === 'museum') {
       museumShuffleCount++;
       if (museumItems.length === 0 || museumShuffleCount >= museumItems.length) {
-        const ok = await loadMuseumArtBatch(true);
+        const ok = await loadMuseumArtBatch(true, false);
         if (!ok && museumItems.length === 0) {
           artMode = 'local';
           syncArtModeButtons();
@@ -831,22 +844,36 @@ document.addEventListener('DOMContentLoaded', () => {
     updateArtDisplay(randomIdx, 'next');
   };
 
+  const runArtAutoCycleTick = () => {
+    artAutoTickCount++;
+    if (artAutoTickCount >= ART_MODE_SWITCH_EVERY) {
+      artAutoTickCount = 0;
+      const nextMode = artMode === 'local' ? 'museum' : 'local';
+      switchArtMode(nextMode, true);
+    } else {
+      updateArtDisplay(currentArtIndex + 1, 'next');
+    }
+  };
+
   syncArtModeButtons();
   updateArtDisplay(currentArtIndex);
+  // Warm Cleveland Museum of Art cache quietly so auto-cycling to MUSEUM is instant
+  loadMuseumArtBatch(false, true);
 
-  let artInterval = setInterval(() => updateArtDisplay(currentArtIndex + 1), ART_CYCLE_MS);
+  let artInterval = setInterval(runArtAutoCycleTick, ART_CYCLE_MS);
   const resetArtInterval = () => {
     clearInterval(artInterval);
-    artInterval = setInterval(() => updateArtDisplay(currentArtIndex + 1), ART_CYCLE_MS);
+    artInterval = setInterval(runArtAutoCycleTick, ART_CYCLE_MS);
   };
 
   artModeBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
+      artAutoTickCount = 0;
       const targetMode = btn.getAttribute('data-art-mode');
       if (targetMode && targetMode !== artMode) {
-        switchArtMode(targetMode);
+        switchArtMode(targetMode, false);
       } else if (targetMode === artMode) {
         shuffleActiveArt();
       }
@@ -858,6 +885,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
+      artAutoTickCount = 0;
       shuffleActiveArt();
       if (!activeModals.has(artModal)) resetArtInterval();
     });
@@ -903,8 +931,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   attachTouchSwipe(
     document.getElementById('art-card-touch'),
-    () => { updateArtDisplay(currentArtIndex + 1, 'next'); resetArtInterval(); },
-    () => { updateArtDisplay(currentArtIndex - 1, 'prev'); resetArtInterval(); },
+    () => { artAutoTickCount = 0; updateArtDisplay(currentArtIndex + 1, 'next'); resetArtInterval(); },
+    () => { artAutoTickCount = 0; updateArtDisplay(currentArtIndex - 1, 'prev'); resetArtInterval(); },
     '.art-mode-pills, .art-shuffle-btn'
   );
   attachTouchSwipe(
@@ -1403,6 +1431,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const defaultLangSplit = SITE_CONFIG.github.defaultLangSplit;
 
   const githubCard = document.getElementById('github-card');
+  const githubCardRepoLink = document.getElementById('github-card-repo-link');
   const githubModal = document.getElementById('github-repo-modal');
   const githubModalRepoName = document.getElementById('github-modal-repo-name');
   const githubModalRepoBadge = document.getElementById('github-modal-repo-badge');
@@ -1415,6 +1444,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   bindCardKeyboard(githubCard);
 
+  if (githubCardRepoLink) githubCardRepoLink.href = GH_REPO_URL;
   if (githubModalRepoName) githubModalRepoName.textContent = GH_REPO_LABEL;
   if (githubModalRepoBadge) githubModalRepoBadge.href = GH_REPO_URL;
   if (githubModalRepoLink) githubModalRepoLink.href = GH_REPO_URL;
@@ -1491,15 +1521,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
     const commitsHtml = commitsList.slice(0, 3).map(c => {
-      const safeUrl = escapeHtml(c.url || GH_REPO_URL);
       const safeDate = escapeHtml(c.dateStr);
       const safeHash = escapeHtml(c.hash);
       const safeMsg = escapeHtml(c.msg);
       return `
-        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="github-commit-link" title="View commit on GitHub: ${safeMsg}">
+        <div class="github-commit-item" title="Click to view last ${GH_COMMIT_LIMIT} updates">
           <span class="gh-commit-date">${safeDate}</span> <span class="gh-commit-hash">#${safeHash}</span>
           <span class="github-commit-msg">${safeMsg}</span>
-        </a>
+        </div>
       `;
     }).join('');
 
@@ -1653,55 +1682,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Grow Bench layout tabs (scaffolding for interactive calculators)
-  const GROW_BENCH_MODULES = {
-    vpd: {
-      tag: 'VPD MODULE',
-      text: 'Air/leaf temp & RH calculator with veg (0.8–1.2 kPa) and flower (1.2–1.5 kPa) bands — wiring interactive controls next.'
-    },
-    ppfd: {
-      tag: 'PPFD / DLI',
-      text: 'LED canopy PPFD to Daily Light Integral (DLI) converter for 18/6 veg & 12/12 flower photoperiods — queued for build.'
-    },
-    ec: {
-      tag: 'NUTE EC / PPM',
-      text: 'Nutrient feed strength converter (EC mS/cm ↔ 500 & 700 PPM scales) with seedling, veg, and bloom targets — queued.'
-    },
-    ph: {
-      tag: 'ROOT ZONE pH',
-      text: 'Soil (6.0–6.5) and coco/hydro (5.6–6.2) pH drift tracker and nutrient uptake availability reference — queued.'
+  // Grow Bench tiles & agent prompt bar scaffolding
+  const GROW_BENCH_PROMPTS = {
+    vpd: 'Ask VPD (e.g., Target VPD for 77°F & 60% RH in veg?)...',
+    ppfd: 'Ask PPFD / DLI (e.g., How much light at day 20 on 18/6?)...',
+    ec: 'Ask EC / PPM (e.g., What EC should I feed at day 20?)...',
+    ph: 'Ask Root pH (e.g., Ideal soil pH range for nutrient uptake?)...'
+  };
+
+  const growMetricTiles = document.querySelectorAll('.grow-metric-tile');
+  const growPromptForm = document.getElementById('grow-prompt-form');
+  const growPromptInput = document.getElementById('grow-prompt-input');
+  const growPromptSubmit = document.getElementById('grow-prompt-submit');
+  let growPromptResetTimer = null;
+
+  const setActiveGrowBenchTab = (tabKey) => {
+    growMetricTiles.forEach(tile => {
+      const active = tile.getAttribute('data-grow-tab') === tabKey;
+      tile.classList.toggle('is-active', active);
+      tile.setAttribute('aria-selected', String(active));
+    });
+
+    if (growPromptInput && GROW_BENCH_PROMPTS[tabKey]) {
+      growPromptInput.placeholder = GROW_BENCH_PROMPTS[tabKey];
     }
   };
 
-  const growTabBtns = document.querySelectorAll('.grow-tab-btn');
-  const growMetricTiles = document.querySelectorAll('.grow-metric-tile');
-  const growNoteTag = document.getElementById('grow-note-tag');
-  const growNoteText = document.getElementById('grow-note-text');
-
-  const setActiveGrowBenchTab = (tabKey) => {
-    const mod = GROW_BENCH_MODULES[tabKey];
-    if (!mod) return;
-
-    growTabBtns.forEach(btn => {
-      const active = btn.getAttribute('data-grow-tab') === tabKey;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-
-    growMetricTiles.forEach(tile => {
-      tile.classList.toggle('is-active', tile.getAttribute('data-grow-tab') === tabKey);
-    });
-
-    if (growNoteTag) growNoteTag.textContent = mod.tag;
-    if (growNoteText) growNoteText.textContent = mod.text;
-  };
-
-  [...growTabBtns, ...growMetricTiles].forEach(el => {
-    el.addEventListener('click', () => {
-      const key = el.getAttribute('data-grow-tab');
+  growMetricTiles.forEach(tile => {
+    tile.addEventListener('click', () => {
+      const key = tile.getAttribute('data-grow-tab');
       if (key) setActiveGrowBenchTab(key);
     });
   });
+
+  if (growPromptForm && growPromptInput && growPromptSubmit) {
+    growPromptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = growPromptInput.value.trim();
+      if (!query) {
+        growPromptInput.focus();
+        return;
+      }
+      growPromptSubmit.textContent = 'QUEUED';
+      if (growPromptResetTimer) clearTimeout(growPromptResetTimer);
+      growPromptResetTimer = setTimeout(() => {
+        growPromptSubmit.textContent = 'ASK';
+      }, 1800);
+    });
+  }
 
   // Mobile back-to-top
   if (backToTopBtn) {

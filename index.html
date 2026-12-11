@@ -62,7 +62,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -164,8 +164,7 @@
               <span>FEATURED PROJECT</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge">3 SHOTS</span>
-              <span class="hud-badge">[ FULL VIEW &#8599; ]</span>
+              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
             </div>
           </div>
 
@@ -184,9 +183,14 @@
               <span class="tech-pill">AI-Assisted Workflow</span>
             </div>
 
-            <div id="flagship-preview-touch" class="flagship-media-preview swipe-surface">
-              <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
-              <span id="flagship-preview-tag" class="preview-corner-tag">VS CODE // MAIN.JS</span>
+            <div id="flagship-preview-touch" class="flagship-preview-shell swipe-surface">
+              <div class="flagship-media-preview">
+                <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
+              </div>
+              <div class="preview-caption-bar">
+                <span id="flagship-preview-tag" class="preview-caption-label">VS CODE // MAIN.JS</span>
+                <span id="flagship-preview-counter" class="preview-caption-count">1 / 3</span>
+              </div>
             </div>
 
             <ul class="project-highlights-list">
@@ -265,7 +269,7 @@
               <span class="dot"></span>
               <span>ABOUT ME</span>
             </div>
-            <span class="hud-badge">[ BIO ]</span>
+            <span class="hud-badge hud-action-badge">BIO &#8599;</span>
           </div>
 
           <div class="about-expanded-body">
@@ -298,11 +302,14 @@
               <span>GITHUB TELEMETRY</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge">[ FULL VIEW ]</span>
+              <span class="hud-badge hud-action-badge">TOP 10 &#8599;</span>
             </div>
           </div>
           <div class="bento-terminal" id="github-feed-content">
             Syncing repository telemetry...
+          </div>
+          <div class="github-card-footer">
+            <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub">VIEW REPOSITORY ON GITHUB &#8599;</a>
           </div>
         </div>
 
@@ -315,7 +322,7 @@
             </div>
             <div class="header-controls-group">
               <span id="garden-clock" class="hud-badge hud-time">00:00:00</span>
-              <span class="hud-badge">[ FULL VIEW ]</span>
+              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
             </div>
           </div>
           <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
@@ -353,43 +360,43 @@
               <span>GROW BENCH // ENV &amp; FEED</span>
             </div>
             <div class="header-controls-group">
-              <div class="feed-mode-pills grow-bench-tabs" role="tablist" aria-label="Grow Bench Modules">
-                <button type="button" class="grow-tab-btn active" data-grow-tab="vpd" role="tab" aria-selected="true">VPD</button>
-                <button type="button" class="grow-tab-btn" data-grow-tab="ppfd" role="tab" aria-selected="false">PPFD</button>
-                <button type="button" class="grow-tab-btn" data-grow-tab="ec" role="tab" aria-selected="false">EC</button>
-                <button type="button" class="grow-tab-btn" data-grow-tab="ph" role="tab" aria-selected="false">pH</button>
-              </div>
-              <span class="hud-badge grow-bench-badge">BUILD NEXT</span>
+              <span class="hud-badge grow-bench-badge" id="grow-stage-badge">VEG // DAY 20</span>
             </div>
           </div>
 
-          <div class="grow-metric-grid">
-            <button type="button" class="grow-metric-tile is-active" data-grow-tab="vpd">
+          <div class="grow-metric-grid" role="tablist" aria-label="Grow Bench Modules">
+            <button type="button" class="grow-metric-tile tile-green is-active" data-grow-tab="vpd" role="tab" aria-selected="true">
               <span class="grow-metric-label">CANOPY VPD</span>
               <span class="grow-metric-value">1.05 <small>kPa</small></span>
               <span class="grow-metric-sub">77°F &bull; 60% RH</span>
             </button>
-            <button type="button" class="grow-metric-tile" data-grow-tab="ppfd">
+            <button type="button" class="grow-metric-tile tile-amber" data-grow-tab="ppfd" role="tab" aria-selected="false">
               <span class="grow-metric-label">PPFD / DLI</span>
               <span class="grow-metric-value">650 <small>µmol</small></span>
               <span class="grow-metric-sub">18/6 &bull; 42.1 DLI</span>
             </button>
-            <button type="button" class="grow-metric-tile" data-grow-tab="ec">
+            <button type="button" class="grow-metric-tile tile-cyan" data-grow-tab="ec" role="tab" aria-selected="false">
               <span class="grow-metric-label">NUTE EC</span>
               <span class="grow-metric-value">1.6 <small>mS/cm</small></span>
               <span class="grow-metric-sub">800 PPM (500)</span>
             </button>
-            <button type="button" class="grow-metric-tile" data-grow-tab="ph">
+            <button type="button" class="grow-metric-tile tile-purple" data-grow-tab="ph" role="tab" aria-selected="false">
               <span class="grow-metric-label">ROOT pH</span>
               <span class="grow-metric-value">6.2 <small>pH</small></span>
               <span class="grow-metric-sub">SOIL: 6.0–6.5</span>
             </button>
           </div>
 
-          <div class="grow-bench-note">
-            <span class="grow-note-tag" id="grow-note-tag">VPD MODULE</span>
-            <span class="grow-note-text" id="grow-note-text">Air/leaf temp &amp; RH calculator with veg (0.8–1.2 kPa) and flower (1.2–1.5 kPa) bands — wiring interactive controls next.</span>
-          </div>
+          <form class="grow-prompt-bar" id="grow-prompt-form" autocomplete="off">
+            <span class="grow-prompt-sigil" aria-hidden="true">&gt;</span>
+            <input
+              type="text"
+              id="grow-prompt-input"
+              class="grow-prompt-input"
+              placeholder="Ask grow bench (e.g., Day 20 light &amp; EC targets)..."
+              aria-label="Ask Grow Bench a question">
+            <button type="submit" id="grow-prompt-submit" class="grow-prompt-btn">ASK</button>
+          </form>
         </section>
 
       </div>
@@ -499,7 +506,7 @@
           <div class="modal-caption-text">
             <h3 id="modal-art-heading" class="modal-item-heading">Limestone Peak 1</h3>
             <p id="modal-art-desc" class="modal-clean-desc">Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.</p>
-            <a id="modal-art-source" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-link art-source-link" style="display: none;">View at Art Institute of Chicago &#8599;</a>
+            <a id="modal-art-source" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-link art-source-link" style="display: none;">View at Cleveland Museum of Art &#8599;</a>
           </div>
           <button type="button" class="modal-nav-btn next" id="modal-art-next" aria-label="Next Artwork">&#10095;</button>
         </div>
@@ -620,6 +627,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>
