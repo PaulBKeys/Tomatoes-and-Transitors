@@ -62,7 +62,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -226,14 +226,18 @@
           </div>
 
           <div id="archives" class="bento-card theme-purple stretch-card open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
-            <div class="bento-header header-split">
+            <div class="bento-header header-split art-card-header">
               <div class="header-title-group">
                 <span class="dot"></span>
-                <span>ART ARCHIVE</span>
+                <span id="art-header-label">ART ARCHIVE</span>
               </div>
               <div class="header-controls-group">
+                <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Art Source Toggle">
+                  <button type="button" class="art-mode-btn active" data-art-mode="local" aria-pressed="true">MINE</button>
+                  <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
+                </div>
+                <button type="button" class="hud-badge art-shuffle-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
                 <span class="hud-badge" id="card-art-counter">1 / 28</span>
-                <span class="hud-badge">[ FULL VIEW ]</span>
               </div>
             </div>
             <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
@@ -342,20 +346,49 @@
           </div>
         </div>
 
-        <section id="under-construction-card" class="bento-card theme-amber construction-card" aria-label="Current bench project">
-          <div class="bento-header header-split">
+        <section id="grow-bench-card" class="bento-card theme-green grow-bench-card" aria-label="Grow Bench telemetry layout">
+          <div class="bento-header header-split grow-bench-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
-              <span>ON THE BENCH // NEXT UP</span>
+              <span>GROW BENCH // ENV &amp; FEED</span>
             </div>
-            <span class="hud-badge construction-badge">IN PROGRESS</span>
+            <div class="header-controls-group">
+              <div class="feed-mode-pills grow-bench-tabs" role="tablist" aria-label="Grow Bench Modules">
+                <button type="button" class="grow-tab-btn active" data-grow-tab="vpd" role="tab" aria-selected="true">VPD</button>
+                <button type="button" class="grow-tab-btn" data-grow-tab="ppfd" role="tab" aria-selected="false">PPFD</button>
+                <button type="button" class="grow-tab-btn" data-grow-tab="ec" role="tab" aria-selected="false">EC</button>
+                <button type="button" class="grow-tab-btn" data-grow-tab="ph" role="tab" aria-selected="false">pH</button>
+              </div>
+              <span class="hud-badge grow-bench-badge">BUILD NEXT</span>
+            </div>
           </div>
-          <div class="construction-body">
-            <div class="construction-hazard-bar" aria-hidden="true"></div>
-            <div class="construction-copy">
-              <div class="bento-title title-tight">Networking Labs &amp; Interactive VPD Calculator</div>
-              <p class="bento-desc">Balancing full-time Networking coursework at DSCC while wiring up a vanilla JS Vapor Pressure Deficit (VPD) calculator module for this slot.</p>
-            </div>
+
+          <div class="grow-metric-grid">
+            <button type="button" class="grow-metric-tile is-active" data-grow-tab="vpd">
+              <span class="grow-metric-label">CANOPY VPD</span>
+              <span class="grow-metric-value">1.05 <small>kPa</small></span>
+              <span class="grow-metric-sub">77°F &bull; 60% RH</span>
+            </button>
+            <button type="button" class="grow-metric-tile" data-grow-tab="ppfd">
+              <span class="grow-metric-label">PPFD / DLI</span>
+              <span class="grow-metric-value">650 <small>µmol</small></span>
+              <span class="grow-metric-sub">18/6 &bull; 42.1 DLI</span>
+            </button>
+            <button type="button" class="grow-metric-tile" data-grow-tab="ec">
+              <span class="grow-metric-label">NUTE EC</span>
+              <span class="grow-metric-value">1.6 <small>mS/cm</small></span>
+              <span class="grow-metric-sub">800 PPM (500)</span>
+            </button>
+            <button type="button" class="grow-metric-tile" data-grow-tab="ph">
+              <span class="grow-metric-label">ROOT pH</span>
+              <span class="grow-metric-value">6.2 <small>pH</small></span>
+              <span class="grow-metric-sub">SOIL: 6.0–6.5</span>
+            </button>
+          </div>
+
+          <div class="grow-bench-note">
+            <span class="grow-note-tag" id="grow-note-tag">VPD MODULE</span>
+            <span class="grow-note-text" id="grow-note-text">Air/leaf temp &amp; RH calculator with veg (0.8–1.2 kPa) and flower (1.2–1.5 kPa) bands — wiring interactive controls next.</span>
           </div>
         </section>
 
@@ -447,6 +480,11 @@
           <span class="title modal-title-purple" id="art-modal-title">// DIGITAL ARCHIVES — TERRAGEN + PS</span>
         </div>
         <div class="modal-header-controls">
+          <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Modal Art Source Toggle">
+            <button type="button" class="art-mode-btn active" data-art-mode="local" aria-pressed="true">MINE</button>
+            <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
+          </div>
+          <button type="button" class="hud-badge art-shuffle-btn" id="modal-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
           <span class="hud-badge" id="modal-art-counter">1 / 28</span>
           <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
         </div>
@@ -457,12 +495,13 @@
           <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Limestone Peak 1" class="modal-art-foreground">
         </div>
         <div class="modal-text modal-caption-block">
-          <button type="button" class="modal-nav-btn prev" id="modal-art-prev" aria-label="Previous Render">&#10094;</button>
+          <button type="button" class="modal-nav-btn prev" id="modal-art-prev" aria-label="Previous Artwork">&#10094;</button>
           <div class="modal-caption-text">
             <h3 id="modal-art-heading" class="modal-item-heading">Limestone Peak 1</h3>
             <p id="modal-art-desc" class="modal-clean-desc">Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.</p>
+            <a id="modal-art-source" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-link art-source-link" style="display: none;">View at Art Institute of Chicago &#8599;</a>
           </div>
-          <button type="button" class="modal-nav-btn next" id="modal-art-next" aria-label="Next Render">&#10095;</button>
+          <button type="button" class="modal-nav-btn next" id="modal-art-next" aria-label="Next Artwork">&#10095;</button>
         </div>
       </div>
     </div>
@@ -581,6 +620,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

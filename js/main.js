@@ -14,7 +14,8 @@ const SITE_CONFIG = {
   storageKeys: {
     theme: 'tt_site_theme_v1',
     dailyFeed: 'tt_unified_daily_pool_v2',
-    github: 'tt_github_telemetry_v4'
+    github: 'tt_github_telemetry_v4',
+    museumArt: 'tt_museum_art_pool_v2'
   },
 
   github: {
@@ -557,11 +558,44 @@ document.addEventListener('DOMContentLoaded', () => {
     resetProjectInterval();
   });
 
-  // Art archive gallery
+  // Art archive gallery (Local Archive + Cleveland Museum of Art Open Access API)
   const artItems = SITE_CONFIG.artItems;
   const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
+  const MUSEUM_CACHE_KEY = SITE_CONFIG.storageKeys.museumArt;
+  const MUSEUM_CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
   const artAnimTimers = new WeakMap();
   const preloadedArt = new Set();
+
+  let artMode = 'local'; // 'local' | 'museum'
+  let localArtIndex = Math.floor(Math.random() * artItems.length);
+  let museumArtIndex = 0;
+  let currentArtIndex = localArtIndex;
+  let museumItems = [];
+  let museumBatchLoading = false;
+  let museumShuffleCount = 0;
+
+  const archivesCard = document.getElementById('archives');
+  const artHeaderLabel = document.getElementById('art-header-label');
+  const artCardThumb = document.getElementById('art-card-thumb');
+  const artCardBackdrop = document.getElementById('art-card-backdrop');
+  const artCardTitle = document.getElementById('art-card-title');
+  const artCardTag = document.getElementById('art-card-tag');
+  const artCardDesc = document.getElementById('art-card-desc');
+  const cardArtCounter = document.getElementById('card-art-counter');
+
+  const artModal = document.getElementById('digital-archives-modal');
+  const modalArtTitle = document.getElementById('art-modal-title');
+  const modalArtImg = document.getElementById('modal-art-img');
+  const modalArtBackdrop = document.getElementById('modal-art-backdrop');
+  const modalArtHeading = document.getElementById('modal-art-heading');
+  const modalArtDesc = document.getElementById('modal-art-desc');
+  const modalArtCounter = document.getElementById('modal-art-counter');
+  const modalArtSource = document.getElementById('modal-art-source');
+
+  const artModeBtns = document.querySelectorAll('.art-mode-btn');
+  const artShuffleBtns = document.querySelectorAll('.art-shuffle-btn');
+
+  bindCardKeyboard(archivesCard);
 
   const triggerArtSwipe = (el, direction) => {
     if (!el || !direction) return;
@@ -582,64 +616,163 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 240));
   };
 
+  const syncArtModeButtons = () => {
+    artModeBtns.forEach(btn => {
+      const isActive = btn.getAttribute('data-art-mode') === artMode;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+    if (artHeaderLabel) {
+      artHeaderLabel.textContent = artMode === 'museum' ? 'MUSEUM FEED' : 'ART ARCHIVE';
+    }
+  };
+
+  const getActiveArtPool = () => (artMode === 'museum' && museumItems.length > 0 ? museumItems : artItems);
+
   const preloadArtAt = (idx) => {
-    const target = artItems[(idx + artItems.length) % artItems.length];
-    if (!target || preloadedArt.has(target.file)) return;
-    preloadedArt.add(target.file);
+    const pool = getActiveArtPool();
+    if (!pool.length) return;
+    const target = pool[(idx + pool.length) % pool.length];
+    const url = artMode === 'museum' && target.cardUrl ? target.cardUrl : `images/art/${target.file}`;
+    if (!url || preloadedArt.has(url)) return;
+    preloadedArt.add(url);
     const img = new Image();
-    img.src = `images/art/${target.file}`;
+    img.src = url;
     if (typeof img.decode === 'function') {
       img.decode().catch(() => {});
     }
   };
 
-  let currentArtIndex = Math.floor(Math.random() * artItems.length);
+  const loadMuseumArtBatch = async (forceFresh = false) => {
+    if (museumBatchLoading) return museumItems.length > 0;
+    museumBatchLoading = true;
 
-  const archivesCard = document.getElementById('archives');
-  const artCardThumb = document.getElementById('art-card-thumb');
-  const artCardBackdrop = document.getElementById('art-card-backdrop');
-  const artCardTitle = document.getElementById('art-card-title');
-  const artCardTag = document.getElementById('art-card-tag');
-  const artCardDesc = document.getElementById('art-card-desc');
-  const cardArtCounter = document.getElementById('card-art-counter');
+    if (!forceFresh) {
+      try {
+        const cachedRaw = localStorage.getItem(MUSEUM_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && Array.isArray(cached.items) && cached.items.length > 0 && (Date.now() - cached.timestamp < MUSEUM_CACHE_TTL_MS)) {
+            museumItems = cached.items;
+            museumBatchLoading = false;
+            return true;
+          }
+        }
+      } catch (e) {}
+    }
 
-  const artModal = document.getElementById('digital-archives-modal');
-  const modalArtTitle = document.getElementById('art-modal-title');
-  const modalArtImg = document.getElementById('modal-art-img');
-  const modalArtBackdrop = document.getElementById('modal-art-backdrop');
-  const modalArtHeading = document.getElementById('modal-art-heading');
-  const modalArtDesc = document.getElementById('modal-art-desc');
-  const modalArtCounter = document.getElementById('modal-art-counter');
+    if (artCardTitle && artMode === 'museum') artCardTitle.textContent = 'Syncing museum archive...';
+    if (modalArtHeading && artMode === 'museum') modalArtHeading.textContent = 'Syncing museum archive...';
 
-  bindCardKeyboard(archivesCard);
+    try {
+      const randomSkip = Math.floor(Math.random() * 1000);
+      const endpoint = `https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&has_image=1&limit=30&skip=${randomSkip}`;
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error('CMA API HTTP error');
+      const json = await res.json();
+
+      const valid = (json.data || [])
+        .filter(item => item.images && item.images.web && item.images.web.url)
+        .map(item => ({
+          id: item.id,
+          title: item.title || 'Untitled',
+          artist: (item.creators && item.creators[0] && item.creators[0].description) || 'Unknown Artist',
+          date: item.creation_date || 'n.d.',
+          medium: item.technique || 'Public Domain Collection',
+          cardUrl: item.images.web.url,
+          modalUrl: (item.images.print && item.images.print.url) || item.images.web.url,
+          sourceUrl: item.url || `https://www.clevelandart.org/art/${item.accession_number || ''}`
+        }));
+
+      if (valid.length > 0) {
+        museumItems = valid;
+        museumArtIndex = Math.floor(Math.random() * museumItems.length);
+        museumShuffleCount = 0;
+        try {
+          localStorage.setItem(MUSEUM_CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            items: museumItems
+          }));
+        } catch (e) {}
+        museumBatchLoading = false;
+        return true;
+      }
+    } catch (err) {
+      console.warn('Museum API unavailable, keeping local archive.', err);
+    }
+
+    museumBatchLoading = false;
+    return museumItems.length > 0;
+  };
+
+  const applyArtImageWithFallback = (imgEl, backdropEl, primaryUrl, fallbackUrl, altText) => {
+    if (!imgEl) return;
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.src = fallbackUrl;
+      if (backdropEl) backdropEl.src = fallbackUrl;
+    };
+    imgEl.src = primaryUrl;
+    imgEl.alt = altText;
+    if (backdropEl) backdropEl.src = primaryUrl;
+  };
 
   const updateArtDisplay = (index, direction = null) => {
-    currentArtIndex = (index + artItems.length) % artItems.length;
-    const item = artItems[currentArtIndex];
-    const category = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
-    const cleanTitle = item.title;
-    const fullPath = `images/art/${item.file}`;
-    const countLabel = `${currentArtIndex + 1} / ${artItems.length}`;
+    const isMuseum = artMode === 'museum' && museumItems.length > 0;
+    const pool = isMuseum ? museumItems : artItems;
+    const nextIdx = (index + pool.length) % pool.length;
+    currentArtIndex = nextIdx;
 
-    if (artCardBackdrop) artCardBackdrop.src = fullPath;
-    if (artCardThumb) {
-      artCardThumb.src = fullPath;
-      artCardThumb.alt = cleanTitle;
+    if (isMuseum) {
+      museumArtIndex = nextIdx;
+    } else {
+      localArtIndex = nextIdx;
     }
-    if (artCardTitle) artCardTitle.textContent = cleanTitle;
-    if (artCardTag) artCardTag.textContent = category.tag;
-    if (artCardDesc) artCardDesc.textContent = category.cardDesc;
-    if (cardArtCounter) cardArtCounter.textContent = countLabel;
 
-    if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES — ${category.tag}`;
-    if (modalArtBackdrop) modalArtBackdrop.src = fullPath;
-    if (modalArtImg) {
-      modalArtImg.src = fullPath;
-      modalArtImg.alt = cleanTitle;
+    const item = pool[nextIdx];
+    const countLabel = `${nextIdx + 1} / ${pool.length}`;
+    const localFallbackImg = `images/art/${artItems[localArtIndex % artItems.length].file}`;
+
+    if (isMuseum) {
+      const cardDescText = `${item.artist} (${item.date}) — ${item.medium}`;
+      const modalDescText = `${item.artist} • ${item.date} • ${item.medium} • Cleveland Museum of Art (CC0)`;
+
+      applyArtImageWithFallback(artCardThumb, artCardBackdrop, item.cardUrl, localFallbackImg, item.title);
+      if (artCardTitle) artCardTitle.textContent = item.title;
+      if (artCardTag) artCardTag.textContent = 'CLEVELAND CMA';
+      if (artCardDesc) artCardDesc.textContent = cardDescText;
+      if (cardArtCounter) cardArtCounter.textContent = countLabel;
+
+      if (modalArtTitle) modalArtTitle.textContent = '// MUSEUM ARCHIVE — CLEVELAND MUSEUM OF ART';
+      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, item.modalUrl, localFallbackImg, item.title);
+      if (modalArtHeading) modalArtHeading.textContent = item.title;
+      if (modalArtDesc) modalArtDesc.textContent = modalDescText;
+      if (modalArtCounter) modalArtCounter.textContent = countLabel;
+      if (modalArtSource) {
+        modalArtSource.href = item.sourceUrl;
+        modalArtSource.textContent = 'View at Cleveland Museum of Art ↗';
+        modalArtSource.style.display = 'inline-flex';
+      }
+    } else {
+      const category = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
+      const cleanTitle = item.title;
+      const fullPath = `images/art/${item.file}`;
+
+      applyArtImageWithFallback(artCardThumb, artCardBackdrop, fullPath, localFallbackImg, cleanTitle);
+      if (artCardTitle) artCardTitle.textContent = cleanTitle;
+      if (artCardTag) artCardTag.textContent = category.tag;
+      if (artCardDesc) artCardDesc.textContent = category.cardDesc;
+      if (cardArtCounter) cardArtCounter.textContent = countLabel;
+
+      if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES — ${category.tag}`;
+      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, fullPath, localFallbackImg, cleanTitle);
+      if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
+      if (modalArtDesc) modalArtDesc.textContent = `${category.modalDesc} (${item.file})`;
+      if (modalArtCounter) modalArtCounter.textContent = countLabel;
+      if (modalArtSource) {
+        modalArtSource.style.display = 'none';
+      }
     }
-    if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
-    if (modalArtDesc) modalArtDesc.textContent = `${category.modalDesc} (${item.file})`;
-    if (modalArtCounter) modalArtCounter.textContent = countLabel;
 
     if (direction) {
       triggerArtSwipe(artCardThumb, direction);
@@ -648,10 +781,57 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    preloadArtAt(currentArtIndex + 1);
-    preloadArtAt(currentArtIndex - 1);
+    preloadArtAt(nextIdx + 1);
+    preloadArtAt(nextIdx - 1);
   };
 
+  const switchArtMode = async (targetMode) => {
+    if (targetMode !== 'local' && targetMode !== 'museum') return;
+    artMode = targetMode;
+    syncArtModeButtons();
+
+    if (artMode === 'museum') {
+      if (museumItems.length === 0) {
+        const ok = await loadMuseumArtBatch(false);
+        if (!ok) {
+          artMode = 'local';
+          syncArtModeButtons();
+          updateArtDisplay(localArtIndex, 'next');
+          return;
+        }
+      }
+      updateArtDisplay(museumArtIndex, 'next');
+    } else {
+      updateArtDisplay(localArtIndex, 'next');
+    }
+  };
+
+  const shuffleActiveArt = async () => {
+    if (artMode === 'museum') {
+      museumShuffleCount++;
+      if (museumItems.length === 0 || museumShuffleCount >= museumItems.length) {
+        const ok = await loadMuseumArtBatch(true);
+        if (!ok && museumItems.length === 0) {
+          artMode = 'local';
+          syncArtModeButtons();
+        }
+      }
+    }
+
+    const pool = getActiveArtPool();
+    if (pool.length <= 1) {
+      updateArtDisplay(0, 'next');
+      return;
+    }
+
+    let randomIdx = currentArtIndex;
+    while (randomIdx === currentArtIndex) {
+      randomIdx = Math.floor(Math.random() * pool.length);
+    }
+    updateArtDisplay(randomIdx, 'next');
+  };
+
+  syncArtModeButtons();
   updateArtDisplay(currentArtIndex);
 
   let artInterval = setInterval(() => updateArtDisplay(currentArtIndex + 1), ART_CYCLE_MS);
@@ -659,6 +839,29 @@ document.addEventListener('DOMContentLoaded', () => {
     clearInterval(artInterval);
     artInterval = setInterval(() => updateArtDisplay(currentArtIndex + 1), ART_CYCLE_MS);
   };
+
+  artModeBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const targetMode = btn.getAttribute('data-art-mode');
+      if (targetMode && targetMode !== artMode) {
+        switchArtMode(targetMode);
+      } else if (targetMode === artMode) {
+        shuffleActiveArt();
+      }
+      if (!activeModals.has(artModal)) resetArtInterval();
+    });
+  });
+
+  artShuffleBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      shuffleActiveArt();
+      if (!activeModals.has(artModal)) resetArtInterval();
+    });
+  });
 
   if (archivesCard) {
     archivesCard.addEventListener('mouseenter', () => clearInterval(artInterval));
@@ -670,6 +873,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.open-archive-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
       if (isSwipeGuarded()) return;
+      if (e.target.closest('.art-mode-pills, .art-shuffle-btn')) return;
       e.preventDefault();
       clearInterval(artInterval);
       updateArtDisplay(currentArtIndex);
@@ -700,7 +904,8 @@ document.addEventListener('DOMContentLoaded', () => {
   attachTouchSwipe(
     document.getElementById('art-card-touch'),
     () => { updateArtDisplay(currentArtIndex + 1, 'next'); resetArtInterval(); },
-    () => { updateArtDisplay(currentArtIndex - 1, 'prev'); resetArtInterval(); }
+    () => { updateArtDisplay(currentArtIndex - 1, 'prev'); resetArtInterval(); },
+    '.art-mode-pills, .art-shuffle-btn'
   );
   attachTouchSwipe(
     document.getElementById('modal-art-touch'),
@@ -1447,6 +1652,56 @@ document.addEventListener('DOMContentLoaded', () => {
       applyTheme(isCurrentlyLight ? 'dark' : 'light');
     });
   }
+
+  // Grow Bench layout tabs (scaffolding for interactive calculators)
+  const GROW_BENCH_MODULES = {
+    vpd: {
+      tag: 'VPD MODULE',
+      text: 'Air/leaf temp & RH calculator with veg (0.8–1.2 kPa) and flower (1.2–1.5 kPa) bands — wiring interactive controls next.'
+    },
+    ppfd: {
+      tag: 'PPFD / DLI',
+      text: 'LED canopy PPFD to Daily Light Integral (DLI) converter for 18/6 veg & 12/12 flower photoperiods — queued for build.'
+    },
+    ec: {
+      tag: 'NUTE EC / PPM',
+      text: 'Nutrient feed strength converter (EC mS/cm ↔ 500 & 700 PPM scales) with seedling, veg, and bloom targets — queued.'
+    },
+    ph: {
+      tag: 'ROOT ZONE pH',
+      text: 'Soil (6.0–6.5) and coco/hydro (5.6–6.2) pH drift tracker and nutrient uptake availability reference — queued.'
+    }
+  };
+
+  const growTabBtns = document.querySelectorAll('.grow-tab-btn');
+  const growMetricTiles = document.querySelectorAll('.grow-metric-tile');
+  const growNoteTag = document.getElementById('grow-note-tag');
+  const growNoteText = document.getElementById('grow-note-text');
+
+  const setActiveGrowBenchTab = (tabKey) => {
+    const mod = GROW_BENCH_MODULES[tabKey];
+    if (!mod) return;
+
+    growTabBtns.forEach(btn => {
+      const active = btn.getAttribute('data-grow-tab') === tabKey;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    growMetricTiles.forEach(tile => {
+      tile.classList.toggle('is-active', tile.getAttribute('data-grow-tab') === tabKey);
+    });
+
+    if (growNoteTag) growNoteTag.textContent = mod.tag;
+    if (growNoteText) growNoteText.textContent = mod.text;
+  };
+
+  [...growTabBtns, ...growMetricTiles].forEach(el => {
+    el.addEventListener('click', () => {
+      const key = el.getAttribute('data-grow-tab');
+      if (key) setActiveGrowBenchTab(key);
+    });
+  });
 
   // Mobile back-to-top
   if (backToTopBtn) {
