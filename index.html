@@ -62,7 +62,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -330,27 +330,84 @@
           </div>
         </div>
 
-        <div id="audio-deck-card" class="bento-card theme-gray spotify-card">
-          <div class="bento-header header-split spotify-card-header">
-            <div class="header-title-group">
-              <span class="dot audio-status-dot"></span>
-              <span>AUDIO DECK</span>
+        <!-- Stacked Audio Deck + Net / IP Telemetry -->
+        <div class="right-stack-slot">
+
+          <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card" aria-label="YouTube Audio Deck">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot audio-status-dot"></span>
+                <span>AUDIO DECK</span>
+              </div>
+              <div class="header-controls-group">
+                <span class="hud-badge audio-status-badge" id="audio-status-badge">STANDBY</span>
+              </div>
             </div>
-            <div class="header-controls-group">
-              <span class="hud-badge audio-status-badge" id="audio-status-badge">STANDBY</span>
+
+            <div class="yt-audio-console">
+              <div class="yt-track-meta">
+                <span class="yt-track-label">PLAYLIST // TOMATOES &amp; TRANSISTORS</span>
+                <div class="yt-track-title clamp-1" id="yt-track-title">Ready — 27 Tracks Queued</div>
+              </div>
+              <div class="yt-transport-row">
+                <div class="yt-transport-controls" role="group" aria-label="Audio playback controls">
+                  <button type="button" id="yt-prev-btn" class="yt-ctrl-btn" title="Previous track" aria-label="Previous track">&#9198;</button>
+                  <button type="button" id="yt-play-btn" class="yt-ctrl-btn yt-play-btn" title="Play or Pause" aria-label="Play or Pause">&#9654; PLAY</button>
+                  <button type="button" id="yt-next-btn" class="yt-ctrl-btn" title="Next track" aria-label="Next track">&#9197;</button>
+                  <button type="button" id="yt-mute-btn" class="yt-ctrl-btn" title="Mute or Unmute" aria-label="Mute or Unmute">VOL</button>
+                </div>
+                <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="yt-open-link" title="Open playlist on YouTube Music">YT &#8599;</a>
+              </div>
             </div>
-          </div>
-          <div class="spotify-frame-wrap">
-            <iframe
-              id="spotify-embed-iframe"
-              src="https://open.spotify.com/embed/playlist/02vLeYRWOdh9Nw9fRkVuyZ?utm_source=generator&theme=0"
-              allowfullscreen
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              title="Fave - Tomatoes & Transistors | Spotify"
-              class="spotify-iframe">
-            </iframe>
-          </div>
+
+            <!-- Hidden YouTube IFrame Player API host -->
+            <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true"></div>
+          </section>
+
+          <section id="net-telemetry-card" class="bento-card theme-cyan net-telemetry-card" aria-label="Network and IP Telemetry">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>NET // IP TELEMETRY</span>
+              </div>
+              <div class="header-controls-group">
+                <span class="hud-badge" id="net-status-badge">MASKED</span>
+              </div>
+            </div>
+
+            <div class="net-telemetry-box">
+              <div class="net-wan-row">
+                <div class="net-wan-meta">
+                  <span class="net-field-label">PUBLIC WAN IP</span>
+                  <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
+                </div>
+                <div class="net-wan-actions">
+                  <button type="button" id="net-lookup-btn" class="net-action-btn">RUN IP LOOKUP</button>
+                  <button type="button" id="net-copy-btn" class="net-copy-btn" hidden title="Copy public IP" aria-label="Copy public IP">COPY</button>
+                </div>
+              </div>
+
+              <div class="net-stats-grid">
+                <div class="net-stat-cell">
+                  <span class="net-stat-label">ISP / ASN</span>
+                  <span class="net-stat-val" id="net-isp-val">On-demand</span>
+                </div>
+                <div class="net-stat-cell">
+                  <span class="net-stat-label">LOCATION</span>
+                  <span class="net-stat-val" id="net-loc-val">Masked</span>
+                </div>
+                <div class="net-stat-cell">
+                  <span class="net-stat-label">LINK / RTT</span>
+                  <span class="net-stat-val" id="net-link-val">Detecting...</span>
+                </div>
+                <div class="net-stat-cell">
+                  <span class="net-stat-label">VIEWPORT / TZ</span>
+                  <span class="net-stat-val" id="net-env-val">Detecting...</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
         </div>
 
         <section id="grow-bench-card" class="bento-card theme-green grow-bench-card" aria-label="Grow Bench telemetry layout">
@@ -627,6 +684,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
 </body>
 </html>

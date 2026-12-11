@@ -3,6 +3,11 @@ const SITE_CONFIG = {
     email: 'ashtreyhead@gmail.com'
   },
 
+  audio: {
+    playlistId: 'PLSebMVy5d6tw',
+    playlistUrl: 'https://music.youtube.com/playlist?list=PLSebMVy5d6tw'
+  },
+
   timings: {
     projectCycleMs: 11000,
     artCycleMs: 14000,
@@ -1627,23 +1632,289 @@ document.addEventListener('DOMContentLoaded', () => {
 
   fetchGitHub();
 
-  // Spotify playback status
+  // YouTube Audio Deck (YouTube IFrame Player API)
   const audioDeckCard = document.getElementById('audio-deck-card');
   const audioStatusBadge = document.getElementById('audio-status-badge');
+  const ytTrackTitle = document.getElementById('yt-track-title');
+  const ytPrevBtn = document.getElementById('yt-prev-btn');
+  const ytPlayBtn = document.getElementById('yt-play-btn');
+  const ytNextBtn = document.getElementById('yt-next-btn');
+  const ytMuteBtn = document.getElementById('yt-mute-btn');
+  const ytPlaylistLink = document.getElementById('yt-playlist-link');
+  const ytHostEl = document.getElementById('yt-audio-host');
 
-  window.addEventListener('message', (e) => {
-    if (!e.origin || !e.origin.includes('spotify.com')) return;
-    try {
-      const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-      if (data && data.type === 'playback_update' && data.payload && audioDeckCard) {
-        const isPlaying = !data.payload.isPaused;
-        audioDeckCard.classList.toggle('audio-playing', isPlaying);
-        if (audioStatusBadge) {
-          audioStatusBadge.textContent = isPlaying ? 'PLAYING' : 'STANDBY';
+  if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytApiRequested = false;
+  let ytPendingAction = null;
+
+  const syncAudioUI = (state) => {
+    const isPlaying = state === 1;
+    const isBuffering = state === 3;
+    const isPaused = state === 2;
+
+    if (audioDeckCard) audioDeckCard.classList.toggle('audio-playing', isPlaying);
+    if (audioStatusBadge) {
+      if (isPlaying) audioStatusBadge.textContent = 'PLAYING';
+      else if (isBuffering) audioStatusBadge.textContent = 'BUFFERING';
+      else if (isPaused) audioStatusBadge.textContent = 'PAUSED';
+      else audioStatusBadge.textContent = 'STANDBY';
+    }
+    if (ytPlayBtn) {
+      ytPlayBtn.innerHTML = isPlaying ? '&#10074;&#10074; PAUSE' : '&#9654; PLAY';
+    }
+    if (ytPlayer && typeof ytPlayer.getVideoData === 'function' && ytTrackTitle) {
+      const vData = ytPlayer.getVideoData();
+      if (vData && vData.title) {
+        ytTrackTitle.textContent = vData.title;
+      }
+    }
+  };
+
+  const runYtAction = (action) => {
+    if (!ytPlayer || !ytReady) {
+      ytPendingAction = action;
+      if (audioStatusBadge) audioStatusBadge.textContent = 'LOADING';
+      return;
+    }
+    if (action === 'toggle') {
+      const state = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+      if (state === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else if (action === 'next') {
+      ytPlayer.nextVideo();
+    } else if (action === 'prev') {
+      ytPlayer.previousVideo();
+    } else if (action === 'mute') {
+      if (ytPlayer.isMuted()) {
+        ytPlayer.unMute();
+        if (ytMuteBtn) {
+          ytMuteBtn.textContent = 'VOL';
+          ytMuteBtn.classList.remove('is-muted');
+        }
+      } else {
+        ytPlayer.mute();
+        if (ytMuteBtn) {
+          ytMuteBtn.textContent = 'MUTE';
+          ytMuteBtn.classList.add('is-muted');
         }
       }
-    } catch (err) {}
-  });
+    }
+  };
+
+  const createYtPlayer = () => {
+    if (!ytHostEl || !window.YT || !window.YT.Player || ytPlayer) return;
+    ytPlayer = new window.YT.Player('yt-audio-host', {
+      height: '1',
+      width: '1',
+      playerVars: {
+        listType: 'playlist',
+        list: SITE_CONFIG.audio.playlistId,
+        autoplay: 0,
+        controls: 0,
+        modestbranding: 1,
+        rel: 0,
+        origin: window.location.origin
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          syncAudioUI(-1);
+          if (ytPendingAction) {
+            const act = ytPendingAction;
+            ytPendingAction = null;
+            runYtAction(act);
+          }
+        },
+        onStateChange: (e) => {
+          syncAudioUI(e.data);
+        },
+        onError: () => {
+          if (ytPlayer && typeof ytPlayer.nextVideo === 'function') {
+            ytPlayer.nextVideo();
+          }
+        }
+      }
+    });
+  };
+
+  const initYouTubeAudio = () => {
+    if (!ytHostEl) return;
+    if (window.YT && window.YT.Player) {
+      createYtPlayer();
+      return;
+    }
+    if (ytApiRequested) return;
+    ytApiRequested = true;
+
+    const prevCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prevCallback === 'function') prevCallback();
+      createYtPlayer();
+    };
+
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.async = true;
+    document.head.appendChild(tag);
+  };
+
+  initYouTubeAudio();
+
+  if (ytPlayBtn) ytPlayBtn.addEventListener('click', () => runYtAction('toggle'));
+  if (ytNextBtn) ytNextBtn.addEventListener('click', () => runYtAction('next'));
+  if (ytPrevBtn) ytPrevBtn.addEventListener('click', () => runYtAction('prev'));
+  if (ytMuteBtn) ytMuteBtn.addEventListener('click', () => runYtAction('mute'));
+
+  // Net / IP Telemetry (Privacy-safe on-demand WAN lookup + live client telemetry)
+  const netStatusBadge = document.getElementById('net-status-badge');
+  const netIpValue = document.getElementById('net-ip-value');
+  const netLookupBtn = document.getElementById('net-lookup-btn');
+  const netCopyBtn = document.getElementById('net-copy-btn');
+  const netIspVal = document.getElementById('net-isp-val');
+  const netLocVal = document.getElementById('net-loc-val');
+  const netLinkVal = document.getElementById('net-link-val');
+  const netEnvVal = document.getElementById('net-env-val');
+
+  let netRevealed = false;
+  let netLastIp = '';
+  let netCopyTimer = null;
+
+  const updateLocalNetTelemetry = () => {
+    if (netLinkVal) {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (!navigator.onLine) {
+        netLinkVal.textContent = 'OFFLINE';
+      } else if (conn) {
+        const parts = [];
+        if (conn.effectiveType) parts.push(conn.effectiveType.toUpperCase());
+        if (typeof conn.downlink === 'number' && conn.downlink > 0) parts.push(`${conn.downlink} Mbps`);
+        if (typeof conn.rtt === 'number' && conn.rtt > 0) parts.push(`${conn.rtt}ms`);
+        netLinkVal.textContent = parts.length ? parts.join(' • ') : 'ONLINE';
+      } else {
+        netLinkVal.textContent = 'ONLINE';
+      }
+    }
+
+    if (netEnvVal) {
+      let tzShort = '';
+      try {
+        const tzParts = new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatToParts(new Date());
+        tzShort = tzParts.find(p => p.type === 'timeZoneName')?.value || '';
+      } catch (e) {}
+      const vp = `${window.innerWidth}×${window.innerHeight}`;
+      netEnvVal.textContent = tzShort ? `${vp} • ${tzShort}` : vp;
+    }
+  };
+
+  updateLocalNetTelemetry();
+  window.addEventListener('resize', updateLocalNetTelemetry, { passive: true });
+  window.addEventListener('online', updateLocalNetTelemetry);
+  window.addEventListener('offline', updateLocalNetTelemetry);
+
+  const maskNetTelemetry = () => {
+    netRevealed = false;
+    netLastIp = '';
+    if (netIpValue) netIpValue.textContent = '•••.•••.•••.•••';
+    if (netIspVal) netIspVal.textContent = 'On-demand';
+    if (netLocVal) netLocVal.textContent = 'Masked';
+    if (netStatusBadge) {
+      netStatusBadge.textContent = 'MASKED';
+      netStatusBadge.classList.remove('is-live');
+    }
+    if (netLookupBtn) netLookupBtn.textContent = 'RUN IP LOOKUP';
+    if (netCopyBtn) netCopyBtn.hidden = true;
+  };
+
+  const runIpLookup = async () => {
+    if (netRevealed) {
+      maskNetTelemetry();
+      return;
+    }
+
+    if (netLookupBtn) {
+      netLookupBtn.disabled = true;
+      netLookupBtn.textContent = 'QUERYING...';
+    }
+    if (netStatusBadge) netStatusBadge.textContent = 'SYNCING';
+
+    let ipData = null;
+
+    try {
+      const res = await fetch('https://ipwho.is/');
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.success !== false && json.ip) {
+          ipData = {
+            ip: json.ip,
+            isp: (json.connection && (json.connection.isp || json.connection.org)) || 'Unknown ISP',
+            asn: json.connection && json.connection.asn ? `AS${json.connection.asn}` : '',
+            loc: [json.city, json.region_code || json.region, json.country_code].filter(Boolean).join(', ')
+          };
+        }
+      }
+    } catch (e) {}
+
+    if (!ipData) {
+      try {
+        const res2 = await fetch('https://ipapi.co/json/');
+        if (res2.ok) {
+          const json2 = await res2.json();
+          if (json2 && json2.ip) {
+            ipData = {
+              ip: json2.ip,
+              isp: json2.org || 'Unknown ISP',
+              asn: json2.asn || '',
+              loc: [json2.city, json2.region_code || json2.region, json2.country_code].filter(Boolean).join(', ')
+            };
+          }
+        }
+      } catch (e2) {}
+    }
+
+    if (netLookupBtn) netLookupBtn.disabled = false;
+
+    if (ipData) {
+      netRevealed = true;
+      netLastIp = ipData.ip;
+      if (netIpValue) netIpValue.textContent = ipData.ip;
+      if (netIspVal) netIspVal.textContent = ipData.asn ? `${ipData.isp} (${ipData.asn})` : ipData.isp;
+      if (netLocVal) netLocVal.textContent = ipData.loc || 'Unavailable';
+      if (netStatusBadge) {
+        netStatusBadge.textContent = 'LIVE';
+        netStatusBadge.classList.add('is-live');
+      }
+      if (netLookupBtn) netLookupBtn.textContent = 'MASK IP';
+      if (netCopyBtn) netCopyBtn.hidden = false;
+    } else {
+      if (netStatusBadge) netStatusBadge.textContent = 'OFFLINE';
+      if (netLookupBtn) netLookupBtn.textContent = 'RETRY LOOKUP';
+    }
+  };
+
+  if (netLookupBtn) {
+    netLookupBtn.addEventListener('click', runIpLookup);
+  }
+
+  if (netCopyBtn) {
+    netCopyBtn.addEventListener('click', async () => {
+      if (!netLastIp) return;
+      try {
+        await copyTextToClipboard(netLastIp);
+        netCopyBtn.textContent = 'COPIED ✓';
+        netCopyBtn.classList.add('is-copied');
+      } catch (e) {
+        netCopyBtn.textContent = 'FAILED';
+      }
+      if (netCopyTimer) clearTimeout(netCopyTimer);
+      netCopyTimer = setTimeout(() => {
+        netCopyBtn.textContent = 'COPY';
+        netCopyBtn.classList.remove('is-copied');
+      }, 2000);
+    });
+  }
 
   // Theme switcher
   const THEME_STORAGE_KEY = SITE_CONFIG.storageKeys.theme;
