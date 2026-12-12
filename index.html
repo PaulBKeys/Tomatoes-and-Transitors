@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
   <title>Paul Keys | Tomatoes &amp; Transistors</title>
   <meta name="description" content="Tomatoes &amp; Transistors: The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
   <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
@@ -45,7 +46,7 @@
         "name": "Paul Keys",
         "url": "https://tomatoesandtransistors.com/",
         "image": "https://tomatoesandtransistors.com/images/ABthumb.png",
-        "jobTitle": "Networking Student & Builder",
+        "jobTitle": "Networking Student & Tinkerer",
         "sameAs": [
           "https://www.linkedin.com/in/paul-keys-077687a3/",
           "https://github.com/PaulBKeys"
@@ -62,7 +63,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -129,7 +130,7 @@
   <div class="dashboard-wrapper">
     <main class="console-grid">
 
-      <!-- LEFT RAIL: Identity, Bio, Audio Deck, Net Telemetry, Daily Feed -->
+      <!-- LEFT RAIL: Merged Identity + Bio, Audio Deck, Net Telemetry, Daily Feed -->
       <aside class="rail-left">
 
         <header class="bento-card theme-red identity-plaque-card">
@@ -147,64 +148,41 @@
               <span class="sub-muted">SHARING KNOWLEDGE.</span>
             </div>
           </div>
+
+          <div id="about-card" class="identity-bio-strip open-about-modal clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
+            <img src="images/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar">
+            <div class="identity-bio-meta">
+              <div class="bento-title title-tight">Paul Keys</div>
+              <div class="about-role-sub">Networking Student &bull; Tinkerer</div>
+            </div>
+            <span class="hud-badge hud-action-badge identity-bio-btn">BIO &#8599;</span>
+          </div>
         </header>
-
-        <div id="about-card" class="bento-card theme-amber open-about-modal clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
-          <div class="bento-header header-split">
-            <div class="header-title-group">
-              <span class="dot"></span>
-              <span>ABOUT ME</span>
-            </div>
-            <span class="hud-badge hud-action-badge">BIO &#8599;</span>
-          </div>
-
-          <div class="about-expanded-body">
-            <div class="about-top-row">
-              <img src="images/ABthumb.png" alt="Paul Keys" class="bento-avatar">
-              <div class="about-headline-group">
-                <div class="bento-title title-tight">Paul Keys</div>
-                <div class="about-role-sub">Networking Student &bull; Builder</div>
-                <div class="about-mini-pills">
-                  <span class="mini-pill">Networking @ DSCC</span>
-                  <span class="mini-pill">Web &amp; AI</span>
-                  <span class="mini-pill">Maker</span>
-                </div>
-              </div>
-            </div>
-            <div class="bento-desc clamp-3 about-bio-desc">
-              From 1980s ZX81 soldering and 15 years in diesel diagnostics to full-time Networking studies, hands-on IT labs, and indoor growing.
-            </div>
-          </div>
-
-          <div class="about-card-footer">
-            <span class="about-footer-hint">CLICK FOR FULL BIO &rarr;</span>
-          </div>
-        </div>
 
         <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card" aria-label="YouTube Audio Deck">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot audio-status-dot"></span>
-              <span>AUDIO DECK</span>
+              <span>AUDIO // T&amp;T MIX</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge audio-status-badge" id="audio-status-badge">STANDBY</span>
+              <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="hud-badge yt-header-btn" title="Open playlist on YouTube Music">YT &#8599;</a>
             </div>
           </div>
 
           <div class="yt-audio-console">
-            <div class="yt-track-meta">
-              <span class="yt-track-label">PLAYLIST // TOMATOES &amp; TRANSISTORS</span>
-              <div class="yt-track-title clamp-1" id="yt-track-title">Ready — 27 Tracks Queued</div>
-            </div>
-            <div class="yt-transport-row">
+            <img src="images/banner.png" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb">
+            <div class="yt-deck-right">
+              <div class="yt-track-meta">
+                <div class="yt-track-title clamp-1" id="yt-track-title">Ready — 27 Tracks Queued</div>
+                <div class="yt-track-artist clamp-1" id="yt-track-artist">Tomatoes &amp; Transistors Mix</div>
+              </div>
               <div class="yt-transport-controls" role="group" aria-label="Audio playback controls">
                 <button type="button" id="yt-prev-btn" class="yt-ctrl-btn" title="Previous track" aria-label="Previous track">&#9198;</button>
                 <button type="button" id="yt-play-btn" class="yt-ctrl-btn yt-play-btn" title="Play or Pause" aria-label="Play or Pause">&#9654; PLAY</button>
                 <button type="button" id="yt-next-btn" class="yt-ctrl-btn" title="Next track" aria-label="Next track">&#9197;</button>
                 <button type="button" id="yt-mute-btn" class="yt-ctrl-btn" title="Mute or Unmute" aria-label="Mute or Unmute">VOL</button>
               </div>
-              <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="yt-open-link" title="Open playlist on YouTube Music">YT &#8599;</a>
             </div>
           </div>
 
@@ -670,6 +648,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

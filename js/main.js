@@ -911,7 +911,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (artMode === 'local') {
       updateArtDisplay(localArtIndex, 'next');
     } else {
-      // MIX mode: alternate 1-for-1 starting from the opposite of what's currently shown
       if (museumItems.length === 0) {
         await loadMuseumArtBatch(false, true);
       }
@@ -1749,11 +1748,12 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchGitHub();
 
   /* ------------------------------------------------------------------------
-     10. YouTube Audio Deck (YouTube IFrame Player API)
+     10. YouTube Audio Deck (Album Art + Band Name + IFrame Player API)
      ------------------------------------------------------------------------ */
   const audioDeckCard = document.getElementById('audio-deck-card');
-  const audioStatusBadge = document.getElementById('audio-status-badge');
+  const ytTrackThumb = document.getElementById('yt-track-thumb');
   const ytTrackTitle = document.getElementById('yt-track-title');
+  const ytTrackArtist = document.getElementById('yt-track-artist');
   const ytPrevBtn = document.getElementById('yt-prev-btn');
   const ytPlayBtn = document.getElementById('yt-play-btn');
   const ytNextBtn = document.getElementById('yt-next-btn');
@@ -1768,25 +1768,42 @@ document.addEventListener('DOMContentLoaded', () => {
   let ytApiRequested = false;
   let ytPendingAction = null;
 
+  const cleanYouTubeArtist = (author = '') => {
+    const cleaned = String(author)
+      .replace(/\s*-\s*Topic$/i, '')
+      .replace(/\s*Official\s*Artist\s*Channel$/i, '')
+      .trim();
+    return cleaned || 'Tomatoes & Transistors Mix';
+  };
+
   const syncAudioUI = (state) => {
     const isPlaying = state === 1;
-    const isBuffering = state === 3;
-    const isPaused = state === 2;
 
     if (audioDeckCard) audioDeckCard.classList.toggle('audio-playing', isPlaying);
-    if (audioStatusBadge) {
-      if (isPlaying) audioStatusBadge.textContent = 'PLAYING';
-      else if (isBuffering) audioStatusBadge.textContent = 'BUFFERING';
-      else if (isPaused) audioStatusBadge.textContent = 'PAUSED';
-      else audioStatusBadge.textContent = 'STANDBY';
-    }
     if (ytPlayBtn) {
       ytPlayBtn.innerHTML = isPlaying ? '&#10074;&#10074; PAUSE' : '&#9654; PLAY';
     }
-    if (ytPlayer && typeof ytPlayer.getVideoData === 'function' && ytTrackTitle) {
+
+    if (ytPlayer && typeof ytPlayer.getVideoData === 'function') {
       const vData = ytPlayer.getVideoData();
-      if (vData && vData.title) {
-        ytTrackTitle.textContent = vData.title;
+      if (vData) {
+        if (ytTrackTitle && vData.title) {
+          ytTrackTitle.textContent = vData.title;
+        }
+        if (ytTrackArtist && vData.author) {
+          ytTrackArtist.textContent = cleanYouTubeArtist(vData.author);
+        }
+        if (ytTrackThumb && vData.video_id) {
+          const thumbUrl = `https://i.ytimg.com/vi/${vData.video_id}/hqdefault.jpg`;
+          if (ytTrackThumb.getAttribute('src') !== thumbUrl) {
+            ytTrackThumb.onerror = () => {
+              ytTrackThumb.onerror = null;
+              ytTrackThumb.src = 'images/banner.png';
+            };
+            ytTrackThumb.src = thumbUrl;
+            ytTrackThumb.alt = vData.title ? `${vData.title} cover art` : 'Track cover';
+          }
+        }
       }
     }
   };
@@ -1794,7 +1811,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const runYtAction = (action) => {
     if (!ytPlayer || !ytReady) {
       ytPendingAction = action;
-      if (audioStatusBadge) audioStatusBadge.textContent = 'LOADING';
       return;
     }
     if (action === 'toggle') {
