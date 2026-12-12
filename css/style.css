@@ -2061,3 +2061,212 @@ body {
     overflow: visible;
   }
 }
+/* =========================================================
+   V17 POLISH: 3-COLOR PALETTE, TRUNCATION & MODAL FADE
+   ========================================================= */
+
+/* 1. Tighten Palette: Drop Blue/Cyan & Purple -> Red, Green, Amber */
+:root {
+  --term-date: var(--accent-amber);
+}
+
+.nav-linkedin-btn .nav-icon {
+  stroke: var(--accent-amber);
+}
+
+/* Net / IP Telemetry -> Tomato Red */
+.net-action-btn {
+  border: 1px solid rgba(224, 90, 71, 0.45);
+  background: rgba(224, 90, 71, 0.14);
+  color: var(--accent-red);
+}
+.net-action-btn:hover {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+#net-status-badge.is-live {
+  color: var(--accent-red);
+  border-color: rgba(224, 90, 71, 0.45);
+  background: rgba(224, 90, 71, 0.12);
+}
+
+/* Contact Modal -> Tomato Red */
+.contact-field-label {
+  color: var(--accent-red);
+}
+.contact-copy-btn {
+  background: rgba(224, 90, 71, 0.16);
+  border: 1px solid rgba(224, 90, 71, 0.45);
+  color: var(--accent-red);
+}
+
+/* Art Archive -> Warm Amber */
+.art-mode-btn.active {
+  color: #0b0a09;
+  background: var(--accent-amber);
+}
+.art-shuffle-btn {
+  color: #fde68a;
+  border-color: rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.14);
+}
+.art-shuffle-btn:hover {
+  color: #0b0a09 !important;
+  background: var(--accent-amber) !important;
+  border-color: var(--accent-amber) !important;
+}
+.art-meta-tag {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* Grow Bench: Red Tile for Nute EC */
+.grow-metric-tile.tile-red {
+  border-top-color: rgba(224, 90, 71, 0.75);
+}
+.grow-metric-tile.tile-red .grow-metric-value small {
+  color: var(--accent-red);
+}
+.grow-metric-tile.tile-red.is-active {
+  border-color: var(--accent-red);
+  background: linear-gradient(180deg, rgba(224, 90, 71, 0.14) 0%, var(--term-bg) 100%);
+}
+
+/* GitHub Language Bar -> Warm Workbench Colors */
+.gh-seg-css { background: var(--accent-amber); }
+.gh-seg-js  { background: var(--accent-green); }
+
+/* Light Mode Palette Parity */
+:root[data-theme="light"] .art-meta-tag,
+:root[data-theme="light"] .art-shuffle-btn {
+  color: #92400e;
+  background: rgba(180, 83, 9, 0.12);
+  border-color: rgba(180, 83, 9, 0.34);
+}
+:root[data-theme="light"] .art-mode-btn.active {
+  color: #ffffff;
+  background: var(--accent-amber);
+}
+:root[data-theme="light"] #net-status-badge.is-live {
+  color: #991b1b;
+  background: rgba(201, 50, 43, 0.12);
+  border-color: rgba(201, 50, 43, 0.34);
+}
+:root[data-theme="light"] .grow-metric-tile.tile-red.is-active {
+  background: linear-gradient(180deg, rgba(224, 90, 71, 0.22) 0%, #161922 100%), #161922;
+}
+
+/* 2. Truncation Fixes (GitHub Commits & Grow Feed Source) */
+.github-commit-msg {
+  -webkit-line-clamp: 2;
+}
+
+.source-badge {
+  max-width: 145px;
+}
+
+/* 3. Center Column Balance on Desktop (Featured Project expands, Grow Bench stays compact) */
+@media (min-width: 1201px) {
+  .stage-center > :last-child {
+    flex: 0 0 auto;
+  }
+  .stage-center > #projects {
+    flex: 1;
+  }
+}
+
+/* 4. Art Archive Modal Anti-Flash Fade-In */
+.media-frame .modal-art-foreground,
+.art-modal-stage .art-backdrop-img {
+  transition: opacity 0.22s ease;
+}
+.media-frame .modal-art-foreground.is-loading,
+.art-modal-stage .art-backdrop-img.is-loading {
+  opacity: 0;
+}
+/* =========================================================
+   DEEP SLATE DARK MODE
+   ========================================================= */
+:root:not([data-theme="light"]) {
+  --bg-core: #0d1117;
+  --bg-surface: #161b22;
+  --bg-surface-header: #11161d;
+
+  --border-subtle: rgba(201, 219, 240, 0.08);
+  --border-strong: rgba(201, 219, 240, 0.18);
+  --border-card: rgba(201, 219, 240, 0.12);
+  --border-card-hover: rgba(201, 219, 240, 0.28);
+  --border-hero-gray-hover: rgba(201, 219, 240, 0.36);
+
+  --text-primary: #f0f6fc;
+  --text-secondary: #b6c2cf;
+  --text-muted: #8b949e;
+
+  --term-bg: #090c10;
+  --term-border: rgba(201, 219, 240, 0.12);
+  --term-text: #e6edf3;
+  --term-muted: #8b949e;
+}
+
+:root:not([data-theme="light"]) .ambient-glow {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(224, 90, 71, 0.08), transparent 46%),
+    radial-gradient(circle at 82% 24%, rgba(34, 197, 94, 0.07), transparent 46%),
+    linear-gradient(rgba(201, 219, 240, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 219, 240, 0.028) 1px, transparent 1px),
+    linear-gradient(180deg, #0d1117 0%, #090c10 100%);
+}
+
+:root:not([data-theme="light"]) .top-command-bar,
+:root:not([data-theme="light"]) .system-footer {
+  background: rgba(22, 27, 34, 0.90);
+}
+/* Lock Art Archive Modal Caption Height (Zero Jump) */
+#digital-archives-modal .modal-caption-block {
+  height: 136px;
+  min-height: 136px;
+  max-height: 136px;
+}
+
+#digital-archives-modal .modal-caption-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  overflow: hidden;
+}
+
+#modal-art-heading {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+#modal-art-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+#modal-art-source {
+  padding: 4px 10px;
+  font-size: 0.66rem;
+}
+
+@media (max-width: 600px) {
+  #digital-archives-modal .modal-caption-block {
+    height: auto;
+    min-height: 175px;
+    max-height: none;
+  }
+}
+
+

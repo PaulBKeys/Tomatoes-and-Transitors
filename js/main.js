@@ -14,7 +14,6 @@ const SITE_CONFIG = {
   timings: {
     projectCycleMs: 11000,
     artCycleMs: 14000,
-    artModeSwitchEvery: 2,
     gardenCycleMs: 8000,
     dailyFeedCycleMs: 15000,
     cacheTtlMs: 30 * 60 * 1000
@@ -585,24 +584,23 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     5. Art Archive Gallery (Local Archive + Cleveland Museum of Art API)
+     5. Art Archive Gallery (MIX 1-for-1 + Local Archive + Cleveland CMA API)
      ------------------------------------------------------------------------ */
   const artItems = SITE_CONFIG.artItems;
   const ART_CYCLE_MS = SITE_CONFIG.timings.artCycleMs;
-  const ART_MODE_SWITCH_EVERY = SITE_CONFIG.timings.artModeSwitchEvery || 2;
   const MUSEUM_CACHE_KEY = SITE_CONFIG.storageKeys.museumArt;
   const MUSEUM_CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
   const artAnimTimers = new WeakMap();
   const preloadedArt = new Set();
 
-  let artMode = 'local';
+  let artMode = 'mix';          // 'mix' | 'local' | 'museum'
+  let artMixSource = 'local';   // tracks active side when in 'mix' mode
   let localArtIndex = Math.floor(Math.random() * artItems.length);
   let museumArtIndex = 0;
   let currentArtIndex = localArtIndex;
   let museumItems = [];
   let museumBatchLoading = false;
   let museumShuffleCount = 0;
-  let artAutoTickCount = 0;
 
   const archivesCard = document.getElementById('archives');
   const artHeaderLabel = document.getElementById('art-header-label');
@@ -626,6 +624,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const artShuffleBtns = document.querySelectorAll('.art-shuffle-btn');
 
   bindCardKeyboard(archivesCard);
+
+  const getActiveArtSource = () => {
+    if (artMode === 'museum') return museumItems.length > 0 ? 'museum' : 'local';
+    if (artMode === 'local') return 'local';
+    return artMixSource === 'museum' && museumItems.length > 0 ? 'museum' : 'local';
+  };
 
   const triggerArtSwipe = (el, direction) => {
     if (!el || !direction) return;
@@ -653,11 +657,10 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', String(isActive));
     });
     if (artHeaderLabel) {
-      artHeaderLabel.textContent = artMode === 'museum' ? 'MUSEUM FEED' : 'ART ARCHIVE';
+      const src = getActiveArtSource();
+      artHeaderLabel.textContent = src === 'museum' ? 'MUSEUM FEED' : 'ART ARCHIVE';
     }
   };
-
-  const getActiveArtPool = () => (artMode === 'museum' && museumItems.length > 0 ? museumItems : artItems);
 
   const preloadImageUrl = (url) => {
     if (!url || preloadedArt.has(url)) return;
@@ -670,11 +673,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const preloadArtAt = (idx) => {
-    const pool = getActiveArtPool();
+  const preloadArtAt = (idx, source = getActiveArtSource()) => {
+    const pool = source === 'museum' && museumItems.length > 0 ? museumItems : artItems;
     if (!pool.length) return;
     const target = pool[(idx + pool.length) % pool.length];
-    if (artMode === 'museum' && target.cardUrl) {
+    if (source === 'museum' && target.cardUrl) {
       preloadImageUrl(target.cardUrl);
       if (target.modalUrl && target.modalUrl !== target.cardUrl) {
         preloadImageUrl(target.modalUrl);
@@ -748,17 +751,28 @@ document.addEventListener('DOMContentLoaded', () => {
     return museumItems.length > 0;
   };
 
-  const applyArtImageWithFallback = (imgEl, backdropEl, primaryUrl, fallbackUrl, altText) => {
+  const applyArtImageWithFallback = (imgEl, backdropEl, primaryUrl, fallbackUrl, altText, fadeIn = false) => {
     if (!imgEl) return;
 
     const requestId = (Number(imgEl.dataset.artReqId) || 0) + 1;
     imgEl.dataset.artReqId = String(requestId);
+
+    if (fadeIn) {
+      imgEl.classList.add('is-loading');
+      if (backdropEl) backdropEl.classList.add('is-loading');
+    }
 
     const commitImage = (url) => {
       if (imgEl.dataset.artReqId !== String(requestId)) return;
       imgEl.src = url;
       imgEl.alt = altText;
       if (backdropEl) backdropEl.src = url;
+      if (fadeIn) {
+        requestAnimationFrame(() => {
+          imgEl.classList.remove('is-loading');
+          if (backdropEl) backdropEl.classList.remove('is-loading');
+        });
+      }
     };
 
     const loader = new Image();
@@ -777,8 +791,9 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => commitImage(fallbackUrl));
   };
 
-  const updateArtDisplay = (index, direction = null) => {
-    const isMuseum = artMode === 'museum' && museumItems.length > 0;
+  const updateArtDisplay = (index, direction = null, syncModal = activeModals.has(artModal)) => {
+    const activeSource = getActiveArtSource();
+    const isMuseum = activeSource === 'museum';
     const pool = isMuseum ? museumItems : artItems;
     const nextIdx = (index + pool.length) % pool.length;
     currentArtIndex = nextIdx;
@@ -789,6 +804,8 @@ document.addEventListener('DOMContentLoaded', () => {
       localArtIndex = nextIdx;
     }
 
+    syncArtModeButtons();
+
     const item = pool[nextIdx];
     const countLabel = `${nextIdx + 1} / ${pool.length}`;
     const localFallbackImg = `images/art/${artItems[localArtIndex % artItems.length].file}`;
@@ -797,131 +814,176 @@ document.addEventListener('DOMContentLoaded', () => {
       const cardDescText = `${item.artist} (${item.date}) — ${item.medium}`;
       const modalDescText = `${item.artist} • ${item.date} • ${item.medium} • Cleveland Museum of Art (CC0)`;
 
-      applyArtImageWithFallback(artCardThumb, artCardBackdrop, item.cardUrl, localFallbackImg, item.title);
+      applyArtImageWithFallback(artCardThumb, artCardBackdrop, item.cardUrl, localFallbackImg, item.title, false);
       if (artCardTitle) artCardTitle.textContent = item.title;
       if (artCardTag) artCardTag.textContent = 'CLEVELAND CMA';
       if (artCardDesc) artCardDesc.textContent = cardDescText;
       if (cardArtCounter) cardArtCounter.textContent = countLabel;
 
-      if (modalArtTitle) modalArtTitle.textContent = '// MUSEUM ARCHIVE — CLEVELAND MUSEUM OF ART';
-      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, item.modalUrl, localFallbackImg, item.title);
-      if (modalArtHeading) modalArtHeading.textContent = item.title;
-      if (modalArtDesc) modalArtDesc.textContent = modalDescText;
-      if (modalArtCounter) modalArtCounter.textContent = countLabel;
-      if (modalArtSource) {
-        modalArtSource.href = item.sourceUrl;
-        modalArtSource.textContent = 'View at Cleveland Museum of Art ↗';
-        modalArtSource.style.display = 'inline-flex';
+      if (syncModal) {
+        if (modalArtTitle) modalArtTitle.textContent = '// MUSEUM ARCHIVE — CLEVELAND MUSEUM OF ART';
+        applyArtImageWithFallback(modalArtImg, modalArtBackdrop, item.modalUrl, localFallbackImg, item.title, true);
+        if (modalArtHeading) modalArtHeading.textContent = item.title;
+        if (modalArtDesc) modalArtDesc.textContent = modalDescText;
+        if (modalArtCounter) modalArtCounter.textContent = countLabel;
+        if (modalArtSource) {
+          modalArtSource.href = item.sourceUrl;
+          modalArtSource.textContent = 'View at Cleveland Museum of Art ↗';
+          modalArtSource.style.display = 'inline-flex';
+        }
       }
     } else {
       const category = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
       const cleanTitle = item.title;
       const fullPath = `images/art/${item.file}`;
 
-      applyArtImageWithFallback(artCardThumb, artCardBackdrop, fullPath, localFallbackImg, cleanTitle);
+      applyArtImageWithFallback(artCardThumb, artCardBackdrop, fullPath, localFallbackImg, cleanTitle, false);
       if (artCardTitle) artCardTitle.textContent = cleanTitle;
       if (artCardTag) artCardTag.textContent = category.tag;
       if (artCardDesc) artCardDesc.textContent = category.cardDesc;
       if (cardArtCounter) cardArtCounter.textContent = countLabel;
 
-      if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES — ${category.tag}`;
-      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, fullPath, localFallbackImg, cleanTitle);
-      if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
-      if (modalArtDesc) modalArtDesc.textContent = `${category.modalDesc} (${item.file})`;
-      if (modalArtCounter) modalArtCounter.textContent = countLabel;
-      if (modalArtSource) {
-        modalArtSource.style.display = 'none';
+      if (syncModal) {
+        if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES — ${category.tag}`;
+        applyArtImageWithFallback(modalArtImg, modalArtBackdrop, fullPath, localFallbackImg, cleanTitle, true);
+        if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
+        if (modalArtDesc) modalArtDesc.textContent = `${category.modalDesc} (${item.file})`;
+        if (modalArtCounter) modalArtCounter.textContent = countLabel;
+        if (modalArtSource) {
+          modalArtSource.style.display = 'none';
+        }
       }
     }
 
     if (direction) {
       triggerArtSwipe(artCardThumb, direction);
-      if (activeModals.has(artModal)) {
+      if (syncModal && activeModals.has(artModal)) {
         triggerArtSwipe(modalArtImg, direction);
       }
     }
 
-    preloadArtAt(nextIdx + 1);
-    preloadArtAt(nextIdx - 1);
+    preloadArtAt(nextIdx + 1, activeSource);
+    preloadArtAt(nextIdx - 1, activeSource);
+    if (artMode === 'mix') {
+      const otherSource = isMuseum ? 'local' : 'museum';
+      const otherIdx = isMuseum ? localArtIndex + 1 : museumArtIndex + 1;
+      preloadArtAt(otherIdx, otherSource);
+    }
   };
 
-  const switchArtMode = async (targetMode, advanceBeforeShow = false) => {
-    if (targetMode !== 'local' && targetMode !== 'museum') return;
+  const stepArt = async (delta = 1) => {
+    const dir = delta < 0 ? 'prev' : 'next';
+    if (artMode === 'mix') {
+      if (artMixSource === 'local') {
+        if (museumItems.length === 0) {
+          await loadMuseumArtBatch(false, true);
+        }
+        if (museumItems.length > 0) {
+          artMixSource = 'museum';
+          updateArtDisplay(museumArtIndex + delta, dir);
+          return;
+        }
+        updateArtDisplay(localArtIndex + delta, dir);
+      } else {
+        artMixSource = 'local';
+        updateArtDisplay(localArtIndex + delta, dir);
+      }
+      return;
+    }
+
+    updateArtDisplay(currentArtIndex + delta, dir);
+  };
+
+  const switchArtMode = async (targetMode) => {
+    if (targetMode !== 'mix' && targetMode !== 'local' && targetMode !== 'museum') return;
     artMode = targetMode;
-    syncArtModeButtons();
 
     if (artMode === 'museum') {
       if (museumItems.length === 0) {
         const ok = await loadMuseumArtBatch(false, false);
         if (!ok) {
           artMode = 'local';
-          syncArtModeButtons();
-          updateArtDisplay(localArtIndex + (advanceBeforeShow ? 1 : 0), 'next');
+          updateArtDisplay(localArtIndex, 'next');
           return;
         }
       }
-      const nextMuseumIdx = advanceBeforeShow ? museumArtIndex + 1 : museumArtIndex;
-      updateArtDisplay(nextMuseumIdx, 'next');
+      updateArtDisplay(museumArtIndex, 'next');
+    } else if (artMode === 'local') {
+      updateArtDisplay(localArtIndex, 'next');
     } else {
-      const nextLocalIdx = advanceBeforeShow ? localArtIndex + 1 : localArtIndex;
-      updateArtDisplay(nextLocalIdx, 'next');
+      // MIX mode: alternate 1-for-1 starting from the opposite of what's currently shown
+      if (museumItems.length === 0) {
+        await loadMuseumArtBatch(false, true);
+      }
+      artMixSource = 'local';
+      updateArtDisplay(localArtIndex, 'next');
     }
   };
 
   const shuffleActiveArt = async () => {
-    if (artMode === 'museum') {
+    if (artMode === 'mix') {
+      if (artMixSource === 'local' && museumItems.length === 0) {
+        await loadMuseumArtBatch(false, true);
+      }
+      if (museumItems.length > 0) {
+        artMixSource = artMixSource === 'local' ? 'museum' : 'local';
+      }
+    }
+
+    const activeSource = getActiveArtSource();
+    if (activeSource === 'museum') {
       museumShuffleCount++;
       if (museumItems.length === 0 || museumShuffleCount >= museumItems.length) {
         const ok = await loadMuseumArtBatch(true, false);
         if (!ok && museumItems.length === 0) {
           artMode = 'local';
-          syncArtModeButtons();
+          artMixSource = 'local';
         }
       }
     }
 
-    const pool = getActiveArtPool();
+    const pool = getActiveArtSource() === 'museum' ? museumItems : artItems;
+    const baseIdx = getActiveArtSource() === 'museum' ? museumArtIndex : localArtIndex;
     if (pool.length <= 1) {
       updateArtDisplay(0, 'next');
       return;
     }
 
-    let randomIdx = currentArtIndex;
-    while (randomIdx === currentArtIndex) {
+    let randomIdx = baseIdx;
+    while (randomIdx === baseIdx) {
       randomIdx = Math.floor(Math.random() * pool.length);
     }
     updateArtDisplay(randomIdx, 'next');
   };
 
-  const runArtAutoCycleTick = () => {
-    artAutoTickCount++;
-    if (artAutoTickCount >= ART_MODE_SWITCH_EVERY) {
-      artAutoTickCount = 0;
-      const nextMode = artMode === 'local' ? 'museum' : 'local';
-      switchArtMode(nextMode, true);
-    } else {
-      updateArtDisplay(currentArtIndex + 1, 'next');
+  const clearArtModalImage = () => {
+    if (modalArtImg) {
+      modalArtImg.classList.add('is-loading');
+      modalArtImg.removeAttribute('src');
+    }
+    if (modalArtBackdrop) {
+      modalArtBackdrop.classList.add('is-loading');
+      modalArtBackdrop.removeAttribute('src');
     }
   };
 
   syncArtModeButtons();
-  updateArtDisplay(currentArtIndex);
+  updateArtDisplay(currentArtIndex, null, false);
   loadMuseumArtBatch(false, true);
 
-  let artInterval = setInterval(runArtAutoCycleTick, ART_CYCLE_MS);
+  let artInterval = setInterval(() => stepArt(1), ART_CYCLE_MS);
   const resetArtInterval = () => {
     clearInterval(artInterval);
-    artInterval = setInterval(runArtAutoCycleTick, ART_CYCLE_MS);
+    artInterval = setInterval(() => stepArt(1), ART_CYCLE_MS);
   };
 
   artModeBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      artAutoTickCount = 0;
       const targetMode = btn.getAttribute('data-art-mode');
       if (targetMode && targetMode !== artMode) {
-        switchArtMode(targetMode, false);
+        switchArtMode(targetMode);
       } else if (targetMode === artMode) {
         shuffleActiveArt();
       }
@@ -933,7 +995,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      artAutoTickCount = 0;
       shuffleActiveArt();
       if (!activeModals.has(artModal)) resetArtInterval();
     });
@@ -952,13 +1013,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target.closest('.art-mode-pills, .art-shuffle-btn')) return;
       e.preventDefault();
       clearInterval(artInterval);
-      updateArtDisplay(currentArtIndex);
+      clearArtModalImage();
       openModal(artModal);
+      updateArtDisplay(currentArtIndex, null, true);
     });
   });
 
   bindModalCloseEvents(artModal, () => {
     closeModal(artModal);
+    clearArtModalImage();
     resetArtInterval();
   });
 
@@ -967,26 +1030,26 @@ document.addEventListener('DOMContentLoaded', () => {
   if (modalArtPrev) {
     modalArtPrev.addEventListener('click', (e) => {
       e.stopPropagation();
-      updateArtDisplay(currentArtIndex - 1, 'prev');
+      stepArt(-1);
     });
   }
   if (modalArtNext) {
     modalArtNext.addEventListener('click', (e) => {
       e.stopPropagation();
-      updateArtDisplay(currentArtIndex + 1, 'next');
+      stepArt(1);
     });
   }
 
   attachTouchSwipe(
     document.getElementById('art-card-touch'),
-    () => { artAutoTickCount = 0; updateArtDisplay(currentArtIndex + 1, 'next'); resetArtInterval(); },
-    () => { artAutoTickCount = 0; updateArtDisplay(currentArtIndex - 1, 'prev'); resetArtInterval(); },
+    () => { stepArt(1); resetArtInterval(); },
+    () => { stepArt(-1); resetArtInterval(); },
     '.art-mode-pills, .art-shuffle-btn'
   );
   attachTouchSwipe(
     document.getElementById('modal-art-touch'),
-    () => updateArtDisplay(currentArtIndex + 1, 'next'),
-    () => updateArtDisplay(currentArtIndex - 1, 'prev')
+    () => stepArt(1),
+    () => stepArt(-1)
   );
 
   /* ------------------------------------------------------------------------
@@ -1144,10 +1207,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (e.key === 'Escape') {
       const wasProjectOpen = activeModals.has(projectModal);
+      const wasArtOpen = activeModals.has(artModal);
       if (activeModals.has(gardenModal) && modalFeedVideo) {
         modalFeedVideo.pause();
       }
       Array.from(activeModals).forEach(modal => closeModal(modal));
+      if (wasArtOpen) clearArtModalImage();
       if (wasProjectOpen) {
         updateProjectCardPreview(currentSlide, false);
         resetProjectInterval();
@@ -1156,11 +1221,11 @@ document.addEventListener('DOMContentLoaded', () => {
       resetGardenInterval();
     } else if (e.key === 'ArrowLeft') {
       if (activeModals.has(projectModal)) updateProjectSlide(currentSlide - 1);
-      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex - 1, 'prev');
+      if (activeModals.has(artModal)) stepArt(-1);
       if (activeModals.has(gardenModal)) updateGardenFeed(currentGardenIndex - 1, true);
     } else if (e.key === 'ArrowRight') {
       if (activeModals.has(projectModal)) updateProjectSlide(currentSlide + 1);
-      if (activeModals.has(artModal)) updateArtDisplay(currentArtIndex + 1, 'next');
+      if (activeModals.has(artModal)) stepArt(1);
       if (activeModals.has(gardenModal)) updateGardenFeed(currentGardenIndex + 1, true);
     }
   });
@@ -1332,7 +1397,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isTech = item.category === 'tech';
       const defaultFallback = isTech ? 'images/server2.png' : 'images/livinggarden.png';
 
-      cardEl.classList.toggle('theme-cyan', isTech);
+      cardEl.classList.toggle('theme-red', isTech);
       cardEl.classList.toggle('theme-green', !isTech);
       syncFilterPills(item.category);
       if (headerLabelEl) {
@@ -2011,43 +2076,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     13. Grow Bench Tiles & Interactive Calculator / Reference Advisor
+     13. Grow Bench Tiles (Interactive Telemetry Readout)
      ------------------------------------------------------------------------ */
   const GROW_BENCH_DATA = {
     vpd: {
       tag: 'VPD // 1.05 kPa (VEG TARGET: 0.8–1.15 kPa)',
-      placeholder: 'Ask VPD (e.g., 78F 55% or target VPD in veg)...',
       brief: 'At 77°F (25°C) air / ~75°F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg—driving steady transpiration without stomatal stress.'
     },
     ppfd: {
       tag: 'PPFD / DLI // 650 µmol · 42.1 DLI (18/6 CYCLE)',
-      placeholder: 'Ask PPFD / DLI (e.g., 750 ppfd 18/6)...',
       brief: '650 µmol/m²/s over an 18-hour photoperiod delivers 42.1 mol/m²/day DLI—ideal mid-to-late veg intensity before ramping toward 800+ µmol in bloom.'
     },
     ec: {
       tag: 'NUTE EC // 1.6 mS/cm · 800 PPM (500 SCALE)',
-      placeholder: 'Ask EC / PPM (e.g., What EC at day 20?)...',
       brief: '1.6 mS/cm (800 PPM on the 500 scale) supplies balanced veg nitrogen and calcium/magnesium. Watch runoff EC: if runoff climbs >0.3 above input, flush with plain pH-balanced water.'
     },
     ph: {
       tag: 'ROOT pH // 6.2 pH (SOIL RANGE: 6.0–6.5)',
-      placeholder: 'Ask Root pH (e.g., Ideal soil pH range?)...',
       brief: '6.2 pH keeps nitrogen, phosphorus, calcium, and magnesium unlocked in peat/coco-amended soil blends. Let pH drift gently between 6.0 and 6.5 across waterings.'
     }
   };
 
   const growBenchCard = document.getElementById('grow-bench-card');
   const growMetricTiles = document.querySelectorAll('.grow-metric-tile');
-  const growPromptForm = document.getElementById('grow-prompt-form');
-  const growPromptInput = document.getElementById('grow-prompt-input');
-  const growPromptSubmit = document.getElementById('grow-prompt-submit');
 
   let growAgentBox = null;
   let growAgentTag = null;
   let growAgentText = null;
 
   const ensureGrowAgentBox = () => {
-    if (growAgentBox || !growBenchCard || !growPromptForm) return;
+    if (growAgentBox || !growBenchCard) return;
     growAgentBox = document.createElement('div');
     growAgentBox.className = 'grow-agent-response';
     growAgentBox.hidden = true;
@@ -2058,7 +2116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="grow-agent-text" id="grow-agent-text"></div>
     `;
-    growBenchCard.insertBefore(growAgentBox, growPromptForm);
+    growBenchCard.appendChild(growAgentBox);
     growAgentTag = growAgentBox.querySelector('#grow-agent-tag');
     growAgentText = growAgentBox.querySelector('#grow-agent-text');
     const clearBtn = growAgentBox.querySelector('#grow-agent-clear');
@@ -2077,74 +2135,6 @@ document.addEventListener('DOMContentLoaded', () => {
     growAgentBox.hidden = false;
   };
 
-  const computeVpdFromNumbers = (tempF, rh) => {
-    const tempC = (tempF - 32) * (5 / 9);
-    const leafC = tempC - 1.1;
-    const svpLeaf = 0.61078 * Math.exp((17.27 * leafC) / (leafC + 237.3));
-    const svpAir = 0.61078 * Math.exp((17.27 * tempC) / (tempC + 237.3));
-    const vpd = svpLeaf - (svpAir * (rh / 100));
-    return Math.max(0, vpd).toFixed(2);
-  };
-
-  const answerGrowBenchQuery = (rawQuery) => {
-    const q = rawQuery.toLowerCase();
-
-    const tempMatch = q.match(/(\d{2,3}(?:\.\d+)?)\s*°?\s*f/);
-    const rhMatch = q.match(/(\d{2}(?:\.\d+)?)\s*%/);
-    if (tempMatch && rhMatch) {
-      const tF = parseFloat(tempMatch[1]);
-      const rh = parseFloat(rhMatch[1]);
-      const vpd = computeVpdFromNumbers(tF, rh);
-      const zone = vpd < 0.8
-        ? 'low (clone/seedling zone)'
-        : vpd <= 1.2
-          ? 'optimal veg zone'
-          : vpd <= 1.55
-            ? 'flower zone'
-            : 'high transpiration stress';
-      return {
-        tag: `LIVE CALC // ${tF}°F @ ${rh}% RH`,
-        text: `Estimated canopy VPD is ${vpd} kPa (assuming ~2°F LED leaf offset) — ${zone}.`
-      };
-    }
-
-    const ppfdMatch = q.match(/(\d{3,4})\s*(?:ppfd|umol|µmol)/);
-    const hrsMatch = q.match(/(\d{1,2})\s*(?:\/\s*\d{1,2}|h|hr|hours)/);
-    if (ppfdMatch) {
-      const ppfd = parseFloat(ppfdMatch[1]);
-      const hrs = hrsMatch ? parseFloat(hrsMatch[1]) : 18;
-      const dli = ((ppfd * hrs * 3600) / 1000000).toFixed(1);
-      return {
-        tag: `DLI CALC // ${ppfd} µmol × ${hrs}H`,
-        text: `${ppfd} µmol/m²/s over ${hrs} hours equals ${dli} mol/m²/day DLI (Veg target: 30–45 DLI; Bloom target: 45–60 DLI).`
-      };
-    }
-
-    if (q.includes('vpd') || q.includes('humidity') || q.includes('rh') || q.includes('temp')) {
-      return { tag: GROW_BENCH_DATA.vpd.tag, text: GROW_BENCH_DATA.vpd.brief };
-    }
-    if (q.includes('ppfd') || q.includes('dli') || q.includes('light') || q.includes('evo')) {
-      return { tag: GROW_BENCH_DATA.ppfd.tag, text: GROW_BENCH_DATA.ppfd.brief };
-    }
-    if (q.includes('ec') || q.includes('ppm') || q.includes('feed') || q.includes('nute') || q.includes('nutrient')) {
-      return { tag: GROW_BENCH_DATA.ec.tag, text: GROW_BENCH_DATA.ec.brief };
-    }
-    if (q.includes('ph') || q.includes('soil') || q.includes('root') || q.includes('lockout')) {
-      return { tag: GROW_BENCH_DATA.ph.tag, text: GROW_BENCH_DATA.ph.brief };
-    }
-    if (q.includes('flower') || q.includes('bloom')) {
-      return {
-        tag: 'STAGE TARGET // FLOWER',
-        text: 'For bloom transition: step canopy VPD to 1.2–1.45 kPa (76°F / 50–55% RH), ramp PPFD to 800–950 µmol (12/12 = 35–41 DLI), and feed 1.8–2.1 mS/cm EC at pH 6.2–6.4.'
-      };
-    }
-
-    return {
-      tag: 'VEG // DAY 20 SNAPSHOT',
-      text: 'Current bench targets: 1.05 kPa VPD (77°F / 60% RH), 650 µmol PPFD (42.1 DLI on 18/6), 1.6 mS/cm EC (800 PPM), and 6.2 root pH. Try asking with numbers like "78F 55%" or "750 ppfd 18/6".'
-    };
-  };
-
   const setActiveGrowBenchTab = (tabKey, revealBrief = false) => {
     growMetricTiles.forEach(tile => {
       const active = tile.getAttribute('data-grow-tab') === tabKey;
@@ -2154,7 +2144,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const entry = GROW_BENCH_DATA[tabKey];
     if (!entry) return;
-    if (growPromptInput) growPromptInput.placeholder = entry.placeholder;
     if (revealBrief) {
       showGrowAgentAnswer(entry.tag, entry.brief);
     }
@@ -2166,16 +2155,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (key) setActiveGrowBenchTab(key, true);
     });
   });
-
-  if (growPromptForm && growPromptInput && growPromptSubmit) {
-    growPromptForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const query = growPromptInput.value.trim();
-      const result = answerGrowBenchQuery(query || 'day 20 summary');
-      showGrowAgentAnswer(result.tag, result.text);
-      growPromptInput.value = '';
-    });
-  }
 
   /* ------------------------------------------------------------------------
      14. Mobile Back-to-Top Button

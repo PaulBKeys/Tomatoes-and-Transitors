@@ -62,7 +62,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -211,7 +211,7 @@
           <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true"></div>
         </section>
 
-        <section id="net-telemetry-card" class="bento-card theme-cyan net-telemetry-card" aria-label="Network and IP Telemetry">
+        <section id="net-telemetry-card" class="bento-card theme-red net-telemetry-card" aria-label="Network and IP Telemetry">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -283,7 +283,7 @@
 
       </aside>
 
-      <!-- CENTER STAGE: Hero Banner, Grow Bench Telemetry, Compact Featured Project -->
+      <!-- CENTER STAGE: Hero Banner, Featured Project, Grow Bench Telemetry -->
       <section class="stage-center">
 
         <div class="bento-card theme-red hero-stage-card">
@@ -293,59 +293,13 @@
               <span>WORKBENCH // BOTANICAL TINKERER</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge">PARIS, TN</span>
+              <span class="hud-badge">SHOP_V2</span>
             </div>
           </div>
           <div class="hero-stage-media">
             <img src="images/banner.png" alt="Tomatoes & Transistors Workshop" class="hero-stage-img">
           </div>
         </div>
-
-        <section id="grow-bench-card" class="bento-card theme-green grow-bench-card" aria-label="Grow Bench telemetry layout">
-          <div class="bento-header header-split grow-bench-header">
-            <div class="header-title-group">
-              <span class="dot pulse-dot"></span>
-              <span>GROW BENCH // ENV &amp; FEED</span>
-            </div>
-            <div class="header-controls-group">
-              <span class="hud-badge grow-bench-badge" id="grow-stage-badge">VEG // DAY 20</span>
-            </div>
-          </div>
-
-          <div class="grow-metric-grid" role="tablist" aria-label="Grow Bench Modules">
-            <button type="button" class="grow-metric-tile tile-green is-active" data-grow-tab="vpd" role="tab" aria-selected="true">
-              <span class="grow-metric-label">CANOPY VPD</span>
-              <span class="grow-metric-value">1.05 <small>kPa</small></span>
-              <span class="grow-metric-sub">77°F &bull; 60% RH</span>
-            </button>
-            <button type="button" class="grow-metric-tile tile-amber" data-grow-tab="ppfd" role="tab" aria-selected="false">
-              <span class="grow-metric-label">PPFD / DLI</span>
-              <span class="grow-metric-value">650 <small>µmol</small></span>
-              <span class="grow-metric-sub">18/6 &bull; 42.1 DLI</span>
-            </button>
-            <button type="button" class="grow-metric-tile tile-cyan" data-grow-tab="ec" role="tab" aria-selected="false">
-              <span class="grow-metric-label">NUTE EC</span>
-              <span class="grow-metric-value">1.6 <small>mS/cm</small></span>
-              <span class="grow-metric-sub">800 PPM (500)</span>
-            </button>
-            <button type="button" class="grow-metric-tile tile-purple" data-grow-tab="ph" role="tab" aria-selected="false">
-              <span class="grow-metric-label">ROOT pH</span>
-              <span class="grow-metric-value">6.2 <small>pH</small></span>
-              <span class="grow-metric-sub">SOIL: 6.0–6.5</span>
-            </button>
-          </div>
-
-          <form class="grow-prompt-bar" id="grow-prompt-form" autocomplete="off">
-            <span class="grow-prompt-sigil" aria-hidden="true">&gt;</span>
-            <input
-              type="text"
-              id="grow-prompt-input"
-              class="grow-prompt-input"
-              placeholder="Ask grow bench (e.g., Day 20 light &amp; EC targets)..."
-              aria-label="Ask Grow Bench a question">
-            <button type="submit" id="grow-prompt-submit" class="grow-prompt-btn">ASK</button>
-          </form>
-        </section>
 
         <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
           <div class="bento-header header-split">
@@ -382,6 +336,41 @@
             </div>
           </div>
         </article>
+
+        <section id="grow-bench-card" class="bento-card theme-green grow-bench-card" aria-label="Grow Bench telemetry layout">
+          <div class="bento-header header-split grow-bench-header">
+            <div class="header-title-group">
+              <span class="dot pulse-dot"></span>
+              <span>GROW BENCH // ENV &amp; FEED</span>
+            </div>
+            <div class="header-controls-group">
+              <span class="hud-badge grow-bench-badge" id="grow-stage-badge">VEG // DAY 20</span>
+            </div>
+          </div>
+
+          <div class="grow-metric-grid" role="tablist" aria-label="Grow Bench Modules">
+            <button type="button" class="grow-metric-tile tile-green is-active" data-grow-tab="vpd" role="tab" aria-selected="true">
+              <span class="grow-metric-label">CANOPY VPD</span>
+              <span class="grow-metric-value">1.05 <small>kPa</small></span>
+              <span class="grow-metric-sub">77°F &bull; 60% RH</span>
+            </button>
+            <button type="button" class="grow-metric-tile tile-amber" data-grow-tab="ppfd" role="tab" aria-selected="false">
+              <span class="grow-metric-label">PPFD / DLI</span>
+              <span class="grow-metric-value">650 <small>µmol</small></span>
+              <span class="grow-metric-sub">18/6 &bull; 42.1 DLI</span>
+            </button>
+            <button type="button" class="grow-metric-tile tile-red" data-grow-tab="ec" role="tab" aria-selected="false">
+              <span class="grow-metric-label">NUTE EC</span>
+              <span class="grow-metric-value">1.6 <small>mS/cm</small></span>
+              <span class="grow-metric-sub">800 PPM (500)</span>
+            </button>
+            <button type="button" class="grow-metric-tile tile-green" data-grow-tab="ph" role="tab" aria-selected="false">
+              <span class="grow-metric-label">ROOT pH</span>
+              <span class="grow-metric-value">6.2 <small>pH</small></span>
+              <span class="grow-metric-sub">SOIL: 6.0–6.5</span>
+            </button>
+          </div>
+        </section>
 
       </section>
 
@@ -423,7 +412,7 @@
           </div>
         </div>
 
-        <div id="archives" class="bento-card theme-purple open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+        <div id="archives" class="bento-card theme-amber open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
           <div class="bento-header header-split art-card-header">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -431,7 +420,8 @@
             </div>
             <div class="header-controls-group">
               <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Art Source Toggle">
-                <button type="button" class="art-mode-btn active" data-art-mode="local" aria-pressed="true">MINE</button>
+                <button type="button" class="art-mode-btn active" data-art-mode="mix" aria-pressed="true">MIX</button>
+                <button type="button" class="art-mode-btn" data-art-mode="local" aria-pressed="false">MINE</button>
                 <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
               </div>
               <button type="button" class="hud-badge art-shuffle-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
@@ -532,15 +522,16 @@
   </div>
 
   <div id="digital-archives-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
-    <div class="hud-modal wide-modal theme-gray-modal modal-accent-purple">
+    <div class="hud-modal wide-modal theme-gray-modal modal-accent-amber">
       <div class="modal-header">
         <div class="header-title-group">
-          <span class="dot modal-dot-purple"></span>
-          <span class="title modal-title-purple" id="art-modal-title">// DIGITAL ARCHIVES — TERRAGEN + PS</span>
+          <span class="dot modal-dot-amber"></span>
+          <span class="title modal-title-amber" id="art-modal-title">// DIGITAL ARCHIVES — TERRAGEN + PS</span>
         </div>
         <div class="modal-header-controls">
           <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Modal Art Source Toggle">
-            <button type="button" class="art-mode-btn active" data-art-mode="local" aria-pressed="true">MINE</button>
+            <button type="button" class="art-mode-btn active" data-art-mode="mix" aria-pressed="true">MIX</button>
+            <button type="button" class="art-mode-btn" data-art-mode="local" aria-pressed="false">MINE</button>
             <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
           </div>
           <button type="button" class="hud-badge art-shuffle-btn" id="modal-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
@@ -637,11 +628,11 @@
   </div>
 
   <div id="contact-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
-    <div class="hud-modal contact-modal-compact theme-gray-modal modal-accent-cyan">
+    <div class="hud-modal contact-modal-compact theme-gray-modal modal-accent-red">
       <div class="modal-header">
         <div class="header-title-group">
-          <span class="dot modal-dot-cyan"></span>
-          <span class="title modal-title-cyan" id="contact-modal-title">// GET IN TOUCH</span>
+          <span class="dot modal-dot-red"></span>
+          <span class="title modal-title-red" id="contact-modal-title">// GET IN TOUCH</span>
         </div>
         <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
       </div>
@@ -679,6 +670,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=12"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 </html>
