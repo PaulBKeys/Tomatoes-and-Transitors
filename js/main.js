@@ -2262,10 +2262,99 @@ document.addEventListener('DOMContentLoaded', () => {
     syncBackToTop();
   }
 
+  /* -------------------------------------------------------------------------
+     15. PATCH // GROW BENCH (Temporary Goofy Mode)
+     ------------------------------------------------------------------------- */
   const growAgentForm = document.getElementById('grow-agent-form');
-  if (growAgentForm) {
+  const growAgentInput = document.getElementById('grow-agent-input');
+  const gbPromptEcho = document.getElementById('gb-prompt-echo');
+  const gbResponseBody = document.getElementById('gb-response-body');
+  const gbHistPrev = document.getElementById('gb-hist-prev');
+  const gbHistNext = document.getElementById('gb-hist-next');
+  const gbHistCounter = document.getElementById('gb-hist-counter');
+  const gbClearBtn = document.getElementById('gb-clear-btn');
+
+  if (growAgentForm && growAgentInput && gbPromptEcho && gbResponseBody) {
+    const patchGoofyReplies = [
+      "<strong>DIAGNOSTIC:</strong> My brass sensors are still warming up, so for now my official advice is: check the leaves, trust your gut, and don't overwater.",
+      "<strong>CALIBRATING:</strong> I tried to calculate the VPD on that, carried the two, and accidentally summoned a spider mite. Give me a couple days to finish wiring my math circuits.",
+      "<strong>PATCH STATUS:</strong> Paul hasn't soldered my pH table in yet. Until then, aim somewhere between battery acid and baking soda.",
+      "<strong>BENCH LOG:</strong> Running on 1970s vacuum tubes and black coffee fumes right now. Ask me again after my next firmware flash.",
+      "<strong>CANOPY SCAN:</strong> Looks green from inside this hatch. Could be thriving, could be plastic. My spectrometer is still in the mail.",
+      "<strong>NUTRIENT CHECK:</strong> Have you tried turning the exhaust fan off and back on again? Works 60% of the time, every time.",
+      "<strong>SOLENOID ALERT:</strong> That sounds like a classic case of 'two more weeks.' Please hold while I pretend to crunch numbers.",
+      "<strong>MEMORY BUFFER:</strong> I'm currently only programmed to smile through this tiny metal window and look busy when recruiters visit.",
+      "<strong>TELEMETRY ERROR:</strong> My lookup table is currently just a sticky note that says <em>'6.6 pH for potassium, don't burn the tips.'</em> Actual brain arriving soon.",
+      "<strong>WORKSHOP NOTE:</strong> If it's drooping, it wants water. If it's drooping differently, it had too much water. You're welcome."
+    ];
+
+    const defaultEntry = {
+      prompt: '> 77°F 60% RH — check canopy VPD',
+      html: '<p><strong>CANOPY VPD: 1.05 kPa</strong> (Veg Target: 0.8&ndash;1.15 kPa). With LED lighting (~2&deg;F leaf offset) at 77&deg;F air / 60% RH, transpiration is dialed in. No humidifier or exhaust adjustment needed.</p>'
+    };
+
+    let patchHistory = [defaultEntry];
+    let patchIndex = 0;
+    let lastReplyIdx = -1;
+
+    const renderPatchEntry = () => {
+      const current = patchHistory[patchIndex];
+      gbPromptEcho.textContent = current.prompt;
+      gbResponseBody.innerHTML = current.html;
+      if (gbHistCounter) {
+        gbHistCounter.textContent = `${patchIndex + 1} / ${patchHistory.length}`;
+      }
+      if (gbHistPrev) gbHistPrev.disabled = patchIndex === 0;
+      if (gbHistNext) gbHistNext.disabled = patchIndex === patchHistory.length - 1;
+    };
+
     growAgentForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const question = growAgentInput.value.trim();
+      if (!question) return;
+
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * patchGoofyReplies.length);
+      } while (idx === lastReplyIdx && patchGoofyReplies.length > 1);
+      lastReplyIdx = idx;
+
+      patchHistory.push({
+        prompt: `> ${question}`,
+        html: `<p>${patchGoofyReplies[idx]}</p>`
+      });
+      patchIndex = patchHistory.length - 1;
+      growAgentInput.value = '';
+      renderPatchEntry();
     });
+
+    if (gbHistPrev) {
+      gbHistPrev.addEventListener('click', () => {
+        if (patchIndex > 0) {
+          patchIndex--;
+          renderPatchEntry();
+        }
+      });
+    }
+
+    if (gbHistNext) {
+      gbHistNext.addEventListener('click', () => {
+        if (patchIndex < patchHistory.length - 1) {
+          patchIndex++;
+          renderPatchEntry();
+        }
+      });
+    }
+
+    if (gbClearBtn) {
+      gbClearBtn.addEventListener('click', () => {
+        patchHistory = [defaultEntry];
+        patchIndex = 0;
+        growAgentInput.value = '';
+        renderPatchEntry();
+      });
+    }
+
+    renderPatchEntry();
   }
 });
