@@ -3,26 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
+  <!-- Primary Meta & SEO -->
   <title>Paul Keys | Tomatoes &amp; Transistors</title>
   <meta name="description" content="Tomatoes &amp; Transistors: The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://tomatoesandtransistors.com/">
+
+  <!-- Open Graph & Social -->
   <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
   <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and indoor horticulture.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomatoesandtransistors.com/">
   <meta property="og:image" content="https://tomatoesandtransistors.com/images/banner.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="robots" content="max-image-preview:large">
-  <link rel="canonical" href="https://tomatoesandtransistors.com/">
+
+  <!-- Icons & Web App Manifest -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Tomatoes &amp; Transistors">
   <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,6 +65,7 @@
   }
   </script>
 
+  <!-- Theme Pre-Boot & Styles -->
   <script>
     try {
       if (localStorage.getItem('tt_site_theme_v1') === 'light') {
@@ -63,10 +73,10 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- Top Command Bar -->
   <div class="hero-outer-wrapper" id="home">
@@ -84,7 +94,7 @@
             </svg>
             <span>ABOUT</span>
           </button>
-          <span class="nav-tool-divider"></span>
+          <span class="nav-tool-divider" aria-hidden="true"></span>
           <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="nav-tool-btn nav-linkedin-btn" title="Connect on LinkedIn" aria-label="LinkedIn Profile">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -99,7 +109,7 @@
       <span class="command-trace" aria-hidden="true"></span>
 
       <div class="hero-utility-pill">
-        <a href="#" onclick="return false;" aria-disabled="true" id="resume-trigger-btn" class="utility-resume-btn" title="Resume PDF coming soon" aria-label="Resume PDF coming soon">
+        <a role="link" aria-disabled="true" id="resume-trigger-btn" class="utility-resume-btn" title="Resume PDF coming soon" aria-label="Resume PDF coming soon">
           <svg class="utility-icon utility-resume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
@@ -130,11 +140,11 @@
   <div class="dashboard-wrapper">
     <main class="console-grid">
 
-      <!-- LEFT RAIL: Merged Identity + Bio, Audio Deck, Net Telemetry, Daily Feed -->
+      <!-- LEFT RAIL: Identity + Bio, Audio Deck, Net Telemetry, Daily Feed -->
       <aside class="rail-left">
 
         <header class="bento-card theme-red identity-plaque-card">
-          <div class="logo-plaque" aria-label="Tomatoes & Transistors">
+          <div class="logo-plaque" aria-label="Tomatoes &amp; Transistors">
             <div class="plaque-title-red">TOMATOES</div>
             <div class="plaque-divider-wrap">
               <span class="plaque-line"></span>
@@ -174,7 +184,7 @@
             <img src="images/banner.png" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb">
             <div class="yt-deck-right">
               <div class="yt-track-meta">
-                <div class="yt-track-title clamp-1" id="yt-track-title">Ready — 27 Tracks Queued</div>
+                <div class="yt-track-title clamp-1" id="yt-track-title">Ready // 27 Tracks Queued</div>
                 <div class="yt-track-artist clamp-1" id="yt-track-artist">Tomatoes &amp; Transistors Mix</div>
               </div>
               <div class="yt-transport-controls" role="group" aria-label="Audio playback controls">
@@ -203,12 +213,13 @@
           <div class="net-telemetry-box">
             <div class="net-wan-row">
               <div class="net-wan-meta">
-                <span class="net-field-label">PUBLIC WAN IP</span>
+                <span class="net-field-label">VISITOR WAN IP</span>
                 <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
               </div>
               <div class="net-wan-actions">
                 <button type="button" id="net-lookup-btn" class="net-action-btn">RUN IP LOOKUP</button>
-                <button type="button" id="net-copy-btn" class="net-copy-btn" hidden title="Copy public IP" aria-label="Copy public IP">COPY</button>
+                <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn" title="Run live download speed test" aria-label="Run live download speed test">TEST</button>
+                <button type="button" id="net-copy-btn" class="net-copy-btn" hidden title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
               </div>
             </div>
 
@@ -222,7 +233,7 @@
                 <span class="net-stat-val" id="net-loc-val">Masked</span>
               </div>
               <div class="net-stat-cell">
-                <span class="net-stat-label">LINK / RTT</span>
+                <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
                 <span class="net-stat-val" id="net-link-val">Detecting...</span>
               </div>
               <div class="net-stat-cell">
@@ -233,7 +244,7 @@
           </div>
         </section>
 
-        <div id="daily-feed-card" class="bento-card theme-green swipe-surface">
+        <section id="daily-feed-card" class="bento-card theme-green swipe-surface" aria-label="Daily Grow and Tech Feed">
           <div class="bento-header header-split daily-feed-header">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -257,12 +268,12 @@
               <div class="bento-desc clamp-2" id="daily-link-desc">How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.</div>
             </div>
           </a>
-        </div>
+        </section>
 
       </aside>
 
       <!-- CENTER STAGE: Hero Banner, Featured Project, Grow Bench Telemetry -->
-      <section class="stage-center">
+      <section class="stage-center" aria-label="Workbench Highlights">
 
         <div class="bento-card theme-red hero-stage-card">
           <div class="bento-header header-split">
@@ -275,11 +286,11 @@
             </div>
           </div>
           <div class="hero-stage-media">
-            <img src="images/banner.png" alt="Tomatoes & Transistors Workshop" class="hero-stage-img">
+            <img src="images/banner.png" alt="Tomatoes &amp; Transistors Workshop" class="hero-stage-img">
           </div>
         </div>
 
-        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes & Transistors case study">
+        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes &amp; Transistors case study">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -305,7 +316,7 @@
 
             <div id="flagship-preview-touch" class="flagship-preview-shell swipe-surface">
               <div class="flagship-media-preview">
-                <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes & Transistors" class="flagship-preview-img">
+                <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes &amp; Transistors" class="flagship-preview-img">
               </div>
               <div class="preview-caption-bar">
                 <span id="flagship-preview-tag" class="preview-caption-label">VS CODE // MAIN.JS</span>
@@ -315,7 +326,7 @@
           </div>
         </article>
 
-        <section id="grow-bench-card" class="bento-card theme-green grow-bench-card" aria-label="Grow Bench telemetry layout">
+        <section id="grow-bench-card" class="bento-card theme-blue grow-bench-card" data-active-accent="blue" aria-label="Grow Bench Environment and Feed Telemetry">
           <div class="bento-header header-split grow-bench-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
@@ -327,26 +338,36 @@
           </div>
 
           <div class="grow-metric-grid" role="tablist" aria-label="Grow Bench Modules">
-            <button type="button" class="grow-metric-tile tile-green is-active" data-grow-tab="vpd" role="tab" aria-selected="true">
+            <button type="button" id="grow-tab-vpd" class="grow-metric-tile tile-blue is-active" data-grow-tab="vpd" data-grow-accent="blue" role="tab" aria-selected="true" aria-controls="grow-bench-drawer">
               <span class="grow-metric-label">CANOPY VPD</span>
               <span class="grow-metric-value">1.05 <small>kPa</small></span>
-              <span class="grow-metric-sub">77°F &bull; 60% RH</span>
+              <span class="grow-metric-sub">77&deg;F &bull; 60% RH</span>
             </button>
-            <button type="button" class="grow-metric-tile tile-amber" data-grow-tab="ppfd" role="tab" aria-selected="false">
+            <button type="button" id="grow-tab-ppfd" class="grow-metric-tile tile-amber" data-grow-tab="ppfd" data-grow-accent="amber" role="tab" aria-selected="false" aria-controls="grow-bench-drawer">
               <span class="grow-metric-label">PPFD / DLI</span>
-              <span class="grow-metric-value">650 <small>µmol</small></span>
+              <span class="grow-metric-value">650 <small>&micro;mol</small></span>
               <span class="grow-metric-sub">18/6 &bull; 42.1 DLI</span>
             </button>
-            <button type="button" class="grow-metric-tile tile-red" data-grow-tab="ec" role="tab" aria-selected="false">
+            <button type="button" id="grow-tab-ec" class="grow-metric-tile tile-red" data-grow-tab="ec" data-grow-accent="red" role="tab" aria-selected="false" aria-controls="grow-bench-drawer">
               <span class="grow-metric-label">NUTE EC</span>
               <span class="grow-metric-value">1.6 <small>mS/cm</small></span>
               <span class="grow-metric-sub">800 PPM (500)</span>
             </button>
-            <button type="button" class="grow-metric-tile tile-green" data-grow-tab="ph" role="tab" aria-selected="false">
+            <button type="button" id="grow-tab-ph" class="grow-metric-tile tile-green" data-grow-tab="ph" data-grow-accent="green" role="tab" aria-selected="false" aria-controls="grow-bench-drawer">
               <span class="grow-metric-label">ROOT pH</span>
               <span class="grow-metric-value">6.2 <small>pH</small></span>
-              <span class="grow-metric-sub">SOIL: 6.0–6.5</span>
+              <span class="grow-metric-sub">SOIL: 6.0&ndash;6.5</span>
             </button>
+          </div>
+
+          <div id="grow-bench-drawer" class="grow-bench-drawer" role="tabpanel" aria-labelledby="grow-tab-vpd">
+            <div class="grow-drawer-header">
+              <span id="grow-drawer-title" class="grow-drawer-title">VPD // 1.05 KPA (VEG TARGET: 0.8&ndash;1.15 KPA)</span>
+              <button type="button" id="grow-drawer-hide" class="hud-badge grow-drawer-close" aria-label="Hide Grow Bench details">HIDE</button>
+            </div>
+            <p id="grow-drawer-desc" class="grow-drawer-desc">
+              At 77&deg;F (25&deg;C) air / ~75&deg;F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg, driving steady transpiration without stomatal stress.
+            </p>
           </div>
         </section>
 
@@ -355,7 +376,7 @@
       <!-- RIGHT RAIL: Live Feed, GitHub Telemetry, Art Archive -->
       <aside class="rail-right">
 
-        <div id="growth" class="bento-card theme-amber live-feed-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
+        <section id="growth" class="bento-card theme-amber live-feed-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
@@ -370,9 +391,9 @@
           <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
             <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="metadata"></video>
           </div>
-        </div>
+        </section>
 
-        <div id="github-card" class="bento-card theme-red github-compact-card open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
+        <section id="github-card" class="bento-card theme-red github-compact-card open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -388,9 +409,9 @@
           <div class="github-card-footer">
             <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub">VIEW REPOSITORY ON GITHUB &#8599;</a>
           </div>
-        </div>
+        </section>
 
-        <div id="archives" class="bento-card theme-amber open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+        <section id="archives" class="bento-card theme-amber open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
           <div class="bento-header header-split art-card-header">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -417,7 +438,7 @@
             </div>
             <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
           </div>
-        </div>
+        </section>
 
       </aside>
 
@@ -428,7 +449,7 @@
   <div class="status-bar-wrapper">
     <footer class="system-footer">
       <span class="footer-trace" aria-hidden="true"></span>
-      <span class="status-indicator-dot"></span>
+      <span class="status-indicator-dot" aria-hidden="true"></span>
       <span class="footer-meta">&gt; BENCH ONLINE // COFFEE: NOMINAL // TOMATOES &amp; TRANSISTORS 2026<span class="terminal-cursor" aria-hidden="true"></span></span>
       <span class="footer-trace" aria-hidden="true"></span>
     </footer>
@@ -450,8 +471,8 @@
         </div>
         <div class="modal-text">
           <h3 class="modal-bio-headline">Lifelong Tinkerer, Troubleshooter &amp; Systems Builder</h3>
-          <p>My obsession with how things work started in the 1980s: soldering a mechanical keyboard onto a Sinclair ZX81, writing GW-BASIC and Pascal on early home computers, and scripting MS-DOS batch files in Edlin. Before circling back to tech full-time, I spent decades troubleshooting complex systems in the real world: fifteen years turning wrenches as a diesel mechanic, running sawmills, repairing hardware at Zebra Technologies, and briefly working on fighter jet electronics in the early ’90s.</p>
-          <p>Today, at 53, I’m proof that it’s never too late to start a new chapter. I’m a full-time Networking student at Dyersburg State Community College, a remote AI data evaluator, and the builder behind <em>Tomatoes &amp; Transistors</em>. Whether I’m debugging frontend interfaces in VS Code, exploring cloud and machine learning on Microsoft Learn, or dialing in VPD, LED spectrums, and canopy airflow in my indoor garden, I love building systems from the ground up.</p>
+          <p>My obsession with how things work started in the 1980s: soldering a mechanical keyboard onto a Sinclair ZX81, writing GW-BASIC and Pascal on early home computers, and scripting MS-DOS batch files in Edlin. Before circling back to tech full-time, I spent decades troubleshooting complex systems in the real world: fifteen years turning wrenches as a diesel mechanic, running sawmills, repairing hardware at Zebra Technologies, and briefly working on fighter jet electronics in the early &rsquo;90s.</p>
+          <p>Today, at 53, I&rsquo;m proof that it&rsquo;s never too late to start a new chapter. I&rsquo;m a full-time Networking student at Dyersburg State Community College, a remote AI data evaluator, and the builder behind <em>Tomatoes &amp; Transistors</em>. Whether I&rsquo;m debugging frontend interfaces in VS Code, exploring cloud and machine learning on Microsoft Learn, or dialing in VPD, LED spectrums, and canopy airflow in my indoor garden, I love building systems from the ground up.</p>
           <div class="modal-badge-row">
             <span class="modal-skill-pill">AAS Networking @ Dyersburg State</span>
             <span class="modal-skill-pill">HTML / CSS / JS</span>
@@ -504,7 +525,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-amber"></span>
-          <span class="title modal-title-amber" id="art-modal-title">// DIGITAL ARCHIVES — TERRAGEN + PS</span>
+          <span class="title modal-title-amber" id="art-modal-title">// DIGITAL ARCHIVES // TERRAGEN + PS</span>
         </div>
         <div class="modal-header-controls">
           <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Modal Art Source Toggle">
@@ -540,7 +561,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-amber pulse-dot"></span>
-          <span class="title modal-title-amber" id="modal-garden-title">// LIVE FEED TELEMETRY — NODE 01</span>
+          <span class="title modal-title-amber" id="modal-garden-title">// LIVE FEED TELEMETRY // NODE 01</span>
         </div>
         <div class="modal-header-controls">
           <span class="hud-badge hud-time" id="modal-garden-clock">00:00:00</span>
@@ -554,7 +575,7 @@
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-garden-prev" aria-label="Previous Feed">&#10094;</button>
           <div class="modal-caption-text">
-            <h3 id="modal-garden-heading" class="modal-item-heading">Canopy Feed 01 — Subterranean Cavern Sector</h3>
+            <h3 id="modal-garden-heading" class="modal-item-heading">Canopy Feed 01 // Subterranean Cavern Sector</h3>
             <p id="modal-garden-desc" class="modal-clean-desc">Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.</p>
           </div>
           <button type="button" class="modal-nav-btn next" id="modal-garden-next" aria-label="Next Feed">&#10095;</button>
@@ -568,7 +589,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-red"></span>
-          <span class="title modal-title-red" id="github-modal-title">// GITHUB REPOSITORY — LAST 10 UPDATES</span>
+          <span class="title modal-title-red" id="github-modal-title">// GITHUB REPOSITORY // LAST 10 UPDATES</span>
         </div>
         <div class="modal-header-controls">
           <a id="github-modal-repo-badge" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
@@ -648,6 +669,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=15"></script>
+  <script src="js/main.js?v=20"></script>
 </body>
 </html>

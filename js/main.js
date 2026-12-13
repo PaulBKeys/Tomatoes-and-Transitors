@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS — SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -9,6 +9,12 @@ const SITE_CONFIG = {
   audio: {
     playlistId: 'PLSebMVy5d6tw',
     playlistUrl: 'https://music.youtube.com/playlist?list=PLSebMVy5d6tw'
+  },
+
+  network: {
+    speedEndpoint: 'https://speed.cloudflare.com/__down',
+    lookupTimeoutMs: 7000,
+    speedTimeoutMs: 12000
   },
 
   timings: {
@@ -31,30 +37,53 @@ const SITE_CONFIG = {
     repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
     apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
     commitLimit: 10,
-    defaultLangSplit: { html: 21, css: 42, js: 37 },
+    defaultLangSplit: { html: 21, css: 38, js: 41 },
     fallbackCommits: [
       {
-        dateStr: '[2026-12-10]',
-        hash: '93df6fb',
-        msg: 'Scan_line_V!',
+        dateStr: '[2026-12-12]',
+        hash: 'bf04581',
+        msg: 'UI_Polish_V19: Grow Bench telemetry drawer, blue VPD & dynamic card accents',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-10]',
-        hash: '0d14370',
-        msg: 'UI_Polish_V10: Top bar, expanded plaque, mobile swipe & Inter/IBM Plex Mono',
+        dateStr: '[2026-12-11]',
+        hash: '7de07c2',
+        msg: 'UI_Polish_V18: Audio deck 60x60 layout, top-bar & ISP polish',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-10]',
-        hash: '7bdf9e7',
-        msg: 'SEO_&_Contact_Rev.1',
+        dateStr: '[2026-12-11]',
+        hash: '5beff7a',
+        msg: 'UI_Polish_V17: Deep Slate theme, 3-color palette, Art MIX mode & zero-jump modal',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       }
     ]
+  },
+
+  growBench: {
+    vpd: {
+      tone: 'blue',
+      tag: 'VPD // 1.05 KPA (VEG TARGET: 0.8-1.15 KPA)',
+      brief: 'At 77°F (25°C) air / ~75°F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg, driving steady transpiration without stomatal stress.'
+    },
+    ppfd: {
+      tone: 'amber',
+      tag: 'PPFD / DLI // 650 µMOL · 42.1 DLI (18/6 CYCLE)',
+      brief: '650 µmol/m²/s over an 18-hour photoperiod delivers 42.1 mol/m²/day DLI, ideal mid-to-late veg intensity before ramping toward 800+ µmol in bloom.'
+    },
+    ec: {
+      tone: 'red',
+      tag: 'NUTE EC // 1.6 MS/CM · 800 PPM (500 SCALE)',
+      brief: '1.6 mS/cm (800 PPM on the 500 scale) supplies balanced veg nitrogen and calcium/magnesium. Watch runoff EC: if runoff climbs >0.3 above input, flush with plain pH-balanced water.'
+    },
+    ph: {
+      tone: 'green',
+      tag: 'ROOT pH // 6.2 pH (SOIL RANGE: 6.0-6.5)',
+      brief: '6.2 pH keeps nitrogen, phosphorus, calcium, and magnesium unlocked in peat/coco-amended soil blends. Let pH drift gently between 6.0 and 6.5 across waterings.'
+    }
   },
 
   projects: [
@@ -105,7 +134,7 @@ const SITE_CONFIG = {
   artItems: [
     { file: 'angry.jpg', type: 'sig', title: 'Angry' },
     { file: 'bell.jpg', type: 'sig', title: 'Ma Bell' },
-    { file: 'cansig5.jpg', type: 'sig', title: 'Can — And So It Begins' },
+    { file: 'cansig5.jpg', type: 'sig', title: 'Can: And So It Begins' },
     { file: 'close1.jpg', type: 'sig', title: 'Closeboy39' },
     { file: 'cross3.gif', type: 'sig', title: 'Cross Death' },
     { file: 'elkong.jpg', type: 'sig', title: 'El Kong' },
@@ -136,29 +165,29 @@ const SITE_CONFIG = {
   gardenFeeds: [
     {
       num: '01',
-      title: '// LIVE FEED TELEMETRY — NODE 01',
-      heading: 'Canopy Feed 01 — Subterranean Cavern Sector',
+      title: '// LIVE FEED TELEMETRY // NODE 01',
+      heading: 'Canopy Feed 01 // Subterranean Cavern Sector',
       desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
       video: 'images/growroom_2.mp4'
     },
     {
       num: '02',
-      title: '// LIVE FEED TELEMETRY — NODE 02',
-      heading: 'Server Core 02 — Mainframe & Network Uplink',
+      title: '// LIVE FEED TELEMETRY // NODE 02',
+      heading: 'Server Core 02 // Mainframe & Network Uplink',
       desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
       video: 'images/serverroom_1.mp4'
     },
     {
       num: '03',
-      title: '// LIVE FEED TELEMETRY — NODE 03',
-      heading: 'Canopy Feed 03 — Lower Aisle Hydro Array',
+      title: '// LIVE FEED TELEMETRY // NODE 03',
+      heading: 'Canopy Feed 03 // Lower Aisle Hydro Array',
       desc: 'Secondary cavern growth chamber monitoring high-density canopy foliage and nutrient irrigation lines.',
       video: 'images/growroom_3.mp4'
     },
     {
       num: '04',
-      title: '// LIVE FEED TELEMETRY — NODE 04',
-      heading: 'Reactor Sub-Level 04 — Power & Cooling Sector',
+      title: '// LIVE FEED TELEMETRY // NODE 04',
+      heading: 'Reactor Sub-Level 04 // Power & Cooling Sector',
       desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
       video: 'images/steamroom.mp4'
     }
@@ -276,6 +305,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.removeChild(helper);
   };
 
+  const fetchWithTimeout = async (url, options = {}, timeoutMs = 7000) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
   /* ------------------------------------------------------------------------
      2. Modal Manager, Touch Swipe & Back-to-Top
      ------------------------------------------------------------------------ */
@@ -298,8 +337,8 @@ document.addEventListener('DOMContentLoaded', () => {
     activeModals.delete(modal);
     if (activeModals.size === 0) {
       document.body.style.overflow = '';
-      document.querySelectorAll('.dock-nav-link').forEach(l => {
-        l.classList.toggle('active', l.getAttribute('data-target') === 'home');
+      document.querySelectorAll('.dock-nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-target') === 'home');
       });
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
@@ -338,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.dock-nav-link').forEach(navEl => {
     navEl.addEventListener('click', () => {
-      document.querySelectorAll('.dock-nav-link').forEach(l => l.classList.remove('active'));
+      document.querySelectorAll('.dock-nav-link').forEach(link => link.classList.remove('active'));
       navEl.classList.add('active');
     });
   });
@@ -713,7 +752,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const randomSkip = Math.floor(Math.random() * 1000);
       const endpoint = `https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&has_image=1&limit=30&skip=${randomSkip}`;
-      const res = await fetch(endpoint);
+      const res = await fetchWithTimeout(endpoint, {}, 8000);
       if (!res.ok) throw new Error('CMA API HTTP error');
       const json = await res.json();
 
@@ -811,7 +850,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const localFallbackImg = `images/art/${artItems[localArtIndex % artItems.length].file}`;
 
     if (isMuseum) {
-      const cardDescText = `${item.artist} (${item.date}) — ${item.medium}`;
+      const cardDescText = `${item.artist} (${item.date}) // ${item.medium}`;
       const modalDescText = `${item.artist} • ${item.date} • ${item.medium} • Cleveland Museum of Art (CC0)`;
 
       applyArtImageWithFallback(artCardThumb, artCardBackdrop, item.cardUrl, localFallbackImg, item.title, false);
@@ -821,14 +860,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cardArtCounter) cardArtCounter.textContent = countLabel;
 
       if (syncModal) {
-        if (modalArtTitle) modalArtTitle.textContent = '// MUSEUM ARCHIVE — CLEVELAND MUSEUM OF ART';
+        if (modalArtTitle) modalArtTitle.textContent = '// MUSEUM ARCHIVE // CLEVELAND MUSEUM OF ART';
         applyArtImageWithFallback(modalArtImg, modalArtBackdrop, item.modalUrl, localFallbackImg, item.title, true);
         if (modalArtHeading) modalArtHeading.textContent = item.title;
         if (modalArtDesc) modalArtDesc.textContent = modalDescText;
         if (modalArtCounter) modalArtCounter.textContent = countLabel;
         if (modalArtSource) {
           modalArtSource.href = item.sourceUrl;
-          modalArtSource.textContent = 'View at Cleveland Museum of Art ↗';
+          modalArtSource.textContent = 'View at Cleveland Museum of Art \u2197';
           modalArtSource.style.display = 'inline-flex';
         }
       }
@@ -844,7 +883,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cardArtCounter) cardArtCounter.textContent = countLabel;
 
       if (syncModal) {
-        if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES — ${category.tag}`;
+        if (modalArtTitle) modalArtTitle.textContent = `// DIGITAL ARCHIVES // ${category.tag}`;
         applyArtImageWithFallback(modalArtImg, modalArtBackdrop, fullPath, localFallbackImg, cleanTitle, true);
         if (modalArtHeading) modalArtHeading.textContent = cleanTitle;
         if (modalArtDesc) modalArtDesc.textContent = `${category.modalDesc} (${item.file})`;
@@ -1258,7 +1297,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const fetchViaRss2Json = async (sourceObj, defaultFallbackImg) => {
     const endpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(sourceObj.url)}`;
-    const res = await fetch(endpoint);
+    const res = await fetchWithTimeout(endpoint, {}, 7000);
     if (!res.ok) throw new Error('rss2json HTTP error');
     const data = await res.json();
     if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
@@ -1289,7 +1328,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     for (const proxyUrl of proxies) {
       try {
-        const res = await fetch(proxyUrl);
+        const res = await fetchWithTimeout(proxyUrl, {}, 7000);
         if (!res.ok) continue;
         const xmlText = await res.text();
         const parser = new DOMParser();
@@ -1692,8 +1731,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const [commitsRes, langsRes] = await Promise.all([
-        fetch(`${GH_API_BASE}/commits?per_page=${GH_COMMIT_LIMIT}`),
-        fetch(`${GH_API_BASE}/languages`)
+        fetchWithTimeout(`${GH_API_BASE}/commits?per_page=${GH_COMMIT_LIMIT}`, {}, 7000),
+        fetchWithTimeout(`${GH_API_BASE}/languages`, {}, 7000)
       ]);
 
       if (langsRes.ok) {
@@ -1903,34 +1942,51 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ytMuteBtn) ytMuteBtn.addEventListener('click', () => runYtAction('mute'));
 
   /* ------------------------------------------------------------------------
-     11. Net / IP Telemetry (On-Demand WAN Lookup + Client Diagnostics)
+     11. Net / IP Telemetry (WAN Lookup + Browser Estimate + Live Speed Test)
      ------------------------------------------------------------------------ */
   const netStatusBadge = document.getElementById('net-status-badge');
   const netIpValue = document.getElementById('net-ip-value');
   const netLookupBtn = document.getElementById('net-lookup-btn');
+  const netSpeedBtn = document.getElementById('net-speed-btn');
   const netCopyBtn = document.getElementById('net-copy-btn');
   const netIspVal = document.getElementById('net-isp-val');
   const netLocVal = document.getElementById('net-loc-val');
+  const netLinkLabel = document.getElementById('net-link-label');
   const netLinkVal = document.getElementById('net-link-val');
   const netEnvVal = document.getElementById('net-env-val');
 
   let netRevealed = false;
   let netLastIp = '';
   let netCopyTimer = null;
+  let netSpeedMeasured = false;
+  let netSpeedRunning = false;
 
   const updateLocalNetTelemetry = () => {
-    if (netLinkVal) {
+    if (netLinkVal && (!netSpeedMeasured || !navigator.onLine)) {
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       if (!navigator.onLine) {
+        netSpeedMeasured = false;
+        if (netLinkLabel) netLinkLabel.textContent = 'EST. LINK / RTT';
         netLinkVal.textContent = 'OFFLINE';
+        netLinkVal.removeAttribute('title');
       } else if (conn) {
         const parts = [];
-        if (conn.effectiveType) parts.push(conn.effectiveType.toUpperCase());
-        if (typeof conn.downlink === 'number' && conn.downlink > 0) parts.push(`${conn.downlink} Mbps`);
-        if (typeof conn.rtt === 'number' && conn.rtt > 0) parts.push(`${conn.rtt}ms`);
+        if (conn.effectiveType) {
+          parts.push(conn.effectiveType === '4g' ? 'BROADBAND' : conn.effectiveType.toUpperCase());
+        }
+        if (typeof conn.downlink === 'number' && conn.downlink > 0) {
+          parts.push(conn.downlink >= 10 ? '10+ Mbps (CAP)' : `${conn.downlink} Mbps`);
+        }
+        if (typeof conn.rtt === 'number' && conn.rtt > 0) {
+          parts.push(`${conn.rtt}ms`);
+        }
+        if (netLinkLabel) netLinkLabel.textContent = 'EST. LINK / RTT';
         netLinkVal.textContent = parts.length ? parts.join(' • ') : 'ONLINE';
+        netLinkVal.title = 'Browser Network API caps downlink estimates at 10 Mbps. Click TEST for measured speed.';
       } else {
+        if (netLinkLabel) netLinkLabel.textContent = 'EST. LINK / RTT';
         netLinkVal.textContent = 'ONLINE';
+        netLinkVal.removeAttribute('title');
       }
     }
 
@@ -1977,9 +2033,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (netStatusBadge) netStatusBadge.textContent = 'SYNCING';
 
     let ipData = null;
+    const timeoutMs = SITE_CONFIG.network.lookupTimeoutMs;
 
     try {
-      const res = await fetch('https://ipwho.is/');
+      const res = await fetchWithTimeout('https://ipwho.is/', {}, timeoutMs);
       if (res.ok) {
         const json = await res.json();
         if (json && json.success !== false && json.ip) {
@@ -1995,7 +2052,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!ipData) {
       try {
-        const res2 = await fetch('https://ipapi.co/json/');
+        const res2 = await fetchWithTimeout('https://ipapi.co/json/', {}, timeoutMs);
         if (res2.ok) {
           const json2 = await res2.json();
           if (json2 && json2.ip) {
@@ -2030,16 +2087,117 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  if (netLookupBtn) {
-    netLookupBtn.addEventListener('click', runIpLookup);
-  }
+  const runSpeedTest = async () => {
+    if (netSpeedRunning || !netLinkVal) return;
+    if (!navigator.onLine) {
+      netLinkVal.textContent = 'OFFLINE';
+      return;
+    }
+
+    netSpeedRunning = true;
+    if (netSpeedBtn) {
+      netSpeedBtn.disabled = true;
+      netSpeedBtn.classList.add('is-testing');
+      netSpeedBtn.textContent = 'TESTING...';
+    }
+    if (netLinkLabel) netLinkLabel.textContent = 'SPEED TEST';
+    netLinkVal.textContent = 'Pinging edge...';
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), SITE_CONFIG.network.speedTimeoutMs);
+    const baseUrl = SITE_CONFIG.network.speedEndpoint;
+    const makeNonce = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+    try {
+      // Warm up DNS/TLS, then take 2 lightweight edge RTT pings
+      await fetch(`${baseUrl}?bytes=0&nc=${makeNonce()}`, {
+        cache: 'no-store',
+        signal: controller.signal
+      });
+
+      const pings = [];
+      for (let i = 0; i < 2; i++) {
+        const t0 = performance.now();
+        await fetch(`${baseUrl}?bytes=0&nc=${makeNonce()}`, {
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        pings.push(performance.now() - t0);
+      }
+      const pingMs = Math.max(1, Math.round(Math.min(...pings)));
+
+      // 1 MB probe to size the burst for fiber vs slower links
+      netLinkVal.textContent = `Testing DL • ${pingMs}ms`;
+      const probeStart = performance.now();
+      const probeRes = await fetch(`${baseUrl}?bytes=1000000&nc=${makeNonce()}`, {
+        cache: 'no-store',
+        signal: controller.signal
+      });
+      if (!probeRes.ok) throw new Error('Speed probe failed');
+      const probeBuf = await probeRes.arrayBuffer();
+      const probeSec = Math.max((performance.now() - probeStart) / 1000, 0.001);
+      const probeMbps = ((probeBuf.byteLength * 8) / probeSec) / 1_000_000;
+
+      // Parallel download burst to saturate broadband/fiber pipes
+      const streams = probeMbps >= 80 ? 4 : 2;
+      const chunkBytes = probeMbps >= 80 ? 5_000_000 : 2_000_000;
+
+      const dlStart = performance.now();
+      const buffers = await Promise.all(
+        Array.from({ length: streams }, () =>
+          fetch(`${baseUrl}?bytes=${chunkBytes}&nc=${makeNonce()}`, {
+            cache: 'no-store',
+            signal: controller.signal
+          }).then(res => {
+            if (!res.ok) throw new Error('Speed stream failed');
+            return res.arrayBuffer();
+          })
+        )
+      );
+      const dlSec = Math.max((performance.now() - dlStart) / 1000, 0.001);
+      const totalBytes = buffers.reduce((sum, buf) => sum + buf.byteLength, 0);
+      const measuredMbps = ((totalBytes * 8) / dlSec) / 1_000_000;
+
+      const formattedMbps = measuredMbps >= 100
+        ? Math.round(measuredMbps)
+        : measuredMbps >= 10
+          ? measuredMbps.toFixed(1)
+          : measuredMbps.toFixed(2);
+
+      netSpeedMeasured = true;
+      if (netLinkLabel) netLinkLabel.textContent = 'LIVE DL / RTT';
+      netLinkVal.textContent = `${formattedMbps} Mbps • ${pingMs}ms`;
+      netLinkVal.title = `Measured via Cloudflare edge (${(totalBytes / 1_000_000).toFixed(0)} MB across ${streams} parallel streams)`;
+      if (netSpeedBtn) netSpeedBtn.textContent = 'RETEST';
+    } catch (err) {
+      if (netLinkLabel) netLinkLabel.textContent = 'EST. LINK / RTT';
+      netLinkVal.textContent = 'TEST FAILED';
+      if (netSpeedBtn) netSpeedBtn.textContent = 'RETRY';
+      setTimeout(() => {
+        if (!netSpeedMeasured && !netSpeedRunning) {
+          updateLocalNetTelemetry();
+          if (netSpeedBtn) netSpeedBtn.textContent = 'TEST';
+        }
+      }, 2200);
+    } finally {
+      clearTimeout(timeoutId);
+      netSpeedRunning = false;
+      if (netSpeedBtn) {
+        netSpeedBtn.disabled = false;
+        netSpeedBtn.classList.remove('is-testing');
+      }
+    }
+  };
+
+  if (netLookupBtn) netLookupBtn.addEventListener('click', runIpLookup);
+  if (netSpeedBtn) netSpeedBtn.addEventListener('click', runSpeedTest);
 
   if (netCopyBtn) {
     netCopyBtn.addEventListener('click', async () => {
       if (!netLastIp) return;
       try {
         await copyTextToClipboard(netLastIp);
-        netCopyBtn.textContent = 'COPIED ✓';
+        netCopyBtn.textContent = 'COPIED \u2713';
         netCopyBtn.classList.add('is-copied');
       } catch (e) {
         netCopyBtn.textContent = 'FAILED';
@@ -2092,91 +2250,69 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     13. Grow Bench Tiles (Interactive Telemetry Readout)
+     13. Grow Bench Tiles (Blue VPD + Dynamic Outer Card Border & Drawer)
      ------------------------------------------------------------------------ */
-  const GROW_BENCH_DATA = {
-    vpd: {
-      tone: 'green',
-      tag: 'VPD // 1.05 kPa (VEG TARGET: 0.8–1.15 kPa)',
-      brief: 'At 77°F (25°C) air / ~75°F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg, driving steady transpiration without stomatal stress.'
-    },
-    ppfd: {
-      tone: 'amber',
-      tag: 'PPFD / DLI // 650 µmol · 42.1 DLI (18/6 CYCLE)',
-      brief: '650 µmol/m²/s over an 18-hour photoperiod delivers 42.1 mol/m²/day DLI, ideal mid-to-late veg intensity before ramping toward 800+ µmol in bloom.'
-    },
-    ec: {
-      tone: 'red',
-      tag: 'NUTE EC // 1.6 mS/cm · 800 PPM (500 SCALE)',
-      brief: '1.6 mS/cm (800 PPM on the 500 scale) supplies balanced veg nitrogen and calcium/magnesium. Watch runoff EC: if runoff climbs >0.3 above input, flush with plain pH-balanced water.'
-    },
-    ph: {
-      tone: 'green',
-      tag: 'ROOT pH // 6.2 pH (SOIL RANGE: 6.0–6.5)',
-      brief: '6.2 pH keeps nitrogen, phosphorus, calcium, and magnesium unlocked in peat/coco-amended soil blends. Let pH drift gently between 6.0 and 6.5 across waterings.'
-    }
-  };
-
+  const GROW_THEME_CLASSES = ['theme-blue', 'theme-amber', 'theme-red', 'theme-green'];
   const growBenchCard = document.getElementById('grow-bench-card');
   const growMetricTiles = document.querySelectorAll('.grow-metric-tile');
+  const growDrawer = document.getElementById('grow-bench-drawer');
+  const growDrawerTitle = document.getElementById('grow-drawer-title');
+  const growDrawerDesc = document.getElementById('grow-drawer-desc');
+  const growDrawerHide = document.getElementById('grow-drawer-hide');
 
-  let growAgentBox = null;
-  let growAgentTag = null;
-  let growAgentText = null;
+  const setActiveGrowBenchTab = (tabKey, revealDrawer = true) => {
+    const entry = SITE_CONFIG.growBench[tabKey];
+    if (!entry) return;
 
-  const ensureGrowAgentBox = () => {
-    if (growAgentBox || !growBenchCard) return;
-    growAgentBox = document.createElement('div');
-    growAgentBox.className = 'grow-agent-response';
-    growAgentBox.setAttribute('aria-live', 'polite');
-    growAgentBox.hidden = true;
-    growAgentBox.innerHTML = `
-      <div class="grow-agent-header">
-        <span class="grow-agent-tag" id="grow-agent-tag">BENCH READOUT</span>
-        <button type="button" class="grow-agent-clear" id="grow-agent-clear" aria-label="Dismiss readout">HIDE</button>
-      </div>
-      <div class="grow-agent-text" id="grow-agent-text"></div>
-    `;
-    growBenchCard.appendChild(growAgentBox);
-    growAgentTag = growAgentBox.querySelector('#grow-agent-tag');
-    growAgentText = growAgentBox.querySelector('#grow-agent-text');
-    const clearBtn = growAgentBox.querySelector('#grow-agent-clear');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        growAgentBox.hidden = true;
-      });
-    }
-  };
-
-  const showGrowAgentAnswer = (tag, answer, tone = 'green') => {
-    ensureGrowAgentBox();
-    if (!growAgentBox) return;
-    growAgentBox.dataset.tone = tone;
-    if (growAgentTag) growAgentTag.textContent = tag;
-    if (growAgentText) growAgentText.textContent = answer;
-    growAgentBox.hidden = false;
-  };
-
-  const setActiveGrowBenchTab = (tabKey, revealBrief = false) => {
+    let activeTileId = '';
     growMetricTiles.forEach(tile => {
-      const active = tile.getAttribute('data-grow-tab') === tabKey;
-      tile.classList.toggle('is-active', active);
-      tile.setAttribute('aria-selected', String(active));
+      const isActive = tile.getAttribute('data-grow-tab') === tabKey;
+      tile.classList.toggle('is-active', isActive);
+      tile.setAttribute('aria-selected', String(isActive));
+      if (isActive && tile.id) activeTileId = tile.id;
     });
 
-    const entry = GROW_BENCH_DATA[tabKey];
-    if (!entry) return;
-    if (revealBrief) {
-      showGrowAgentAnswer(entry.tag, entry.brief, entry.tone);
+    if (growBenchCard) {
+      growBenchCard.classList.remove(...GROW_THEME_CLASSES);
+      growBenchCard.classList.add(`theme-${entry.tone}`);
+      growBenchCard.dataset.activeAccent = entry.tone;
+    }
+
+    if (growDrawer) {
+      growDrawer.dataset.tone = entry.tone;
+      if (activeTileId) growDrawer.setAttribute('aria-labelledby', activeTileId);
+      if (growDrawerTitle) growDrawerTitle.textContent = entry.tag;
+      if (growDrawerDesc) growDrawerDesc.textContent = entry.brief;
+      if (revealDrawer) growDrawer.hidden = false;
     }
   };
 
-  growMetricTiles.forEach(tile => {
+  if (growDrawerHide && growDrawer) {
+    growDrawerHide.addEventListener('click', () => {
+      growDrawer.hidden = true;
+    });
+  }
+
+  growMetricTiles.forEach((tile, idx) => {
     tile.addEventListener('click', () => {
       const key = tile.getAttribute('data-grow-tab');
       if (key) setActiveGrowBenchTab(key, true);
     });
+
+    tile.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      const nextTile = growMetricTiles[(idx + delta + growMetricTiles.length) % growMetricTiles.length];
+      if (nextTile) {
+        nextTile.focus();
+        const key = nextTile.getAttribute('data-grow-tab');
+        if (key) setActiveGrowBenchTab(key, true);
+      }
+    });
   });
+
+  setActiveGrowBenchTab('vpd', true);
 
   /* ------------------------------------------------------------------------
      14. Mobile Back-to-Top Button
