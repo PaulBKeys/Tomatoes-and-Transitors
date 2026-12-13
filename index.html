@@ -272,7 +272,7 @@
 
       </aside>
 
-      <!-- CENTER STAGE: Hero Banner, Featured Project, Grow Bench Telemetry -->
+      <!-- CENTER STAGE: Hero Banner, Featured Project, Grow Bench Agent -->
       <section class="stage-center" aria-label="Workbench Highlights">
 
         <section class="bento-card theme-red hero-stage-card card--hero" aria-label="Workbench Showcase">
@@ -326,49 +326,41 @@
           </div>
         </article>
 
-        <section id="grow-bench-card" class="bento-card theme-blue grow-bench-card card--interactive" data-active-accent="blue" aria-label="Grow Bench Environment and Feed Telemetry">
+        <section id="grow-bench-card" class="bento-card theme-green grow-bench-card grow-agent-card card--interactive" aria-label="PATCH Grow Bench Assistant">
           <div class="bento-header header-split grow-bench-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
-              <span>GROW BENCH // ENV &amp; FEED</span>
+              <span>PATCH // GROW BENCH</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge grow-bench-badge" id="grow-stage-badge">VEG // DAY 20</span>
+              <div class="grow-history-stepper" role="group" aria-label="Response History">
+                <button type="button" id="gb-hist-prev" class="grow-step-btn" title="Previous answer" aria-label="Previous answer">&#9664;</button>
+                <span id="gb-hist-counter" class="gb-hist-counter">1 / 3</span>
+                <button type="button" id="gb-hist-next" class="grow-step-btn" title="Next answer" aria-label="Next answer">&#9654;</button>
+              </div>
+              <button type="button" id="gb-clear-btn" class="hud-badge gb-clear-btn" title="Reset to welcome screen">CLR</button>
+              <button type="button" id="gb-log-btn" class="hud-badge hud-action-badge open-grow-log-modal" title="View full session log">LOG &#8599;</button>
             </div>
           </div>
 
-          <div class="grow-metric-grid" role="tablist" aria-label="Grow Bench Modules">
-            <button type="button" id="grow-tab-vpd" class="grow-metric-tile tile-blue is-active" data-grow-tab="vpd" data-grow-accent="blue" role="tab" aria-selected="true" aria-controls="grow-bench-drawer">
-              <span class="grow-metric-label">CANOPY VPD</span>
-              <span class="grow-metric-value">1.05 <small>kPa</small></span>
-              <span class="grow-metric-sub">77&deg;F &bull; 60% RH</span>
-            </button>
-            <button type="button" id="grow-tab-ppfd" class="grow-metric-tile tile-amber" data-grow-tab="ppfd" data-grow-accent="amber" role="tab" aria-selected="false" aria-controls="grow-bench-drawer">
-              <span class="grow-metric-label">PPFD / DLI</span>
-              <span class="grow-metric-value">650 <small>&micro;mol</small></span>
-              <span class="grow-metric-sub">18/6 &bull; 42.1 DLI</span>
-            </button>
-            <button type="button" id="grow-tab-ec" class="grow-metric-tile tile-red" data-grow-tab="ec" data-grow-accent="red" role="tab" aria-selected="false" aria-controls="grow-bench-drawer">
-              <span class="grow-metric-label">NUTE EC</span>
-              <span class="grow-metric-value">1.6 <small>mS/cm</small></span>
-              <span class="grow-metric-sub">800 PPM (500)</span>
-            </button>
-            <button type="button" id="grow-tab-ph" class="grow-metric-tile tile-green" data-grow-tab="ph" data-grow-accent="green" role="tab" aria-selected="false" aria-controls="grow-bench-drawer">
-              <span class="grow-metric-label">ROOT pH</span>
-              <span class="grow-metric-value">6.2 <small>pH</small></span>
-              <span class="grow-metric-sub">SOIL: 6.0&ndash;6.5</span>
-            </button>
+          <!-- Single Response Screen with PATCH -->
+          <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
+            <div class="gb-avatar-frame">
+              <img src="images/patch.png" alt="PATCH Grow Bench Assistant" class="gb-avatar-img">
+            </div>
+            <div class="gb-screen-content">
+              <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; 77&deg;F 60% RH &mdash; check canopy VPD</div>
+              <div class="gb-response-body" id="gb-response-body">
+                <p><strong>CANOPY VPD: 1.05 kPa</strong> (Veg Target: 0.8&ndash;1.15 kPa). With LED lighting (~2&deg;F leaf offset) at 77&deg;F air / 60% RH, transpiration is dialed in. No humidifier or exhaust adjustment needed.</p>
+              </div>
+            </div>
           </div>
 
-          <div id="grow-bench-drawer" class="grow-bench-drawer" role="tabpanel" aria-labelledby="grow-tab-vpd">
-            <div class="grow-drawer-header">
-              <span id="grow-drawer-title" class="grow-drawer-title">VPD // 1.05 KPA (VEG TARGET: 0.8&ndash;1.15 KPA)</span>
-              <button type="button" id="grow-drawer-hide" class="hud-badge grow-drawer-close" aria-label="Hide Grow Bench details">HIDE</button>
-            </div>
-            <p id="grow-drawer-desc" class="grow-drawer-desc">
-              At 77&deg;F (25&deg;C) air / ~75&deg;F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg, driving steady transpiration without stomatal stress.
-            </p>
-          </div>
+          <!-- Bottom Prompt Bar -->
+          <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
+            <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH a grow question (VPD, pH, EC, lighting)..." aria-label="Ask PATCH Grow Bench Assistant">
+            <button type="submit" id="grow-agent-send" class="gb-send-btn">ASK &#8629;</button>
+          </form>
         </section>
 
       </section>
@@ -660,6 +652,23 @@
             <span class="contact-link-title">GitHub</span>
             <span class="contact-link-sub">View repos &amp; commits &#8599;</span>
           </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="grow-log-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="grow-log-modal-title">
+    <div class="hud-modal wide-modal theme-gray-modal modal-accent-green">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span class="dot modal-dot-green pulse-dot"></span>
+          <span class="title modal-title-green" id="grow-log-modal-title">// GROW BENCH // SESSION LOG</span>
+        </div>
+        <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="gb-modal-log-list" class="github-modal-list" aria-live="polite">
+          No session history yet. Ask a question in the Grow Bench Agent to start logging.
         </div>
       </div>
     </div>

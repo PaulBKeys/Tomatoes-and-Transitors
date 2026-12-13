@@ -2249,70 +2249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ------------------------------------------------------------------------
-     13. Grow Bench Tiles (Blue VPD + Dynamic Outer Card Border & Drawer)
-     ------------------------------------------------------------------------ */
-  const GROW_THEME_CLASSES = ['theme-blue', 'theme-amber', 'theme-red', 'theme-green'];
-  const growBenchCard = document.getElementById('grow-bench-card');
-  const growMetricTiles = document.querySelectorAll('.grow-metric-tile');
-  const growDrawer = document.getElementById('grow-bench-drawer');
-  const growDrawerTitle = document.getElementById('grow-drawer-title');
-  const growDrawerDesc = document.getElementById('grow-drawer-desc');
-  const growDrawerHide = document.getElementById('grow-drawer-hide');
 
-  const setActiveGrowBenchTab = (tabKey, revealDrawer = true) => {
-    const entry = SITE_CONFIG.growBench[tabKey];
-    if (!entry) return;
-
-    let activeTileId = '';
-    growMetricTiles.forEach(tile => {
-      const isActive = tile.getAttribute('data-grow-tab') === tabKey;
-      tile.classList.toggle('is-active', isActive);
-      tile.setAttribute('aria-selected', String(isActive));
-      if (isActive && tile.id) activeTileId = tile.id;
-    });
-
-    if (growBenchCard) {
-      growBenchCard.classList.remove(...GROW_THEME_CLASSES);
-      growBenchCard.classList.add(`theme-${entry.tone}`);
-      growBenchCard.dataset.activeAccent = entry.tone;
-    }
-
-    if (growDrawer) {
-      growDrawer.dataset.tone = entry.tone;
-      if (activeTileId) growDrawer.setAttribute('aria-labelledby', activeTileId);
-      if (growDrawerTitle) growDrawerTitle.textContent = entry.tag;
-      if (growDrawerDesc) growDrawerDesc.textContent = entry.brief;
-      if (revealDrawer) growDrawer.hidden = false;
-    }
-  };
-
-  if (growDrawerHide && growDrawer) {
-    growDrawerHide.addEventListener('click', () => {
-      growDrawer.hidden = true;
-    });
-  }
-
-  growMetricTiles.forEach((tile, idx) => {
-    tile.addEventListener('click', () => {
-      const key = tile.getAttribute('data-grow-tab');
-      if (key) setActiveGrowBenchTab(key, true);
-    });
-
-    tile.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      const delta = e.key === 'ArrowRight' ? 1 : -1;
-      const nextTile = growMetricTiles[(idx + delta + growMetricTiles.length) % growMetricTiles.length];
-      if (nextTile) {
-        nextTile.focus();
-        const key = nextTile.getAttribute('data-grow-tab');
-        if (key) setActiveGrowBenchTab(key, true);
-      }
-    });
-  });
-
-  setActiveGrowBenchTab('vpd', true);
 
   /* ------------------------------------------------------------------------
      14. Mobile Back-to-Top Button
@@ -2323,5 +2260,12 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     syncBackToTop();
+  }
+
+  const growAgentForm = document.getElementById('grow-agent-form');
+  if (growAgentForm) {
+    growAgentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+    });
   }
 });
