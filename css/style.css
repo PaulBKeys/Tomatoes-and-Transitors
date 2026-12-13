@@ -707,7 +707,7 @@ body {
 .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Container-aware header wrapping for tight tablet & mobile cards */
-@container (max-width: 380px) {
+@container (max-width: 330px) {
   .bento-header.header-split {
     flex-wrap: wrap;
     row-gap: 6px;
