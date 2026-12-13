@@ -73,7 +73,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -143,8 +143,8 @@
       <!-- LEFT RAIL: Identity + Bio, Audio Deck, Net Telemetry, Daily Feed -->
       <aside class="rail-left">
 
-        <header class="bento-card theme-red identity-plaque-card">
-          <div class="logo-plaque" aria-label="Tomatoes &amp; Transistors">
+        <header class="bento-card theme-red identity-plaque-card card--interactive">
+          <div class="logo-plaque" role="heading" aria-level="1" aria-label="Tomatoes &amp; Transistors">
             <div class="plaque-title-red">TOMATOES</div>
             <div class="plaque-divider-wrap">
               <span class="plaque-line"></span>
@@ -169,7 +169,7 @@
           </div>
         </header>
 
-        <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card" aria-label="YouTube Audio Deck">
+        <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card card--interactive" aria-label="YouTube Audio Deck">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot audio-status-dot"></span>
@@ -196,17 +196,17 @@
             </div>
           </div>
 
-          <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true"></div>
+          <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true" inert></div>
         </section>
 
-        <section id="net-telemetry-card" class="bento-card theme-red net-telemetry-card" aria-label="Network and IP Telemetry">
+        <section id="net-telemetry-card" class="bento-card theme-red net-telemetry-card card--interactive" aria-label="Network and IP Telemetry">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
               <span>NET // IP TELEMETRY</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge" id="net-status-badge">MASKED</span>
+              <span class="hud-badge hud-badge--muted" id="net-status-badge">MASKED</span>
             </div>
           </div>
 
@@ -217,9 +217,9 @@
                 <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
               </div>
               <div class="net-wan-actions">
-                <button type="button" id="net-lookup-btn" class="net-action-btn">RUN IP LOOKUP</button>
-                <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn" title="Run live download speed test" aria-label="Run live download speed test">TEST</button>
-                <button type="button" id="net-copy-btn" class="net-copy-btn" hidden title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
+                <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary">RUN IP LOOKUP</button>
+                <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed test" aria-label="Run live download speed test">TEST</button>
+                <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" hidden title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
               </div>
             </div>
 
@@ -244,7 +244,7 @@
           </div>
         </section>
 
-        <section id="daily-feed-card" class="bento-card theme-green swipe-surface" aria-label="Daily Grow and Tech Feed">
+        <section id="daily-feed-card" class="bento-card theme-green swipe-surface card--passive" aria-label="Daily Grow and Tech Feed">
           <div class="bento-header header-split daily-feed-header">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -255,7 +255,7 @@
                 <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
                 <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
               </div>
-              <span class="hud-badge source-badge" id="daily-source-badge">EPIC GARDENING</span>
+              <span class="hud-badge hud-badge--muted source-badge" id="daily-source-badge">EPIC GARDENING</span>
             </div>
           </div>
 
@@ -275,22 +275,22 @@
       <!-- CENTER STAGE: Hero Banner, Featured Project, Grow Bench Telemetry -->
       <section class="stage-center" aria-label="Workbench Highlights">
 
-        <div class="bento-card theme-red hero-stage-card">
+        <section class="bento-card theme-red hero-stage-card card--hero" aria-label="Workbench Showcase">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
               <span>WORKBENCH // BOTANICAL TINKERER</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-badge">SHOP_V2</span>
+              <span class="hud-badge hud-badge--muted">SHOP_V2</span>
             </div>
           </div>
           <div class="hero-stage-media">
-            <img src="images/HeroBan.png" alt="Tomatoes &amp; Transistors Workshop" class="hero-stage-img">
+            <img src="images/HeroBan.png" alt="Tomatoes &amp; Transistors Workshop" class="hero-stage-img" fetchpriority="high">
           </div>
-        </div>
+        </section>
 
-        <article id="projects" class="bento-card theme-red flagship-project-card open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes &amp; Transistors case study">
+        <article id="projects" class="bento-card theme-red flagship-project-card card--hero open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes &amp; Transistors case study">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -326,7 +326,7 @@
           </div>
         </article>
 
-        <section id="grow-bench-card" class="bento-card theme-blue grow-bench-card" data-active-accent="blue" aria-label="Grow Bench Environment and Feed Telemetry">
+        <section id="grow-bench-card" class="bento-card theme-blue grow-bench-card card--interactive" data-active-accent="blue" aria-label="Grow Bench Environment and Feed Telemetry">
           <div class="bento-header header-split grow-bench-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
@@ -376,7 +376,7 @@
       <!-- RIGHT RAIL: Live Feed, GitHub Telemetry, Art Archive -->
       <aside class="rail-right">
 
-        <section id="growth" class="bento-card theme-amber live-feed-card open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
+        <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
@@ -393,7 +393,7 @@
           </div>
         </section>
 
-        <section id="github-card" class="bento-card theme-red github-compact-card open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
+        <section id="github-card" class="bento-card theme-red github-compact-card card--passive open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -411,7 +411,7 @@
           </div>
         </section>
 
-        <section id="archives" class="bento-card theme-amber open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+        <section id="archives" class="bento-card theme-amber card--passive open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
           <div class="bento-header header-split art-card-header">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -424,7 +424,7 @@
                 <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
               </div>
               <button type="button" class="hud-badge art-shuffle-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
-              <span class="hud-badge" id="card-art-counter">1 / 28</span>
+              <span class="hud-badge hud-badge--muted" id="card-art-counter">1 / 28</span>
             </div>
           </div>
           <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
@@ -467,7 +467,7 @@
       </div>
       <div class="modal-body profile-layout">
         <div class="profile-img-frame">
-          <img src="images/ABthumb.png" alt="Paul Keys" class="modal-img-full">
+          <img src="images/ABthumb.png" alt="Paul Keys" class="modal-img-full" loading="lazy">
         </div>
         <div class="modal-text">
           <h3 class="modal-bio-headline">Lifelong Tinkerer, Troubleshooter &amp; Systems Builder</h3>
@@ -504,7 +504,7 @@
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame modal-carousel-frame swipe-surface" id="modal-project-touch">
-          <img id="modal-project-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js">
+          <img id="modal-project-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js" loading="lazy">
         </div>
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous Screenshot">&#10094;</button>
@@ -540,8 +540,8 @@
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame modal-carousel-frame art-modal-stage swipe-surface" id="modal-art-touch">
-          <img id="modal-art-backdrop" src="images/art/limestone-peak1.jpg" alt="" aria-hidden="true" class="art-backdrop-img">
-          <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Limestone Peak 1" class="modal-art-foreground">
+          <img id="modal-art-backdrop" src="images/art/limestone-peak1.jpg" alt="" aria-hidden="true" class="art-backdrop-img" loading="lazy">
+          <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Limestone Peak 1" class="modal-art-foreground" loading="lazy">
         </div>
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-art-prev" aria-label="Previous Artwork">&#10094;</button>
