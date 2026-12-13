@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS — V18 CHALKBOARD SLATE + 3-COLOR WORKBENCH PALETTE
+   TOMATOES & TRANSISTORS — V19 CHALKBOARD SLATE + 3-COLOR WORKBENCH PALETTE
    ========================================================================== */
 :root {
   --bg-core: #0a0f0e;
@@ -57,7 +57,9 @@
   --term-border: rgba(23, 26, 33, 0.28);
 }
 
-/* Base & Animations */
+/* ==========================================================================
+   BASE, SCROLLBARS & ANIMATIONS
+   ========================================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -105,6 +107,7 @@ body {
 .net-action-btn:focus-visible,
 .net-copy-btn:focus-visible,
 .grow-metric-tile:focus-visible,
+.grow-agent-clear:focus-visible,
 .modal-nav-btn:focus-visible,
 .close-btn:focus-visible,
 .hud-link-badge:focus-visible,
@@ -151,7 +154,9 @@ body {
 .art-swipe-next { animation: artSlideNext 0.18s var(--ease-slide) both; }
 .art-swipe-prev { animation: artSlidePrev 0.18s var(--ease-slide) both; }
 
-/* Top Command Bar (Unified Left & Right Pills) */
+/* ==========================================================================
+   TOP COMMAND BAR
+   ========================================================================== */
 .hero-outer-wrapper {
   max-width: 1560px;
   margin: 0 auto;
@@ -267,7 +272,6 @@ body {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Placeholder cue until Resume PDF is wired up */
 .utility-resume-btn[aria-disabled="true"] {
   opacity: 0.52;
   cursor: not-allowed;
@@ -312,7 +316,9 @@ body {
   color: #ffffff;
 }
 
-/* 3-Column Asymmetric Console Grid */
+/* ==========================================================================
+   3-COLUMN ASYMMETRIC CONSOLE GRID & CARD SHELL
+   ========================================================================== */
 .dashboard-wrapper {
   max-width: 1560px;
   margin: 0 auto;
@@ -335,7 +341,6 @@ body {
   min-width: 0;
 }
 
-/* Unified Card Shell */
 .bento-card {
   position: relative;
   overflow: hidden;
@@ -365,7 +370,9 @@ body {
   z-index: 10;
 }
 
-/* Merged Identity Plaque + Compact Bio Strip */
+/* ==========================================================================
+   IDENTITY PLAQUE & BIO STRIP
+   ========================================================================== */
 .identity-plaque-card {
   padding: 14px;
   gap: 10px;
@@ -488,7 +495,25 @@ body {
   border-color: var(--accent-amber) !important;
 }
 
-/* Center Stage Hero Banner Card */
+@container (max-width: 280px) {
+  .identity-bio-strip {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .identity-bio-meta {
+    flex: 1 1 calc(100% - 56px);
+  }
+
+  .identity-bio-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   HERO STAGE BANNER
+   ========================================================================== */
 .hero-stage-card { padding: 14px 16px 16px; gap: 10px; }
 
 .hero-stage-media {
@@ -501,13 +526,13 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
-/* Mask bottom-right KlingAI corner watermark */
+/* Proportional mask for bottom-right corner watermark */
 .hero-stage-media::after {
   content: "";
   position: absolute;
   inset: auto 0 0 auto;
-  width: 195px;
-  height: 68px;
+  width: 24%;
+  height: 18%;
   background: radial-gradient(
     ellipse 100% 100% at 100% 100%,
     #0a0908 58%,
@@ -529,7 +554,9 @@ body {
   transition: transform 0.55s var(--ease-snappy);
 }
 
-/* Headers & Badges */
+/* ==========================================================================
+   SHARED HEADERS, BADGES & TYPOGRAPHY
+   ========================================================================== */
 .card-link { text-decoration: none; color: inherit; }
 .daily-content-link { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
 
@@ -611,7 +638,9 @@ body {
 .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Featured Project — Locked Image Flow */
+/* ==========================================================================
+   FEATURED PROJECT CARD
+   ========================================================================== */
 .flagship-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
 .flagship-title { font-size: 1.06rem; line-height: 1.28; margin-bottom: 0; }
 .tech-stack-pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -673,7 +702,9 @@ body {
 .preview-caption-label { font-size: 0.6rem; font-weight: 700; color: var(--accent-red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .preview-caption-count { font-size: 0.58rem; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
 
-/* Feeds & Art Archive — Strictly Locked Media & Captions */
+/* ==========================================================================
+   DAILY FEED & ART ARCHIVE
+   ========================================================================== */
 .feed-mode-pills {
   display: inline-flex;
   align-items: center;
@@ -813,7 +844,9 @@ body {
   flex-shrink: 0;
 }
 
-/* GitHub Telemetry */
+/* ==========================================================================
+   GITHUB TELEMETRY
+   ========================================================================== */
 .github-card-footer {
   padding-top: 8px;
   border-top: 1px solid var(--border-subtle);
@@ -866,7 +899,9 @@ body {
 .gh-legend-dot { width: 5px; height: 5px; border-radius: 50%; }
 .gh-branch-tag { color: var(--term-branch); font-weight: 700; }
 
-/* Live Feed CRT */
+/* ==========================================================================
+   LIVE FEED CRT
+   ========================================================================== */
 .card-media-wrap {
   position: relative;
   width: 100%;
@@ -921,7 +956,9 @@ body {
 }
 .crt-glitch-active video { animation: crtChannelGlitch 0.28s steps(3, end) forwards !important; }
 
-/* Audio Deck (Thumbnail + Stacked Title/Band + Classic YouTube Red Button) */
+/* ==========================================================================
+   AUDIO DECK (60x60 COVER + RESPONSIVE CONTROLS)
+   ========================================================================== */
 .yt-audio-card { padding: 14px 16px; gap: 10px; }
 .yt-audio-card .bento-header { color: var(--text-primary); }
 .audio-status-dot { background: var(--text-muted); }
@@ -932,17 +969,22 @@ body {
 .yt-audio-card.audio-playing .audio-status-dot { background: var(--accent-green); animation: statusPulse 2.8s ease-in-out infinite; }
 
 .yt-header-btn {
-  background: #ff0000 !important;
-  border-color: #ff0000 !important;
-  color: #ffffff !important;
+  height: 19px;
+  padding: 0 7px;
+  font-size: 0.53rem;
+  background: rgba(255, 0, 0, 0.15) !important;
+  border-color: rgba(255, 40, 40, 0.45) !important;
+  color: #ff8a80 !important;
   font-weight: 700;
   cursor: pointer;
 }
+
 .yt-header-btn:hover {
-  background: #ff2b2b !important;
-  border-color: #ff4d4d !important;
+  background: #cc0000 !important;
+  border-color: #ff3333 !important;
+  color: #ffffff !important;
   transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(255, 0, 0, 0.38);
+  box-shadow: 0 2px 8px rgba(204, 0, 0, 0.35);
 }
 
 .yt-audio-console {
@@ -951,40 +993,50 @@ body {
   border-radius: 8px;
   padding: 11px 12px;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.yt-now-playing {
-  display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 10px;
-  min-width: 0;
 }
 
 .yt-track-thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
+  width: 60px;
+  height: 60px;
+  border-radius: 7px;
   object-fit: cover;
   flex-shrink: 0;
   background: #070b0a;
   border: 1px solid var(--border-strong);
 }
 
+.yt-deck-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
 .yt-track-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .yt-track-title { font-family: var(--font-sans); font-size: 0.84rem; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
 .yt-track-artist { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; color: var(--accent-amber); line-height: 1.2; }
 
-.yt-transport-row { display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
-.yt-transport-controls { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.yt-transport-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
 
 .yt-ctrl-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 26px;
-  padding: 0 10px;
+  padding: 0 7px;
+  min-width: 0;
+  flex-shrink: 1;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   background: rgba(255, 255, 255, 0.05);
@@ -998,13 +1050,37 @@ body {
 }
 
 .yt-ctrl-btn:hover { background: rgba(255, 255, 255, 0.12); }
-.yt-play-btn { padding: 0 12px; border-color: rgba(34, 197, 94, 0.42); background: rgba(34, 197, 94, 0.14); color: #4ade80; }
+.yt-play-btn { flex: 1 1 auto; padding: 0 8px; border-color: rgba(34, 197, 94, 0.42); background: rgba(34, 197, 94, 0.14); color: #4ade80; }
 .yt-play-btn:hover,
 .yt-audio-card.audio-playing .yt-play-btn { background: var(--accent-green); border-color: var(--accent-green); color: #0a0908; }
 .yt-ctrl-btn.is-muted { color: var(--accent-red); border-color: rgba(224, 90, 71, 0.45); background: rgba(224, 90, 71, 0.12); }
 .yt-hidden-host { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; left: -9999px; }
 
-/* Net / IP Telemetry */
+@container (max-width: 290px) {
+  .yt-audio-console {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .yt-track-thumb {
+    width: 44px;
+    height: 44px;
+  }
+
+  .yt-deck-right {
+    gap: 8px;
+  }
+
+  .yt-ctrl-btn {
+    padding: 0 6px;
+    font-size: 0.54rem;
+  }
+}
+
+/* ==========================================================================
+   NET / IP TELEMETRY
+   ========================================================================== */
 .net-telemetry-card { padding: 14px 16px; gap: 10px; }
 .net-telemetry-box {
   background: var(--term-bg);
@@ -1044,12 +1120,32 @@ body {
 .net-copy-btn.is-copied { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.16); color: #4ade80; }
 
 .net-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-.net-stat-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 6px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle); }
+.net-stat-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+}
 .net-stat-label { font-family: var(--font-mono); font-size: 0.49rem; font-weight: 700; color: var(--term-muted); }
 .net-stat-val { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net-stat-cell .net-stat-val[id="net-isp-val"] {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
+  font-size: 0.6rem;
+}
 #net-status-badge.is-live { color: var(--accent-red); border-color: rgba(224, 90, 71, 0.45); background: rgba(224, 90, 71, 0.12); }
 
-/* Grow Bench */
+/* ==========================================================================
+   GROW BENCH & INTERACTIVE TELEMETRY DRAWER
+   ========================================================================== */
 .grow-bench-card { border-color: rgba(34, 197, 94, 0.30); }
 .grow-bench-badge { color: var(--accent-green); border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); }
 .grow-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -1088,7 +1184,77 @@ body {
 .grow-metric-value small { font-size: 0.58rem; font-weight: 600; }
 .grow-metric-sub { font-family: var(--font-mono); font-size: 0.54rem; color: var(--term-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Card Accent Rails, Consistent Headers & Accent Hover Glows */
+.grow-agent-response {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
+  border-left: 3px solid var(--accent-green);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.grow-agent-response[hidden] { display: none; }
+.grow-agent-response[data-tone="amber"] { border-left-color: var(--accent-amber); }
+.grow-agent-response[data-tone="red"] { border-left-color: var(--accent-red); }
+
+.grow-agent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.grow-agent-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-green);
+}
+
+.grow-agent-response[data-tone="amber"] .grow-agent-tag { color: var(--accent-amber); }
+.grow-agent-response[data-tone="red"] .grow-agent-tag { color: var(--accent-red); }
+
+.grow-agent-clear {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.grow-agent-clear:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-card-hover);
+  color: #ffffff;
+}
+
+.grow-agent-text {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.46;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   CARD ACCENT RAILS & HOVER STATES
+   ========================================================================== */
 .theme-red::before { background: linear-gradient(90deg, transparent 5%, var(--accent-red) 50%, transparent 95%); }
 .theme-red .bento-header { color: var(--accent-red); }
 .theme-red .dot, .modal-dot-red { background: var(--accent-red); }
@@ -1115,7 +1281,9 @@ body {
   .theme-amber:hover .hud-action-badge { color: #0a0908; border-color: var(--accent-amber); background: var(--accent-amber); }
 }
 
-/* Footer */
+/* ==========================================================================
+   FOOTER & MODALS
+   ========================================================================== */
 .status-bar-wrapper { max-width: 1560px; margin: 0 auto; padding: 6px 22px 36px; }
 .system-footer {
   background: rgba(23, 34, 32, 0.90);
@@ -1131,7 +1299,6 @@ body {
 .footer-meta { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
 .terminal-cursor { display: inline-block; width: 7px; height: 12px; margin-left: 5px; vertical-align: -2px; background: var(--accent-green); animation: cursorBlink 1.1s steps(2, start) infinite; }
 
-/* Modals */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -1199,7 +1366,6 @@ body {
 .close-btn:hover { background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; }
 .modal-body { padding: 24px; overflow-y: auto; max-height: 82dvh; }
 
-/* Modal Inner Layouts */
 .github-modal-body, .contact-modal-body { display: flex; flex-direction: column; gap: 16px; }
 .github-modal-summary { background: var(--term-bg); border: 1px solid var(--term-border); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .github-modal-repo-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -1283,7 +1449,6 @@ body {
 .media-frame img:not(.art-backdrop-img):not(.modal-art-foreground) { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2; }
 .media-frame .modal-art-foreground { position: relative; max-width: calc(100% - 20px); max-height: calc(100% - 20px); object-fit: contain; z-index: 2; }
 
-/* Art Archive Modal Anti-Flash Fade-In & Zero-Jump Caption Lock */
 .media-frame .modal-art-foreground,
 .art-modal-stage .art-backdrop-img { transition: opacity 0.22s ease; }
 .media-frame .modal-art-foreground.is-loading,
@@ -1375,6 +1540,7 @@ body {
 :root[data-theme="light"] .yt-audio-console,
 :root[data-theme="light"] .net-telemetry-box,
 :root[data-theme="light"] .grow-metric-tile,
+:root[data-theme="light"] .grow-agent-response,
 :root[data-theme="light"] .github-modal-summary,
 :root[data-theme="light"] .github-modal-commit-row,
 :root[data-theme="light"] .yt-track-title,
@@ -1387,11 +1553,22 @@ body {
   color: #f8fafc;
 }
 
+:root[data-theme="light"] .grow-agent-text { color: #cbd5e1; }
+:root[data-theme="light"] .grow-agent-tag { color: #4ade80; }
+:root[data-theme="light"] .grow-agent-response[data-tone="amber"] .grow-agent-tag { color: #fbbf24; }
+:root[data-theme="light"] .grow-agent-response[data-tone="red"] .grow-agent-tag { color: #f87171; }
+
 :root[data-theme="light"] .yt-ctrl-btn,
-:root[data-theme="light"] .net-copy-btn {
+:root[data-theme="light"] .net-copy-btn,
+:root[data-theme="light"] .grow-agent-clear {
   color: #f8fafc;
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="light"] .grow-agent-clear:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 :root[data-theme="light"] .yt-play-btn { color: #4ade80; background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.5); }
@@ -1432,7 +1609,7 @@ body {
   #daily-feed-card .header-controls-group,
   #archives .header-controls-group { flex-wrap: nowrap; gap: 4px; }
 
-  #daily-feed-card .rss-img-wrap { flex: 1 1 0px; height: 0; min-height: 155px; }
+  #daily-feed-card .rss-img-wrap { flex: 1 1 0px; height: 0; min-height: 195px; }
   #projects .flagship-preview-shell { flex: 1 1 0px; min-height: 0; }
   #projects .flagship-media-preview { flex: 1 1 0px; height: 0; min-height: 210px; }
   #archives .art-stage { flex: 1 1 0px; height: 0; min-height: 210px; }
@@ -1461,6 +1638,9 @@ body {
   #daily-feed-card .rss-img-wrap { flex: 0 0 185px; height: 185px; min-height: 185px; max-height: 185px; }
 
   #audio-deck-card { order: 9; }
+  #audio-deck-card .yt-track-thumb { width: 56px; height: 56px; }
+  #audio-deck-card .yt-ctrl-btn { padding: 0 6px; }
+  #audio-deck-card .yt-play-btn { padding: 0 7px; }
   #net-telemetry-card { order: 10; }
 }
 
@@ -1606,219 +1786,4 @@ body {
   .utility-contact-btn .utility-icon { display: none; }
   .utility-resume-btn, .utility-contact-btn { padding: 4px 5px; font-size: 0.5rem; }
   .theme-opt { padding: 3px 5px; font-size: 0.5rem; }
-}
-/* =========================================================
-   AUDIO DECK — 64x64 ALBUM COVER + EDGE-TO-EDGE CONTROLS
-   ========================================================= */
-.yt-audio-console {
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-}
-
-.yt-track-thumb {
-  width: 64px;
-  height: 64px;
-  border-radius: 7px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.yt-deck-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
-}
-
-.yt-transport-controls {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-  flex-wrap: nowrap;
-}
-
-.yt-ctrl-btn {
-  padding: 0 8px;
-}
-
-.yt-play-btn {
-  flex: 1;
-}
-.yt-header-btn {
-  height: 19px;
-  padding: 0 7px;
-  font-size: 0.53rem;
-  background: rgba(255, 0, 0, 0.15) !important;
-  border-color: rgba(255, 40, 40, 0.45) !important;
-  color: #ff8a80 !important;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.yt-header-btn:hover {
-  background: #cc0000 !important;
-  border-color: #ff3333 !important;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(204, 0, 0, 0.35);
-}
-/* =========================================================
-   AUDIO DECK — 64x64 ALBUM COVER + RESPONSIVE CONTROLS
-   ========================================================= */
-.yt-audio-console {
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-}
-
-.yt-track-thumb {
-  width: 60px;
-  height: 60px;
-  border-radius: 7px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.yt-deck-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 7px;
-  min-width: 0;
-  flex: 1;
-}
-
-.yt-transport-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  flex-wrap: nowrap;
-}
-
-.yt-ctrl-btn {
-  padding: 0 7px;
-  min-width: 0;
-  flex-shrink: 1;
-}
-
-.yt-play-btn {
-  flex: 1 1 auto;
-  padding: 0 8px;
-}
-
-/* Auto-adapt when the card itself is narrow (narrow sidebars / small phones) */
-@container (max-width: 290px) {
-  .yt-audio-console {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .yt-track-thumb {
-    width: 44px;
-    height: 44px;
-  }
-
-  .yt-deck-right {
-    gap: 8px;
-  }
-
-  .yt-ctrl-btn {
-    padding: 0 6px;
-    font-size: 0.54rem;
-  }
-}
-/* =========================================================
-   BIO STRIP — NARROW CONTAINER WRAP FIX
-   ========================================================= */
-@container (max-width: 280px) {
-  .identity-bio-strip {
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
-
-  .identity-bio-meta {
-    flex: 1 1 calc(100% - 56px);
-  }
-
-  .identity-bio-btn {
-    width: 100%;
-    justify-content: center;
-  }
-}
-/* Scale watermark mask proportionally on all screen sizes */
-.hero-stage-media::after {
-  width: 24%;
-  height: 18%;
-}
-/* =========================================================
-   AUDIO DECK — THUMBNAIL LEFT, TITLE/BAND & CONTROLS RIGHT
-   ========================================================= */
-@media (max-width: 1200px) and (min-width: 769px) {
-  #audio-deck-card .yt-audio-console {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-  }
-
-  #audio-deck-card .yt-track-thumb {
-    width: 56px;
-    height: 56px;
-    border-radius: 7px;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  #audio-deck-card .yt-deck-right {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  #audio-deck-card .yt-transport-controls {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    width: 100%;
-    flex-wrap: nowrap;
-  }
-
-  #audio-deck-card .yt-ctrl-btn {
-    padding: 0 6px;
-    min-width: 0;
-    flex-shrink: 1;
-  }
-
-  #audio-deck-card .yt-play-btn {
-    flex: 1 1 auto;
-    padding: 0 7px;
-  }
-}
-/* =========================================================
-   ISP READABILITY & TECH DECK RAIL BALANCE
-   ========================================================= */
-.net-stat-cell {
-  min-height: 44px;
-  justify-content: center;
-}
-
-.net-stat-cell .net-stat-val[id="net-isp-val"] {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-  line-height: 1.25;
-  font-size: 0.6rem;
-}
-
-@media (min-width: 1201px) {
-  #daily-feed-card .rss-img-wrap {
-    min-height: 195px;
-  }
 }

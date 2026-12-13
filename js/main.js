@@ -2096,18 +2096,22 @@ document.addEventListener('DOMContentLoaded', () => {
      ------------------------------------------------------------------------ */
   const GROW_BENCH_DATA = {
     vpd: {
+      tone: 'green',
       tag: 'VPD // 1.05 kPa (VEG TARGET: 0.8–1.15 kPa)',
-      brief: 'At 77°F (25°C) air / ~75°F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg—driving steady transpiration without stomatal stress.'
+      brief: 'At 77°F (25°C) air / ~75°F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg, driving steady transpiration without stomatal stress.'
     },
     ppfd: {
+      tone: 'amber',
       tag: 'PPFD / DLI // 650 µmol · 42.1 DLI (18/6 CYCLE)',
-      brief: '650 µmol/m²/s over an 18-hour photoperiod delivers 42.1 mol/m²/day DLI—ideal mid-to-late veg intensity before ramping toward 800+ µmol in bloom.'
+      brief: '650 µmol/m²/s over an 18-hour photoperiod delivers 42.1 mol/m²/day DLI, ideal mid-to-late veg intensity before ramping toward 800+ µmol in bloom.'
     },
     ec: {
+      tone: 'red',
       tag: 'NUTE EC // 1.6 mS/cm · 800 PPM (500 SCALE)',
       brief: '1.6 mS/cm (800 PPM on the 500 scale) supplies balanced veg nitrogen and calcium/magnesium. Watch runoff EC: if runoff climbs >0.3 above input, flush with plain pH-balanced water.'
     },
     ph: {
+      tone: 'green',
       tag: 'ROOT pH // 6.2 pH (SOIL RANGE: 6.0–6.5)',
       brief: '6.2 pH keeps nitrogen, phosphorus, calcium, and magnesium unlocked in peat/coco-amended soil blends. Let pH drift gently between 6.0 and 6.5 across waterings.'
     }
@@ -2124,6 +2128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (growAgentBox || !growBenchCard) return;
     growAgentBox = document.createElement('div');
     growAgentBox.className = 'grow-agent-response';
+    growAgentBox.setAttribute('aria-live', 'polite');
     growAgentBox.hidden = true;
     growAgentBox.innerHTML = `
       <div class="grow-agent-header">
@@ -2143,9 +2148,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const showGrowAgentAnswer = (tag, answer) => {
+  const showGrowAgentAnswer = (tag, answer, tone = 'green') => {
     ensureGrowAgentBox();
     if (!growAgentBox) return;
+    growAgentBox.dataset.tone = tone;
     if (growAgentTag) growAgentTag.textContent = tag;
     if (growAgentText) growAgentText.textContent = answer;
     growAgentBox.hidden = false;
@@ -2161,7 +2167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const entry = GROW_BENCH_DATA[tabKey];
     if (!entry) return;
     if (revealBrief) {
-      showGrowAgentAnswer(entry.tag, entry.brief);
+      showGrowAgentAnswer(entry.tag, entry.brief, entry.tone);
     }
   };
 
