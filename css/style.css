@@ -2516,3 +2516,46 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+/* ==========================================================================
+   V25 HOTFIX: MOBILE ABOUT MODAL STACKING, MODAL HEADER & YT IFRAME
+   ========================================================================== */
+iframe#yt-audio-host,
+.yt-hidden-host {
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+}
+
+@media (max-width: 768px) {
+  #about-me-modal .profile-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  #about-me-modal .profile-img-frame {
+    width: 220px;
+    height: 220px;
+    max-width: 220px;
+    aspect-ratio: auto;
+    flex: 0 0 auto;
+    margin: 0 auto;
+  }
+
+  #about-me-modal .modal-text {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .modal-header .header-title-group {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
