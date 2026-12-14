@@ -2567,3 +2567,37 @@ iframe#yt-audio-host,
     transition-duration: 0.01ms !important;
   }
 }
+@container (max-width: 310px) {
+  .yt-audio-console {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+
+  .yt-track-thumb {
+    grid-column: 1;
+    grid-row: 1;
+    width: 48px;
+    height: 48px;
+  }
+
+  .yt-deck-right {
+    display: contents;
+  }
+
+  .yt-track-meta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .yt-transport-controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .yt-ctrl-btn {
+    padding: 0 6px;
+    font-size: 0.54rem;
+  }
+}
