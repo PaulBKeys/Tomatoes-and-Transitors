@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V24 CHALKBOARD SLATE + UNIFIED PILL CONSOLE
+   TOMATOES & TRANSISTORS // V26 CHALKBOARD SLATE + UNIFIED PILL CONSOLE
    ========================================================================== */
 :root {
   --bg-core: #0a0f0e;
@@ -801,7 +801,18 @@ body {
   background: rgba(224, 90, 71, 0.15);
 }
 
-.yt-hidden-host { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; left: -9999px; }
+iframe#yt-audio-host,
+.yt-hidden-host {
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  overflow: hidden;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+}
 
 @container (max-width: 290px) {
   .yt-audio-console { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -1183,7 +1194,7 @@ body {
 .preview-caption-label { font-size: 0.6rem; font-weight: 700; color: var(--accent-red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .preview-caption-count { font-size: 0.58rem; font-weight: 700; color: var(--text-micro); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
-/* PATCH // GROW BENCH V24: Two-Column Console + Inset Pill Prompt Bar */
+/* PATCH // GROW BENCH: Two-Column Console + Inset Pill Prompt Bar */
 .grow-agent-card {
   display: flex;
   flex-direction: column;
@@ -1394,17 +1405,38 @@ body {
   transform: translateY(1px);
 }
 
+/* Compact / Mobile PATCH Layout: Readout Left, PATCH Right, Input Full-Width */
 @container (max-width: 470px) {
   .gb-console-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 88px;
     gap: 10px;
+    align-items: start;
+  }
+
+  .gb-console-right {
+    display: contents;
+  }
+
+  .grow-agent-screen {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 88px;
+    padding: 10px 12px;
   }
 
   .gb-avatar-frame {
-    width: 112px;
-    height: 112px;
-    min-height: 112px;
-    margin: 0 auto;
+    grid-column: 2;
+    grid-row: 1;
+    width: 88px;
+    height: 88px;
+    min-height: 88px;
+    margin: 0;
+    align-self: start;
+  }
+
+  .grow-agent-input-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 
@@ -2410,6 +2442,25 @@ body {
 
   .profile-layout, .contact-links-grid { grid-template-columns: 1fr; }
   .profile-img-frame { max-width: 240px; width: 100%; aspect-ratio: 1 / 1; margin: 0 auto; }
+
+  #about-me-modal .profile-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  #about-me-modal .profile-img-frame {
+    width: 220px;
+    height: 220px;
+    max-width: 220px;
+    aspect-ratio: auto;
+    flex: 0 0 auto;
+    margin: 0 auto;
+  }
+
+  #about-me-modal .modal-text { width: 100%; }
+
   .contact-email-box { flex-direction: column; align-items: stretch; }
   .contact-email-actions { width: 100%; }
   .contact-copy-btn, .contact-mail-btn { flex: 1; }
@@ -2451,7 +2502,7 @@ body {
   .modal-overlay { padding: 8px; }
   .hud-modal { width: 100%; max-width: 100%; max-height: 94dvh; }
   .modal-header { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
-  .modal-header .header-title-group { flex: 1 1 100%; }
+  .modal-header .header-title-group { flex: 1 1 auto; min-width: 0; }
   .modal-header .title { font-size: 0.72rem; }
   .modal-header-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
   .modal-body { padding: 12px; }
@@ -2514,48 +2565,5 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-/* ==========================================================================
-   V25 HOTFIX: MOBILE ABOUT MODAL STACKING, MODAL HEADER & YT IFRAME
-   ========================================================================== */
-iframe#yt-audio-host,
-.yt-hidden-host {
-  position: fixed !important;
-  width: 1px !important;
-  height: 1px !important;
-  left: -9999px !important;
-  top: -9999px !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  border: 0 !important;
-}
-
-@media (max-width: 768px) {
-  #about-me-modal .profile-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-  }
-
-  #about-me-modal .profile-img-frame {
-    width: 220px;
-    height: 220px;
-    max-width: 220px;
-    aspect-ratio: auto;
-    flex: 0 0 auto;
-    margin: 0 auto;
-  }
-
-  #about-me-modal .modal-text {
-    width: 100%;
-  }
-}
-
-@media (max-width: 600px) {
-  .modal-header .header-title-group {
-    flex: 1 1 auto;
-    min-width: 0;
   }
 }
