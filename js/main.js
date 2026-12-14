@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V24 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -37,53 +37,71 @@ const SITE_CONFIG = {
     repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
     apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
     commitLimit: 10,
-    defaultLangSplit: { html: 21, css: 38, js: 41 },
+    defaultLangSplit: { html: 20, css: 39, js: 41 },
     fallbackCommits: [
       {
-        dateStr: '[2026-12-12]',
-        hash: 'bf04581',
-        msg: 'UI_Polish_V19: Grow Bench telemetry drawer, blue VPD & dynamic card accents',
+        dateStr: '[2026-12-13]',
+        hash: 'd419158',
+        msg: 'UI_Polish_V23: Wire PATCH interactive Q&A quips, history stepper & clear controls',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-11]',
-        hash: '7de07c2',
-        msg: 'UI_Polish_V18: Audio deck 60x60 layout, top-bar & ISP polish',
+        dateStr: '[2026-12-13]',
+        hash: '5a1a107',
+        msg: 'UI_Polish_V22: PATCH Grow Bench Q&A console, green/amber/red theme & CSS/JS cleanup',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-11]',
-        hash: '5beff7a',
-        msg: 'UI_Polish_V17: Deep Slate theme, 3-color palette, Art MIX mode & zero-jump modal',
+        dateStr: '[2026-12-13]',
+        hash: 'e29ca15',
+        msg: 'UI_Polish_V21: Mobile nav centering, Grow Bench height lock & light-mode hover polish',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       }
     ]
   },
 
-  growBench: {
-    vpd: {
-      tone: 'blue',
-      tag: 'VPD // 1.05 KPA (VEG TARGET: 0.8-1.15 KPA)',
-      brief: 'At 77°F (25°C) air / ~75°F leaf temp and 60% RH, canopy VPD sits right in the 1.05 kPa sweet spot for Day 20 veg, driving steady transpiration without stomatal stress.'
-    },
-    ppfd: {
-      tone: 'amber',
-      tag: 'PPFD / DLI // 650 µMOL · 42.1 DLI (18/6 CYCLE)',
-      brief: '650 µmol/m²/s over an 18-hour photoperiod delivers 42.1 mol/m²/day DLI, ideal mid-to-late veg intensity before ramping toward 800+ µmol in bloom.'
-    },
-    ec: {
-      tone: 'red',
-      tag: 'NUTE EC // 1.6 MS/CM · 800 PPM (500 SCALE)',
-      brief: '1.6 mS/cm (800 PPM on the 500 scale) supplies balanced veg nitrogen and calcium/magnesium. Watch runoff EC: if runoff climbs >0.3 above input, flush with plain pH-balanced water.'
-    },
-    ph: {
-      tone: 'green',
-      tag: 'ROOT pH // 6.2 pH (SOIL RANGE: 6.0-6.5)',
-      brief: '6.2 pH keeps nitrogen, phosphorus, calcium, and magnesium unlocked in peat/coco-amended soil blends. Let pH drift gently between 6.0 and 6.5 across waterings.'
-    }
+  patch: {
+    openers: [
+      {
+        prompt: '> PATCH // BENCH WARM',
+        html: '<p>Bench is warm, sensors nominal. Drop a temp/RH reading or ask a grow question.</p>'
+      },
+      {
+        prompt: '> PATCH // STANDING BY',
+        html: '<p>Standing by. Ask me about VPD, pH, EC, or why your leaves look like they&rsquo;ve seen a ghost.</p>'
+      },
+      {
+        prompt: '> PATCH // READY FOR INPUT',
+        html: '<p>Tubes are glowing and the coffee&rsquo;s hot. Toss a grow question in the box and let&rsquo;s see what happens.</p>'
+      },
+      {
+        prompt: '> PATCH // CANOPY WATCH',
+        html: '<p>Ask me about lighting, airflow, or soil. Worst case, you get a solid workshop quip out of the deal.</p>'
+      },
+      {
+        prompt: '> PATCH // ONLINE',
+        html: '<p>Still waiting on Paul to finish soldering my full math board&mdash;fire away with a question while the iron heats up.</p>'
+      },
+      {
+        prompt: '> PATCH // BENCH CHECK',
+        html: '<p>No corporate fluff, just gauges and guesswork until V25. Hit me with a tent question.</p>'
+      }
+    ],
+    replies: [
+      "<strong>DIAGNOSTIC:</strong> My brass sensors are still warming up, so for now my official advice is: check the leaves, trust your gut, and don't overwater.",
+      "<strong>CALIBRATING:</strong> I tried to calculate the VPD on that, carried the two, and accidentally summoned a spider mite. Give me a couple days to finish wiring my math circuits.",
+      "<strong>PATCH STATUS:</strong> Paul hasn't soldered my pH table in yet. Until then, aim somewhere between battery acid and baking soda.",
+      "<strong>BENCH LOG:</strong> Running on 1970s vacuum tubes and black coffee fumes right now. Ask me again after my next firmware flash.",
+      "<strong>CANOPY SCAN:</strong> Looks green from inside this hatch. Could be thriving, could be plastic. My spectrometer is still in the mail.",
+      "<strong>NUTRIENT CHECK:</strong> Have you tried turning the exhaust fan off and back on again? Works 60% of the time, every time.",
+      "<strong>SOLENOID ALERT:</strong> That sounds like a classic case of 'two more weeks.' Please hold while I pretend to crunch numbers.",
+      "<strong>MEMORY BUFFER:</strong> I'm currently only programmed to smile through this tiny metal window and look busy when recruiters visit.",
+      "<strong>TELEMETRY ERROR:</strong> My lookup table is currently just a sticky note that says <em>'6.6 pH for potassium, don't burn the tips.'</em> Actual brain arriving soon.",
+      "<strong>WORKSHOP NOTE:</strong> If it's drooping, it wants water. If it's drooping differently, it had too much water. You're welcome."
+    ]
   },
 
   projects: [
@@ -277,6 +295,12 @@ document.addEventListener('DOMContentLoaded', () => {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+
+  const htmlToPlainText = (html = '') => {
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    return (temp.textContent || temp.innerText || '').replace(/\s+/g, ' ').trim();
+  };
 
   const bindCardKeyboard = (cardEl) => {
     if (!cardEl) return;
@@ -1273,9 +1297,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ------------------------------------------------------------------------ */
   const stripHtmlToText = (html) => {
     if (!html) return '';
-    const temp = document.createElement('div');
-    temp.innerHTML = html;
-    let text = (temp.textContent || temp.innerText || '').replace(/\s+/g, ' ').trim();
+    let text = htmlToPlainText(html);
 
     text = text
       .replace(/\s*The post\s+.+?\s+(?:appeared first|first appeared)\s+on\s+[^.]+\.?/gi, '')
@@ -1837,7 +1859,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (ytTrackThumb.getAttribute('src') !== thumbUrl) {
             ytTrackThumb.onerror = () => {
               ytTrackThumb.onerror = null;
-              ytTrackThumb.src = 'images/banner.png';
+              ytTrackThumb.src = 'images/HeroBan.png';
             };
             ytTrackThumb.src = thumbUrl;
             ytTrackThumb.alt = vData.title ? `${vData.title} cover art` : 'Track cover';
@@ -2109,7 +2131,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const makeNonce = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
     try {
-      // Warm up DNS/TLS, then take 2 lightweight edge RTT pings
       await fetch(`${baseUrl}?bytes=0&nc=${makeNonce()}`, {
         cache: 'no-store',
         signal: controller.signal
@@ -2126,7 +2147,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const pingMs = Math.max(1, Math.round(Math.min(...pings)));
 
-      // 1 MB probe to size the burst for fiber vs slower links
       netLinkVal.textContent = `Testing DL • ${pingMs}ms`;
       const probeStart = performance.now();
       const probeRes = await fetch(`${baseUrl}?bytes=1000000&nc=${makeNonce()}`, {
@@ -2138,7 +2158,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const probeSec = Math.max((performance.now() - probeStart) / 1000, 0.001);
       const probeMbps = ((probeBuf.byteLength * 8) / probeSec) / 1_000_000;
 
-      // Parallel download burst to saturate broadband/fiber pipes
       const streams = probeMbps >= 80 ? 4 : 2;
       const chunkBytes = probeMbps >= 80 ? 5_000_000 : 2_000_000;
 
@@ -2249,10 +2268,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-
   /* ------------------------------------------------------------------------
-     14. Mobile Back-to-Top Button
+     13. Mobile Back-to-Top Button
      ------------------------------------------------------------------------ */
   if (backToTopBtn) {
     window.addEventListener('scroll', syncBackToTop, { passive: true });
@@ -2262,9 +2279,9 @@ document.addEventListener('DOMContentLoaded', () => {
     syncBackToTop();
   }
 
-  /* -------------------------------------------------------------------------
-     15. PATCH // GROW BENCH (Temporary Goofy Mode)
-     ------------------------------------------------------------------------- */
+  /* ------------------------------------------------------------------------
+     14. PATCH // GROW BENCH & SESSION LOG MODAL
+     ------------------------------------------------------------------------ */
   const growAgentForm = document.getElementById('grow-agent-form');
   const growAgentInput = document.getElementById('grow-agent-input');
   const gbPromptEcho = document.getElementById('gb-prompt-echo');
@@ -2274,28 +2291,81 @@ document.addEventListener('DOMContentLoaded', () => {
   const gbHistCounter = document.getElementById('gb-hist-counter');
   const gbClearBtn = document.getElementById('gb-clear-btn');
 
-  if (growAgentForm && growAgentInput && gbPromptEcho && gbResponseBody) {
-    const patchGoofyReplies = [
-      "<strong>DIAGNOSTIC:</strong> My brass sensors are still warming up, so for now my official advice is: check the leaves, trust your gut, and don't overwater.",
-      "<strong>CALIBRATING:</strong> I tried to calculate the VPD on that, carried the two, and accidentally summoned a spider mite. Give me a couple days to finish wiring my math circuits.",
-      "<strong>PATCH STATUS:</strong> Paul hasn't soldered my pH table in yet. Until then, aim somewhere between battery acid and baking soda.",
-      "<strong>BENCH LOG:</strong> Running on 1970s vacuum tubes and black coffee fumes right now. Ask me again after my next firmware flash.",
-      "<strong>CANOPY SCAN:</strong> Looks green from inside this hatch. Could be thriving, could be plastic. My spectrometer is still in the mail.",
-      "<strong>NUTRIENT CHECK:</strong> Have you tried turning the exhaust fan off and back on again? Works 60% of the time, every time.",
-      "<strong>SOLENOID ALERT:</strong> That sounds like a classic case of 'two more weeks.' Please hold while I pretend to crunch numbers.",
-      "<strong>MEMORY BUFFER:</strong> I'm currently only programmed to smile through this tiny metal window and look busy when recruiters visit.",
-      "<strong>TELEMETRY ERROR:</strong> My lookup table is currently just a sticky note that says <em>'6.6 pH for potassium, don't burn the tips.'</em> Actual brain arriving soon.",
-      "<strong>WORKSHOP NOTE:</strong> If it's drooping, it wants water. If it's drooping differently, it had too much water. You're welcome."
-    ];
+  const growLogModal = document.getElementById('grow-log-modal');
+  const gbModalLogList = document.getElementById('gb-modal-log-list');
+  const gbLogCount = document.getElementById('gb-log-count');
+  const gbLogCopyBtn = document.getElementById('gb-log-copy-btn');
+  const gbLogExportBtn = document.getElementById('gb-log-export-btn');
 
-    const defaultEntry = {
-      prompt: '> 77°F 60% RH — check canopy VPD',
-      html: '<p><strong>CANOPY VPD: 1.05 kPa</strong> (Veg Target: 0.8&ndash;1.15 kPa). With LED lighting (~2&deg;F leaf offset) at 77&deg;F air / 60% RH, transpiration is dialed in. No humidifier or exhaust adjustment needed.</p>'
+  if (growAgentForm && growAgentInput && gbPromptEcho && gbResponseBody) {
+    const patchOpeners = SITE_CONFIG.patch.openers;
+    const patchReplies = SITE_CONFIG.patch.replies;
+
+    let lastOpenerIdx = -1;
+    let lastReplyIdx = -1;
+    let logCopyResetTimer = null;
+
+    const pickRandomOpener = () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * patchOpeners.length);
+      } while (idx === lastOpenerIdx && patchOpeners.length > 1);
+      lastOpenerIdx = idx;
+      return {
+        isOpener: true,
+        prompt: patchOpeners[idx].prompt,
+        html: patchOpeners[idx].html,
+        time: null
+      };
     };
 
-    let patchHistory = [defaultEntry];
+    let patchHistory = [pickRandomOpener()];
     let patchIndex = 0;
-    let lastReplyIdx = -1;
+
+    const getLoggedEntries = () => patchHistory.filter(entry => !entry.isOpener);
+
+    const buildPlainTextLog = (entries) => {
+      const today = new Date().toISOString().slice(0, 10);
+      const header = `PATCH // GROW BENCH SESSION LOG (${today})\n${'='.repeat(48)}`;
+      const body = entries.map((entry, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const answerText = htmlToPlainText(entry.html);
+        return `[${num}] ${entry.time}\nQ: ${entry.question}\nA: ${answerText}`;
+      }).join('\n\n');
+      return `${header}\n\n${body}\n`;
+    };
+
+    const renderPatchLogModal = () => {
+      const entries = getLoggedEntries();
+      const count = entries.length;
+
+      if (gbLogCount) {
+        gbLogCount.textContent = count === 1 ? '1 ENTRY' : `${count} ENTRIES`;
+      }
+      if (gbLogCopyBtn) gbLogCopyBtn.disabled = count === 0;
+      if (gbLogExportBtn) gbLogExportBtn.disabled = count === 0;
+
+      if (!gbModalLogList) return;
+
+      if (count === 0) {
+        gbModalLogList.innerHTML = '<div class="gb-log-empty">No questions logged this session yet. Ask PATCH something on the Grow Bench to start recording.</div>';
+        return;
+      }
+
+      gbModalLogList.innerHTML = entries.map((entry, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        return `
+          <article class="gb-log-entry">
+            <div class="gb-log-meta">
+              <span class="gb-log-index">ENTRY #${num}</span>
+              <span class="gb-log-time">${escapeHtml(entry.time)}</span>
+            </div>
+            <div class="gb-log-prompt">&gt; ${escapeHtml(entry.question)}</div>
+            <div class="gb-log-answer">${entry.html}</div>
+          </article>
+        `;
+      }).join('');
+    };
 
     const renderPatchEntry = () => {
       const current = patchHistory[patchIndex];
@@ -2306,6 +2376,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (gbHistPrev) gbHistPrev.disabled = patchIndex === 0;
       if (gbHistNext) gbHistNext.disabled = patchIndex === patchHistory.length - 1;
+      renderPatchLogModal();
     };
 
     growAgentForm.addEventListener('submit', (e) => {
@@ -2315,13 +2386,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let idx;
       do {
-        idx = Math.floor(Math.random() * patchGoofyReplies.length);
-      } while (idx === lastReplyIdx && patchGoofyReplies.length > 1);
+        idx = Math.floor(Math.random() * patchReplies.length);
+      } while (idx === lastReplyIdx && patchReplies.length > 1);
       lastReplyIdx = idx;
 
+      const timestamp = new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+
       patchHistory.push({
+        isOpener: false,
+        question,
         prompt: `> ${question}`,
-        html: `<p>${patchGoofyReplies[idx]}</p>`
+        html: `<p>${patchReplies[idx]}</p>`,
+        time: timestamp
       });
       patchIndex = patchHistory.length - 1;
       growAgentInput.value = '';
@@ -2348,10 +2428,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (gbClearBtn) {
       gbClearBtn.addEventListener('click', () => {
-        patchHistory = [defaultEntry];
+        patchHistory = [pickRandomOpener()];
         patchIndex = 0;
         growAgentInput.value = '';
         renderPatchEntry();
+      });
+    }
+
+    document.querySelectorAll('.open-grow-log-modal').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        renderPatchLogModal();
+        openModal(growLogModal);
+      });
+    });
+    bindModalCloseEvents(growLogModal);
+
+    if (gbLogCopyBtn) {
+      gbLogCopyBtn.addEventListener('click', async () => {
+        const entries = getLoggedEntries();
+        if (entries.length === 0) return;
+        try {
+          await copyTextToClipboard(buildPlainTextLog(entries));
+          gbLogCopyBtn.textContent = 'COPIED \u2713';
+          gbLogCopyBtn.classList.add('is-copied');
+        } catch (err) {
+          gbLogCopyBtn.textContent = 'COPY FAILED';
+        }
+        if (logCopyResetTimer) clearTimeout(logCopyResetTimer);
+        logCopyResetTimer = setTimeout(() => {
+          gbLogCopyBtn.textContent = 'COPY LOG';
+          gbLogCopyBtn.classList.remove('is-copied');
+        }, 2000);
+      });
+    }
+
+    if (gbLogExportBtn) {
+      gbLogExportBtn.addEventListener('click', () => {
+        const entries = getLoggedEntries();
+        if (entries.length === 0) return;
+        const text = buildPlainTextLog(entries);
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `patch-session-log-${new Date().toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
       });
     }
 

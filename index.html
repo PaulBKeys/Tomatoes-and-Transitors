@@ -73,7 +73,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -94,7 +94,6 @@
             </svg>
             <span>ABOUT</span>
           </button>
-          <span class="nav-tool-divider" aria-hidden="true"></span>
           <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="nav-tool-btn nav-linkedin-btn" title="Connect on LinkedIn" aria-label="LinkedIn Profile">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -109,17 +108,6 @@
       <span class="command-trace" aria-hidden="true"></span>
 
       <div class="hero-utility-pill">
-        <a role="link" aria-disabled="true" id="resume-trigger-btn" class="utility-resume-btn" title="Resume PDF coming soon" aria-label="Resume PDF coming soon">
-          <svg class="utility-icon utility-resume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-            <line x1="10" y1="9" x2="8" y2="9"></line>
-          </svg>
-          <span>RESUME</span>
-        </a>
-        <span class="utility-pill-divider" aria-hidden="true"></span>
         <button type="button" id="contact-trigger-btn" class="utility-contact-btn open-contact-modal" title="Get in touch with Paul Keys" aria-label="Get in touch">
           <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -127,7 +115,6 @@
           </svg>
           <span>GET IN TOUCH</span>
         </button>
-        <span class="utility-pill-divider" aria-hidden="true"></span>
         <button type="button" id="theme-toggle-btn" class="theme-pill-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
           <span class="theme-opt theme-opt-dark active">DARK</span>
           <span class="theme-opt theme-opt-light">LIGHT</span>
@@ -272,7 +259,7 @@
 
       </aside>
 
-      <!-- CENTER STAGE: Hero Banner, Featured Project, Grow Bench Agent -->
+      <!-- CENTER STAGE: Hero Banner, Featured Project, PATCH Grow Bench -->
       <section class="stage-center" aria-label="Workbench Highlights">
 
         <section class="bento-card theme-red hero-stage-card card--hero" aria-label="Workbench Showcase">
@@ -334,33 +321,35 @@
             </div>
             <div class="header-controls-group">
               <div class="grow-history-stepper" role="group" aria-label="Response History">
-                <button type="button" id="gb-hist-prev" class="grow-step-btn" title="Previous answer" aria-label="Previous answer">&#9664;</button>
-                <span id="gb-hist-counter" class="gb-hist-counter">1 / 3</span>
-                <button type="button" id="gb-hist-next" class="grow-step-btn" title="Next answer" aria-label="Next answer">&#9654;</button>
+                <button type="button" id="gb-hist-prev" class="grow-step-btn" title="Previous answer" aria-label="Previous answer" disabled>&#9664;</button>
+                <span id="gb-hist-counter" class="gb-hist-counter">1 / 1</span>
+                <button type="button" id="gb-hist-next" class="grow-step-btn" title="Next answer" aria-label="Next answer" disabled>&#9654;</button>
               </div>
               <button type="button" id="gb-clear-btn" class="hud-badge gb-clear-btn" title="Reset to welcome screen">CLR</button>
               <button type="button" id="gb-log-btn" class="hud-badge hud-action-badge open-grow-log-modal" title="View full session log">LOG &#8599;</button>
             </div>
           </div>
 
-          <!-- Single Response Screen with PATCH -->
-          <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
+          <!-- Two-Column Console: Full-Height PATCH (Left) + Readout & Inset Prompt Bar (Right) -->
+          <div class="gb-console-layout">
             <div class="gb-avatar-frame">
               <img src="images/patch.png" alt="PATCH Grow Bench Assistant" class="gb-avatar-img">
             </div>
-            <div class="gb-screen-content">
-              <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; 77&deg;F 60% RH &mdash; check canopy VPD</div>
-              <div class="gb-response-body" id="gb-response-body">
-                <p><strong>CANOPY VPD: 1.05 kPa</strong> (Veg Target: 0.8&ndash;1.15 kPa). With LED lighting (~2&deg;F leaf offset) at 77&deg;F air / 60% RH, transpiration is dialed in. No humidifier or exhaust adjustment needed.</p>
+
+            <div class="gb-console-right">
+              <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
+                <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; PATCH // BENCH READY</div>
+                <div class="gb-response-body" id="gb-response-body">
+                  <p>Bench is warm, sensors nominal. Drop a temp/RH reading or ask a grow question.</p>
+                </div>
               </div>
+
+              <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
+                <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH a grow question (VPD, pH, EC, lighting)..." aria-label="Ask PATCH Grow Bench Assistant">
+                <button type="submit" id="grow-agent-send" class="gb-send-btn">ASK &#8629;</button>
+              </form>
             </div>
           </div>
-
-          <!-- Bottom Prompt Bar -->
-          <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
-            <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH a grow question (VPD, pH, EC, lighting)..." aria-label="Ask PATCH Grow Bench Assistant">
-            <button type="submit" id="grow-agent-send" class="gb-send-btn">ASK &#8629;</button>
-          </form>
         </section>
 
       </section>
@@ -473,7 +462,6 @@
             <span class="modal-skill-pill">Retro Computing &amp; 3D Art</span>
           </div>
           <div class="modal-links-row">
-            <a href="files/Paul_Keys_Resume.pdf" target="_blank" rel="noopener noreferrer" class="modal-action-link">Resume (PDF) &rarr;</a>
             <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer" class="modal-action-link">GitHub Profile &rarr;</a>
             <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="modal-action-link modal-linkedin-link">LinkedIn Profile &rarr;</a>
           </div>
@@ -658,17 +646,22 @@
   </div>
 
   <div id="grow-log-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="grow-log-modal-title">
-    <div class="hud-modal wide-modal theme-gray-modal modal-accent-green">
+    <div class="hud-modal wide-modal grow-log-modal theme-gray-modal modal-accent-green">
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-green pulse-dot"></span>
-          <span class="title modal-title-green" id="grow-log-modal-title">// GROW BENCH // SESSION LOG</span>
+          <span class="title modal-title-green" id="grow-log-modal-title">// PATCH // SESSION LOG</span>
         </div>
-        <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+        <div class="modal-header-controls">
+          <span class="hud-badge hud-badge--muted" id="gb-log-count">0 ENTRIES</span>
+          <button type="button" id="gb-log-copy-btn" class="hud-badge gb-log-action-btn" title="Copy session log to clipboard" disabled>COPY LOG</button>
+          <button type="button" id="gb-log-export-btn" class="hud-badge gb-log-action-btn" title="Download session log as .txt" disabled>EXPORT .TXT</button>
+          <button type="button" class="close-btn" aria-label="Close Modal">&times;</button>
+        </div>
       </div>
-      <div class="modal-body">
-        <div id="gb-modal-log-list" class="github-modal-list" aria-live="polite">
-          No session history yet. Ask a question in the Grow Bench Agent to start logging.
+      <div class="modal-body grow-log-modal-body">
+        <div id="gb-modal-log-list" class="grow-log-list" aria-live="polite">
+          <div class="gb-log-empty">No questions logged this session yet. Ask PATCH something on the Grow Bench to start recording.</div>
         </div>
       </div>
     </div>
@@ -678,6 +671,6 @@
     &uarr; TOP
   </button>
 
-  <script src="js/main.js?v=20"></script>
+  <script src="js/main.js?v=24"></script>
 </body>
 </html>
