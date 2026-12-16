@@ -73,7 +73,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=36">
+  <link rel="stylesheet" href="css/style.css?v=37">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -168,7 +168,7 @@
           </div>
         </header>
 
-        <section id="grow-bench-card" class="bento-card theme-green grow-bench-card grow-agent-card grow-bench-rail card--interactive" aria-label="PATCH Grow Bench Assistant">
+        <section id="grow-bench-card" class="bento-card theme-green grow-bench-card grow-agent-card card--interactive" aria-label="PATCH Grow Bench Assistant">
           <div class="bento-header header-split grow-bench-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
@@ -268,7 +268,7 @@
             </div>
           </div>
 
-          <!-- Horizontal Compact Layout: Thumbnail (Left) + Copy & Pills (Right) -->
+          <!-- Horizontal Compact Layout: Thumbnail (Left) + Framed Copy & Pills (Right) -->
           <div class="flagship-body flagship-horizontal">
             <div id="flagship-preview-touch" class="flagship-preview-shell swipe-surface">
               <div class="flagship-media-preview">
@@ -282,7 +282,7 @@
 
             <div class="flagship-copy">
               <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
-              <p class="bento-desc clamp-2">
+              <p class="bento-desc clamp-3">
                 Zero-framework bento dashboard in HTML, CSS Grid, and vanilla JS with live GitHub telemetry, daily RSS feeds, and a 28-piece art archive.
               </p>
 
@@ -383,14 +383,14 @@
 
       </section>
 
-      <!-- RIGHT RAIL: Live Feed, Audio Deck, Art Archive -->
+      <!-- RIGHT RAIL: Ambient Feed, Audio Deck, Art Archive -->
       <aside class="rail-right">
 
-        <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Live Feed full view">
+        <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Ambient Feed full view">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
-              <span>LIVE FEED</span>
+              <span>AMBIENT FEED</span>
               <span id="garden-feed-num" class="feed-cam-num">01</span>
             </div>
             <div class="header-controls-group">
@@ -403,7 +403,7 @@
           </div>
         </section>
 
-        <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card yt-audio-compact card--interactive" aria-label="YouTube Audio Deck">
+        <section id="audio-deck-card" class="bento-card theme-gray yt-audio-card card--interactive" aria-label="YouTube Audio Deck">
           <div class="bento-header header-split">
             <div class="header-title-group">
               <span class="dot audio-status-dot"></span>
@@ -555,7 +555,7 @@
           </div>
           <div class="modal-links-row">
             <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer" class="modal-action-link">GitHub Profile &rarr;</a>
-            <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="modal-action-link modal-linkedin-link">LinkedIn Profile &rarr;</a>
+            <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="modal-action-link">LinkedIn Profile &rarr;</a>
           </div>
         </div>
       </div>
@@ -575,7 +575,7 @@
         </div>
       </div>
       <div class="modal-body project-layout">
-        <div class="media-frame modal-carousel-frame swipe-surface" id="modal-project-touch">
+        <div class="media-frame swipe-surface" id="modal-project-touch">
           <img id="modal-project-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js" loading="lazy">
         </div>
         <div class="modal-text modal-caption-block">
@@ -611,7 +611,7 @@
         </div>
       </div>
       <div class="modal-body project-layout">
-        <div class="media-frame modal-carousel-frame art-modal-stage swipe-surface" id="modal-art-touch">
+        <div class="media-frame art-modal-stage swipe-surface" id="modal-art-touch">
           <img id="modal-art-backdrop" src="images/art/limestone-peak1.jpg" alt="" aria-hidden="true" class="art-backdrop-img" loading="lazy">
           <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Limestone Peak 1" class="modal-art-foreground" loading="lazy">
         </div>
@@ -633,7 +633,7 @@
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-amber pulse-dot"></span>
-          <span class="title modal-title-amber" id="modal-garden-title">// LIVE FEED TELEMETRY // NODE 01</span>
+          <span class="title modal-title-amber" id="modal-garden-title">// AMBIENT FEED SIM // NODE 01</span>
         </div>
         <div class="modal-header-controls">
           <span class="hud-badge hud-time" id="modal-garden-clock">00:00:00</span>
@@ -641,7 +641,7 @@
         </div>
       </div>
       <div class="modal-body project-layout">
-        <div class="media-frame modal-carousel-frame crt-viewport live-feed-stage swipe-surface" id="modal-garden-stage">
+        <div class="media-frame crt-viewport live-feed-stage swipe-surface" id="modal-garden-stage">
           <video id="modal-feed-video" class="live-feed-video" src="images/growroom_2.mp4" muted loop playsinline preload="none"></video>
         </div>
         <div class="modal-text modal-caption-block">
@@ -657,7 +657,7 @@
   </div>
 
   <div id="github-repo-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="github-modal-title">
-    <div class="hud-modal wide-modal github-modal theme-gray-modal modal-accent-red">
+    <div class="hud-modal github-modal theme-gray-modal modal-accent-red">
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-red"></span>
@@ -677,10 +677,10 @@
             </div>
             <div class="github-modal-meta-badges">
               <span id="github-modal-count" class="hud-badge">10 COMMITS</span>
-              <span class="gh-branch-tag github-modal-branch">MAIN &#10003;</span>
+              <span class="gh-branch-tag">MAIN &#10003;</span>
             </div>
           </div>
-          <div class="gh-telemetry-wrap github-modal-telemetry">
+          <div class="gh-telemetry-wrap">
             <div class="gh-lang-bar" id="github-modal-lang-bar" title="Repository Code Composition"></div>
             <div class="gh-lang-legend" id="github-modal-lang-legend"></div>
           </div>
@@ -691,8 +691,8 @@
         </div>
 
         <div class="github-modal-footer">
-          <a id="github-modal-repo-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="modal-action-link github-modal-action">Open Full Repository &rarr;</a>
-          <a id="github-modal-commits-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors/commits/main" target="_blank" rel="noopener noreferrer" class="modal-action-link github-modal-action">View Full Commit History &rarr;</a>
+          <a id="github-modal-repo-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="modal-action-link">Open Full Repository &rarr;</a>
+          <a id="github-modal-commits-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors/commits/main" target="_blank" rel="noopener noreferrer" class="modal-action-link">View Full Commit History &rarr;</a>
         </div>
       </div>
     </div>
@@ -738,7 +738,7 @@
   </div>
 
   <div id="grow-log-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="grow-log-modal-title">
-    <div class="hud-modal wide-modal grow-log-modal theme-gray-modal modal-accent-green">
+    <div class="hud-modal grow-log-modal theme-gray-modal modal-accent-green">
       <div class="modal-header">
         <div class="header-title-group">
           <span class="dot modal-dot-green pulse-dot"></span>
@@ -763,6 +763,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=36"></script>
+  <script src="js/main.js?v=38"></script>
 </body>
 </html>

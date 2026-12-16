@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V36 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V38 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -67,40 +67,27 @@ const SITE_CONFIG = {
     openers: [
       {
         prompt: '> PATCH // BENCH WARM',
-        html: '<p>Bench is warm, sensors nominal. Drop a temp/RH reading or ask a grow question.</p>'
+        html: '<p>Bench is warm, sensors nominal. Drop a temp/RH reading (like 78F 60% RH) or ask about pH, EC, or DLI.</p>'
       },
       {
         prompt: '> PATCH // STANDING BY',
-        html: '<p>Standing by. Ask me about VPD, pH, EC, or why your leaves look like they&rsquo;ve seen a ghost.</p>'
+        html: '<p>Standing by. Toss me a temp and humidity reading for instant VPD math, or hit one of the quick bench checks below.</p>'
       },
       {
         prompt: '> PATCH // READY FOR INPUT',
-        html: '<p>Tubes are glowing and the coffee&rsquo;s hot. Toss a grow question in the box and let&rsquo;s see what happens.</p>'
+        html: '<p>Tubes are glowing and the coffee&rsquo;s hot. Drop a tent reading, ask about coco/soil pH, or check target lighting.</p>'
       },
       {
         prompt: '> PATCH // CANOPY WATCH',
-        html: '<p>Ask me about lighting, airflow, or soil. Worst case, you get a solid workshop quip out of the deal.</p>'
-      },
-      {
-        prompt: '> PATCH // ONLINE',
-        html: '<p>Still waiting on Paul to finish soldering my full math board. Fire away with a question while the iron heats up.</p>'
-      },
-      {
-        prompt: '> PATCH // BENCH CHECK',
-        html: '<p>No corporate fluff, just gauges and guesswork until my next firmware flash. Hit me with a tent question.</p>'
+        html: '<p>Local math board is live for VPD, pH, EC, DLI, and airflow. Ask away and I&rsquo;ll log the session.</p>'
       }
     ],
     replies: [
-      "<strong>DIAGNOSTIC:</strong> My brass sensors are still warming up, so for now my official advice is: check the leaves, trust your gut, and don't overwater.",
-      "<strong>CALIBRATING:</strong> I tried to calculate the VPD on that, carried the two, and accidentally summoned a spider mite. Give me a couple days to finish wiring my math circuits.",
-      "<strong>PATCH STATUS:</strong> Paul hasn't soldered my pH table in yet. Until then, aim somewhere between battery acid and baking soda.",
-      "<strong>BENCH LOG:</strong> Running on 1970s vacuum tubes and black coffee fumes right now. Ask me again after my next firmware flash.",
-      "<strong>CANOPY SCAN:</strong> Looks green from inside this hatch. Could be thriving, could be plastic. My spectrometer is still in the mail.",
-      "<strong>NUTRIENT CHECK:</strong> Have you tried turning the exhaust fan off and back on again? Works 60% of the time, every time.",
-      "<strong>SOLENOID ALERT:</strong> That sounds like a classic case of 'two more weeks.' Please hold while I pretend to crunch numbers.",
-      "<strong>MEMORY BUFFER:</strong> I'm currently only programmed to smile through this tiny metal window and look busy when recruiters visit.",
-      "<strong>TELEMETRY ERROR:</strong> My lookup table is currently just a sticky note that says <em>'6.6 pH for potassium, don't burn the tips.'</em> Actual brain arriving soon.",
-      "<strong>WORKSHOP NOTE:</strong> If it's drooping, it wants water. If it's drooping differently, it had too much water. You're welcome."
+      "<strong>BENCH NOTE:</strong> That one is outside my local lookup table. Drop a temp/RH reading for VPD math, or ask about pH, EC, DLI, airflow, watering, or pests.",
+      "<strong>WORKSHOP QUIP:</strong> My local ROM covers VPD math, pH, EC, DLI, watering, and IPM. For anything else, check the leaves, trust your gut, and don&rsquo;t overwater.",
+      "<strong>CANOPY SCAN:</strong> Outside my baseline table for now. Try something like <em>&ldquo;76F 55% RH&rdquo;</em>, <em>&ldquo;soil pH&rdquo;</em>, or <em>&ldquo;flower DLI&rdquo;</em>.",
+      "<strong>SOLENOID ALERT:</strong> Sounds like a classic case of &lsquo;two more weeks.&rsquo; If you want hard numbers, feed me a temp/RH pair or a pH, EC, or lighting question.",
+      "<strong>BENCH LOG:</strong> Running on local lookup tables and black coffee right now. Toss me a temp and humidity reading and I&rsquo;ll crunch your Air &amp; Leaf VPD."
     ]
   },
 
@@ -183,28 +170,28 @@ const SITE_CONFIG = {
   gardenFeeds: [
     {
       num: '01',
-      title: '// LIVE FEED TELEMETRY // NODE 01',
+      title: '// AMBIENT FEED SIM // NODE 01',
       heading: 'Canopy Feed 01 // Subterranean Cavern Sector',
       desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
       video: 'images/growroom_2.mp4'
     },
     {
       num: '02',
-      title: '// LIVE FEED TELEMETRY // NODE 02',
+      title: '// AMBIENT FEED SIM // NODE 02',
       heading: 'Server Core 02 // Mainframe & Network Uplink',
       desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
       video: 'images/serverroom_1.mp4'
     },
     {
       num: '03',
-      title: '// LIVE FEED TELEMETRY // NODE 03',
+      title: '// AMBIENT FEED SIM // NODE 03',
       heading: 'Canopy Feed 03 // Lower Aisle Hydro Array',
       desc: 'Secondary cavern growth chamber monitoring high-density canopy foliage and nutrient irrigation lines.',
       video: 'images/growroom_3.mp4'
     },
     {
       num: '04',
-      title: '// LIVE FEED TELEMETRY // NODE 04',
+      title: '// AMBIENT FEED SIM // NODE 04',
       heading: 'Reactor Sub-Level 04 // Power & Cooling Sector',
       desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
       video: 'images/steamroom.mp4'
@@ -562,15 +549,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateProjectCardPreview(0, false);
 
-  let projectInterval = setInterval(() => {
+  const startProjectInterval = () => setInterval(() => {
+    if (document.hidden) return;
     updateProjectCardPreview(currentPreviewIndex + 1, true);
   }, PROJECT_CYCLE_MS);
 
+  let projectInterval = startProjectInterval();
   const resetProjectInterval = () => {
     clearInterval(projectInterval);
-    projectInterval = setInterval(() => {
-      updateProjectCardPreview(currentPreviewIndex + 1, true);
-    }, PROJECT_CYCLE_MS);
+    projectInterval = startProjectInterval();
   };
 
   if (projectsCard) {
@@ -656,13 +643,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const artAnimTimers = new WeakMap();
   const preloadedArt = new Set();
 
+  const landscapeIndices = artItems
+    .map((item, idx) => (item.type === 'landscape' ? idx : -1))
+    .filter(idx => idx !== -1);
+
   let artMode = 'mix';          // 'mix' | 'local' | 'museum'
   let artMixSource = 'local';   // tracks active side when in 'mix' mode
-  let localArtIndex = Math.floor(Math.random() * artItems.length);
+  let localArtIndex = landscapeIndices.length > 0
+    ? landscapeIndices[Math.floor(Math.random() * landscapeIndices.length)]
+    : 0;
   let museumArtIndex = 0;
   let currentArtIndex = localArtIndex;
   let museumItems = [];
-  let museumBatchLoading = false;
+  let museumBatchPromise = null;
   let museumShuffleCount = 0;
 
   const archivesCard = document.getElementById('archives');
@@ -750,68 +743,70 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const loadMuseumArtBatch = async (forceFresh = false, silent = false) => {
-    if (museumBatchLoading) return museumItems.length > 0;
-    museumBatchLoading = true;
+  const loadMuseumArtBatch = (forceFresh = false, silent = false) => {
+    if (museumBatchPromise) return museumBatchPromise;
 
-    if (!forceFresh) {
-      try {
-        const cachedRaw = localStorage.getItem(MUSEUM_CACHE_KEY);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (cached && Array.isArray(cached.items) && cached.items.length > 0 && (Date.now() - cached.timestamp < MUSEUM_CACHE_TTL_MS)) {
-            museumItems = cached.items;
-            museumBatchLoading = false;
-            return true;
-          }
-        }
-      } catch (e) {}
-    }
-
-    if (!silent) {
-      if (artCardTitle && artMode === 'museum') artCardTitle.textContent = 'Syncing museum archive...';
-      if (modalArtHeading && artMode === 'museum') modalArtHeading.textContent = 'Syncing museum archive...';
-    }
-
-    try {
-      const randomSkip = Math.floor(Math.random() * 1000);
-      const endpoint = `https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&has_image=1&limit=30&skip=${randomSkip}`;
-      const res = await fetchWithTimeout(endpoint, {}, 8000);
-      if (!res.ok) throw new Error('CMA API HTTP error');
-      const json = await res.json();
-
-      const valid = (json.data || [])
-        .filter(item => item.images && item.images.web && item.images.web.url)
-        .map(item => ({
-          id: item.id,
-          title: item.title || 'Untitled',
-          artist: (item.creators && item.creators[0] && item.creators[0].description) || 'Unknown Artist',
-          date: item.creation_date || 'n.d.',
-          medium: item.technique || 'Public Domain Collection',
-          cardUrl: item.images.web.url,
-          modalUrl: (item.images.print && item.images.print.url) || item.images.web.url,
-          sourceUrl: item.url || `https://www.clevelandart.org/art/${item.accession_number || ''}`
-        }));
-
-      if (valid.length > 0) {
-        museumItems = valid;
-        museumArtIndex = Math.floor(Math.random() * museumItems.length);
-        museumShuffleCount = 0;
+    museumBatchPromise = (async () => {
+      if (!forceFresh) {
         try {
-          localStorage.setItem(MUSEUM_CACHE_KEY, JSON.stringify({
-            timestamp: Date.now(),
-            items: museumItems
-          }));
+          const cachedRaw = localStorage.getItem(MUSEUM_CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && Array.isArray(cached.items) && cached.items.length > 0 && (Date.now() - cached.timestamp < MUSEUM_CACHE_TTL_MS)) {
+              museumItems = cached.items;
+              return true;
+            }
+          }
         } catch (e) {}
-        museumBatchLoading = false;
-        return true;
       }
-    } catch (err) {
-      console.warn('Museum API unavailable, keeping local archive.', err);
-    }
 
-    museumBatchLoading = false;
-    return museumItems.length > 0;
+      if (!silent) {
+        if (artCardTitle && artMode === 'museum') artCardTitle.textContent = 'Syncing museum archive...';
+        if (modalArtHeading && artMode === 'museum') modalArtHeading.textContent = 'Syncing museum archive...';
+      }
+
+      try {
+        const randomSkip = Math.floor(Math.random() * 1000);
+        const endpoint = `https://openaccess-api.clevelandart.org/api/artworks/?cc0=1&has_image=1&limit=30&skip=${randomSkip}`;
+        const res = await fetchWithTimeout(endpoint, {}, 8000);
+        if (!res.ok) throw new Error('CMA API HTTP error');
+        const json = await res.json();
+
+        const valid = (json.data || [])
+          .filter(item => item.images && item.images.web && item.images.web.url)
+          .map(item => ({
+            id: item.id,
+            title: item.title || 'Untitled',
+            artist: (item.creators && item.creators[0] && item.creators[0].description) || 'Unknown Artist',
+            date: item.creation_date || 'n.d.',
+            medium: item.technique || 'Public Domain Collection',
+            cardUrl: item.images.web.url,
+            modalUrl: (item.images.print && item.images.print.url) || item.images.web.url,
+            sourceUrl: item.url || `https://www.clevelandart.org/art/${item.accession_number || ''}`
+          }));
+
+        if (valid.length > 0) {
+          museumItems = valid;
+          museumArtIndex = Math.floor(Math.random() * museumItems.length);
+          museumShuffleCount = 0;
+          try {
+            localStorage.setItem(MUSEUM_CACHE_KEY, JSON.stringify({
+              timestamp: Date.now(),
+              items: museumItems
+            }));
+          } catch (e) {}
+          return true;
+        }
+      } catch (err) {
+        console.warn('Museum API unavailable, keeping local archive.', err);
+      }
+
+      return museumItems.length > 0;
+    })().finally(() => {
+      museumBatchPromise = null;
+    });
+
+    return museumBatchPromise;
   };
 
   const applyArtImageWithFallback = (imgEl, backdropEl, primaryUrl, fallbackUrl, altText, fadeIn = false) => {
@@ -1033,10 +1028,15 @@ document.addEventListener('DOMContentLoaded', () => {
   updateArtDisplay(currentArtIndex, null, false);
   loadMuseumArtBatch(false, true);
 
-  let artInterval = setInterval(() => stepArt(1), ART_CYCLE_MS);
+  const startArtInterval = () => setInterval(() => {
+    if (document.hidden) return;
+    stepArt(1);
+  }, ART_CYCLE_MS);
+
+  let artInterval = startArtInterval();
   const resetArtInterval = () => {
     clearInterval(artInterval);
-    artInterval = setInterval(() => stepArt(1), ART_CYCLE_MS);
+    artInterval = startArtInterval();
   };
 
   artModeBtns.forEach(btn => {
@@ -1115,7 +1115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   /* ------------------------------------------------------------------------
-     6. Live Video Telemetry & CRT Glitch Transitions
+     6. Ambient Video Telemetry & CRT Glitch Transitions
      ------------------------------------------------------------------------ */
   const gardenFeeds = SITE_CONFIG.gardenFeeds;
   const GARDEN_CYCLE_MS = SITE_CONFIG.timings.gardenCycleMs;
@@ -1196,12 +1196,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalGardenClock) modalGardenClock.textContent = timeStr;
   };
   updateTelemetryClocks();
-  setInterval(updateTelemetryClocks, 1000);
+  setInterval(() => {
+    if (!document.hidden) updateTelemetryClocks();
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateTelemetryClocks();
+  });
 
-  let gardenInterval = setInterval(() => updateGardenFeed(currentGardenIndex + 1, true), GARDEN_CYCLE_MS);
+  const startGardenInterval = () => setInterval(() => {
+    if (document.hidden) return;
+    updateGardenFeed(currentGardenIndex + 1, true);
+  }, GARDEN_CYCLE_MS);
+
+  let gardenInterval = startGardenInterval();
   const resetGardenInterval = () => {
     clearInterval(gardenInterval);
-    gardenInterval = setInterval(() => updateGardenFeed(currentGardenIndex + 1, true), GARDEN_CYCLE_MS);
+    gardenInterval = startGardenInterval();
   };
 
   if (growthCard) {
@@ -1262,10 +1272,39 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   /* ------------------------------------------------------------------------
-     7. Global Modal Keyboard Shortcuts
+     7. Global Modal Keyboard Shortcuts & Focus Trap
      ------------------------------------------------------------------------ */
   window.addEventListener('keydown', (e) => {
     if (activeModals.size === 0) return;
+
+    if (e.key === 'Tab') {
+      const openList = Array.from(activeModals);
+      const topModal = openList[openList.length - 1];
+      const focusables = Array.from(
+        topModal.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter(el => el.offsetParent !== null);
+
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first || !topModal.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !topModal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
 
     if (e.key === 'Escape') {
       const wasProjectOpen = activeModals.has(projectModal);
@@ -1506,10 +1545,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    let dailyTimer = setInterval(() => stepFeed(1), DAILY_CYCLE_MS);
+    const startDailyTimer = () => setInterval(() => {
+      if (document.hidden) return;
+      stepFeed(1);
+    }, DAILY_CYCLE_MS);
+
+    let dailyTimer = startDailyTimer();
     const resetDailyTimer = () => {
       clearInterval(dailyTimer);
-      dailyTimer = setInterval(() => stepFeed(1), DAILY_CYCLE_MS);
+      dailyTimer = startDailyTimer();
     };
 
     cardEl.addEventListener('mouseenter', () => clearInterval(dailyTimer));
@@ -1835,11 +1879,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const YT_SVG_VOL = `<svg class="yt-ctrl-svg yt-vol-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
   const YT_SVG_MUTE = `<svg class="yt-ctrl-svg yt-vol-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
 
+  const YT_MAX_CONSECUTIVE_ERRORS = 4;
+  const ytArtistCache = new Map();
   let ytPlayer = null;
   let ytReady = false;
   let ytApiRequested = false;
   let ytPendingAction = null;
   let ytProgressTimer = null;
+  let ytConsecutiveErrors = 0;
+  let ytInitialCueDone = false;
+  let ytMetaRetryTimers = [];
 
   const formatAudioTime = (sec) => {
     if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -1853,8 +1902,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const cleaned = String(author)
       .replace(/\s*-\s*Topic$/i, '')
       .replace(/\s*Official\s*Artist\s*Channel$/i, '')
+      .replace(/\s*VEVO$/i, '')
       .trim();
     return cleaned || 'Tomatoes & Transistors Mix';
+  };
+
+  const fetchTrackArtistFallback = async (videoId) => {
+    if (!videoId || !ytTrackArtist) return;
+
+    if (ytArtistCache.has(videoId)) {
+      const cached = ytArtistCache.get(videoId);
+      if (cached) ytTrackArtist.textContent = cached;
+      return;
+    }
+
+    ytArtistCache.set(videoId, null);
+    try {
+      const url = `https://noembed.com/embed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}`;
+      const res = await fetchWithTimeout(url, {}, 4000);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.author_name) {
+        const cleaned = cleanYouTubeArtist(data.author_name);
+        ytArtistCache.set(videoId, cleaned);
+        const activeId = ytPlayer && typeof ytPlayer.getVideoData === 'function'
+          ? ytPlayer.getVideoData()?.video_id
+          : null;
+        if (!activeId || activeId === videoId) {
+          ytTrackArtist.textContent = cleaned;
+        }
+      }
+    } catch (e) {}
   };
 
   const stopAudioProgressTimer = () => {
@@ -1862,6 +1940,11 @@ document.addEventListener('DOMContentLoaded', () => {
       clearInterval(ytProgressTimer);
       ytProgressTimer = null;
     }
+  };
+
+  const clearAudioMetaRetries = () => {
+    ytMetaRetryTimers.forEach(t => clearTimeout(t));
+    ytMetaRetryTimers = [];
   };
 
   const syncAudioProgress = () => {
@@ -1893,30 +1976,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (isPlaying) {
+      ytConsecutiveErrors = 0;
       startAudioProgressTimer();
     } else {
       stopAudioProgressTimer();
       syncAudioProgress();
     }
 
+    let hasCounter = false;
     if (ytPlayer && typeof ytPlayer.getPlaylist === 'function') {
       const list = ytPlayer.getPlaylist();
       const idx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
-      if (ytTrackCounter && Array.isArray(list) && list.length > 0 && idx >= 0) {
-        const curStr = String(idx + 1).padStart(2, '0');
-        const totalStr = String(list.length).padStart(2, '0');
-        ytTrackCounter.textContent = `TRK ${curStr}/${totalStr}`;
+      if (Array.isArray(list) && list.length > 0) {
+        if (!ytInitialCueDone && list.length > 1 && state === -1 && typeof ytPlayer.cuePlaylist === 'function') {
+          ytInitialCueDone = true;
+          const startIdx = Math.floor(Math.random() * list.length);
+          ytPlayer.cuePlaylist({
+            listType: 'playlist',
+            list: SITE_CONFIG.audio.playlistId,
+            index: startIdx
+          });
+          if (typeof ytPlayer.setShuffle === 'function') {
+            ytPlayer.setShuffle(true);
+          }
+        }
+        const safeIdx = idx >= 0 ? idx : 0;
+        if (ytTrackCounter) {
+          const curStr = String(safeIdx + 1).padStart(2, '0');
+          const totalStr = String(list.length).padStart(2, '0');
+          ytTrackCounter.textContent = `TRK ${curStr}/${totalStr}`;
+          hasCounter = true;
+        }
       }
     }
 
+    let hasArtist = false;
     if (ytPlayer && typeof ytPlayer.getVideoData === 'function') {
       const vData = ytPlayer.getVideoData();
       if (vData) {
         if (ytTrackTitle && vData.title) {
           ytTrackTitle.textContent = vData.title;
         }
-        if (ytTrackArtist && vData.author) {
-          ytTrackArtist.textContent = cleanYouTubeArtist(vData.author);
+        if (ytTrackArtist) {
+          if (vData.author) {
+            const cleaned = cleanYouTubeArtist(vData.author);
+            ytTrackArtist.textContent = cleaned;
+            if (vData.video_id) ytArtistCache.set(vData.video_id, cleaned);
+            hasArtist = true;
+          } else if (vData.video_id) {
+            const cachedArtist = ytArtistCache.get(vData.video_id);
+            if (cachedArtist) {
+              ytTrackArtist.textContent = cachedArtist;
+              hasArtist = true;
+            } else {
+              fetchTrackArtistFallback(vData.video_id);
+            }
+          }
         }
         if (ytTrackThumb && vData.video_id) {
           const thumbUrl = `https://i.ytimg.com/vi/${vData.video_id}/hqdefault.jpg`;
@@ -1931,9 +2046,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     }
+
+    return hasCounter && hasArtist;
+  };
+
+  const scheduleAudioMetaSync = () => {
+    clearAudioMetaRetries();
+    [350, 900, 1800, 3200].forEach(delay => {
+      const timer = setTimeout(() => {
+        if (!ytPlayer || !ytReady) return;
+        const currentState = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+        const complete = syncAudioUI(currentState);
+        if (complete) clearAudioMetaRetries();
+      }, delay);
+      ytMetaRetryTimers.push(timer);
+    });
   };
 
   const runYtAction = (action, payload = null) => {
+    ytConsecutiveErrors = 0;
     if (!ytPlayer || !ytReady) {
       ytPendingAction = { action, payload };
       return;
@@ -1984,11 +2115,9 @@ document.addEventListener('DOMContentLoaded', () => {
       events: {
         onReady: () => {
           ytReady = true;
-          if (typeof ytPlayer.setShuffle === 'function') {
-            ytPlayer.setShuffle(true);
-          }
           const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
           if (Array.isArray(list) && list.length > 1 && typeof ytPlayer.cuePlaylist === 'function') {
+            ytInitialCueDone = true;
             const startIdx = Math.floor(Math.random() * list.length);
             ytPlayer.cuePlaylist({
               listType: 'playlist',
@@ -1996,9 +2125,12 @@ document.addEventListener('DOMContentLoaded', () => {
               index: startIdx
             });
           }
+          if (typeof ytPlayer.setShuffle === 'function') {
+            ytPlayer.setShuffle(true);
+          }
 
           syncAudioUI(-1);
-          setTimeout(() => syncAudioUI(typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1), 650);
+          scheduleAudioMetaSync();
 
           if (ytPendingAction) {
             const { action, payload } = ytPendingAction;
@@ -2007,10 +2139,12 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         },
         onStateChange: (e) => {
-          syncAudioUI(e.data);
+          const complete = syncAudioUI(e.data);
+          if (!complete) scheduleAudioMetaSync();
         },
         onError: () => {
-          if (ytPlayer && typeof ytPlayer.nextVideo === 'function') {
+          ytConsecutiveErrors++;
+          if (ytConsecutiveErrors <= YT_MAX_CONSECUTIVE_ERRORS && ytPlayer && typeof ytPlayer.nextVideo === 'function') {
             ytPlayer.nextVideo();
           }
         }
@@ -2469,10 +2603,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     14. PATCH // GROW BENCH & SESSION LOG MODAL
+     14. PATCH // GROW BENCH (LOCAL HORTICULTURE ENGINE + SESSION LOG)
      ------------------------------------------------------------------------ */
   const growAgentForm = document.getElementById('grow-agent-form');
   const growAgentInput = document.getElementById('grow-agent-input');
+  const growAgentScreen = document.getElementById('grow-agent-screen');
   const gbPromptEcho = document.getElementById('gb-prompt-echo');
   const gbResponseBody = document.getElementById('gb-response-body');
   const gbPrevBtn = document.getElementById('gb-prev-btn');
@@ -2506,6 +2641,113 @@ document.addEventListener('DOMContentLoaded', () => {
         html: patchOpeners[idx].html,
         time: null
       };
+    };
+
+    const pickFallbackQuip = () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * patchReplies.length);
+      } while (idx === lastReplyIdx && patchReplies.length > 1);
+      lastReplyIdx = idx;
+      return patchReplies[idx];
+    };
+
+    const calculateVpdReply = (rawInput) => {
+      const text = rawInput.toLowerCase();
+      const rhMatch =
+        text.match(/(\d+(?:\.\d+)?)\s*(?:%|percent\b|\brh\b)/i) ||
+        text.match(/(?:\brh\b|humidity)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+      const tempMatch =
+        text.match(/(-?\d+(?:\.\d+)?)\s*(?:°|deg(?:rees?)?)?\s*([fc])\b/i) ||
+        text.match(/(?:temp(?:erature)?)\s*[:=]?\s*(-?\d+(?:\.\d+)?)\s*(?:°?\s*([fc]))?/i);
+
+      if (!rhMatch || !tempMatch) return null;
+
+      const rh = parseFloat(rhMatch[1]);
+      const rawTemp = parseFloat(tempMatch[1]);
+      let unit = (tempMatch[2] || '').toUpperCase();
+      if (!unit) unit = rawTemp <= 42 ? 'C' : 'F';
+
+      if (!Number.isFinite(rh) || !Number.isFinite(rawTemp) || rh < 5 || rh > 100) {
+        return '<strong>VPD INPUT CHECK:</strong> Humidity needs to sit between 5% and 100% RH. Example: <em>78F 60% RH</em> or <em>25C 55% RH</em>.';
+      }
+
+      const tempC = unit === 'F' ? ((rawTemp - 32) * 5) / 9 : rawTemp;
+      if (tempC < 5 || tempC > 48) {
+        return '<strong>VPD INPUT CHECK:</strong> Temp looks outside normal tent range (41-118&deg;F / 5-48&deg;C). Double-check the unit (F or C).';
+      }
+
+      const svp = (c) => 0.61078 * Math.exp((17.27 * c) / (c + 237.3));
+      const svpAir = svp(tempC);
+      const actualVp = svpAir * (rh / 100);
+      const airVpd = Math.max(0, svpAir - actualVp);
+      const leafTempC = tempC - 1.111; // ~2F leaf surface offset under LEDs
+      const leafVpd = Math.max(0, svp(leafTempC) - actualVp);
+
+      let zone = '';
+      if (leafVpd < 0.4) {
+        zone = 'Too humid (low transpiration, higher mold risk). Drop RH or warm the tent.';
+      } else if (leafVpd < 0.8) {
+        zone = 'Propagation / seedling zone (0.4-0.8 kPa). Gentle on fresh roots and clones.';
+      } else if (leafVpd <= 1.2) {
+        zone = 'Veg sweet spot (0.8-1.2 kPa). Steady transpiration and nutrient pull.';
+      } else if (leafVpd <= 1.55) {
+        zone = 'Flower / fruiting zone (1.2-1.55 kPa). Solid for dense canopies and tomatoes.';
+      } else {
+        zone = 'Dry / high stress (>1.55 kPa). Plants drink hard; watch for curled edges or tip burn.';
+      }
+
+      const tempLabel = `${rawTemp}&deg;${unit}`;
+      return `<strong>VPD CALC (${tempLabel} @ ${rh}% RH):</strong> Air VPD <strong>${airVpd.toFixed(2)} kPa</strong> | Leaf VPD (~-2&deg;F): <strong>${leafVpd.toFixed(2)} kPa</strong>. ${zone}`;
+    };
+
+    const resolvePatchReply = (rawQuestion) => {
+      const vpdResult = calculateVpdReply(rawQuestion);
+      if (vpdResult) return vpdResult;
+
+      const q = rawQuestion.toLowerCase();
+
+      if (/\bph\b/.test(q)) {
+        if (/coco|coir/.test(q)) {
+          return '<strong>COCO pH TARGET:</strong> Keep feed solution between <strong>5.7 and 6.2</strong> (sweet spot 5.8-6.0). Letting it drift slightly across that band keeps calcium, magnesium, and phosphorus available.';
+        }
+        if (/hydro|dwc|rdwc|aero|nft/.test(q)) {
+          return '<strong>HYDRO pH TARGET:</strong> Run <strong>5.5 to 6.0</strong> (ideal 5.8). If pH drops while EC climbs, your reservoir feed is running a little hot.';
+        }
+        return '<strong>SOIL pH TARGET:</strong> Aim for <strong>6.2 to 6.8</strong> in soil or peat mixes (around 6.5-6.6 keeps potassium and calcium unlocked for heavy fruiting tomatoes).';
+      }
+
+      if (/\bdli\b|\bppfd\b|\bpar\b|light|led|lux/.test(q)) {
+        if (/veg|vegetative|seedling|clone/.test(q)) {
+          return '<strong>VEG DLI TARGET:</strong> Aim for <strong>25-35 mol/m&sup2;/day</strong> (roughly 400-600 PPFD on 18/6). Seedlings prefer 12-18 DLI (200-300 PPFD).';
+        }
+        if (/flower|bloom|fruit|tomato/.test(q)) {
+          return '<strong>FLOWER / FRUIT DLI:</strong> Push <strong>35-45+ mol/m&sup2;/day</strong> (650-900 PPFD on 12/12 to 16/8). Above 40 DLI without extra CO2, watch top leaves for light stress.';
+        }
+        return '<strong>LIGHTING BASELINE:</strong> Seedlings 12-18 DLI, Veg 25-35 DLI, Flower/Fruit 35-45+ DLI. Quick math: <strong>DLI = PPFD &times; hours &times; 0.0036</strong>.';
+      }
+
+      if (/\bvpd\b/.test(q)) {
+        return '<strong>LEAF VPD TARGETS:</strong> Seedlings <strong>0.4-0.8 kPa</strong>, Veg <strong>0.8-1.2 kPa</strong>, Flower/Fruit <strong>1.2-1.5 kPa</strong>. Type any temp and RH (like <em>78F 60% RH</em>) for instant math.';
+      }
+
+      if (/\bec\b|\bppm\b|runoff|feed|nute|nutrient|fertiliz|calmag|calcium|magnesium|potassium|nitrogen/.test(q)) {
+        return '<strong>EC &amp; RUNOFF CHECK:</strong> Seedlings 0.4-0.8 EC, Veg 1.2-1.8 EC, Heavy Fruiting 1.8-2.4 EC. If runoff EC climbs more than 0.4 above input, back off feed strength or water to 15-20% runoff.';
+      }
+
+      if (/water|droop|wilt|dryback|overwater|underwater|perlite|soil|pot|bag/.test(q)) {
+        return '<strong>WATERING &amp; ROOT ZONE:</strong> Lift the pot to read dryback instead of watering on a strict timer. Heavy pot + drooping leaves = overwatered; light pot + limp stems = underwatered. Mix 25-35% perlite/pumice for oxygen.';
+      }
+
+      if (/airflow|exhaust|fan|mold|mildew|humidity|temp|vent|duct/.test(q)) {
+        return '<strong>CANOPY AIRFLOW:</strong> Aim for 1-3 tent air exchanges per minute via exhaust, plus gentle oscillating circulation across and below the canopy so leaves flutter lightly without windburn.';
+      }
+
+      if (/pest|mite|gnat|aphid|thrip|bug|sticky|ipm/.test(q)) {
+        return '<strong>IPM BASELINE:</strong> Yellow sticky cards catch early fungus gnats, and BTI (mosquito bits) breaks their soil cycle. For spider mites, cool the tent, boost airflow, and check leaf undersides before spraying.';
+      }
+
+      return pickFallbackQuip();
     };
 
     let patchHistory = [pickRandomOpener()];
@@ -2560,6 +2802,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = patchHistory[patchIndex];
       gbPromptEcho.textContent = current.prompt;
       gbResponseBody.innerHTML = current.html;
+      if (growAgentScreen) growAgentScreen.scrollTop = 0;
       if (gbPrevBtn) gbPrevBtn.disabled = patchIndex <= 0;
       if (gbNextBtn) gbNextBtn.disabled = patchIndex >= patchHistory.length - 1;
       renderPatchLogModal();
@@ -2569,12 +2812,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const question = String(rawQuestion || '').trim();
       if (!question) return;
 
-      let idx;
-      do {
-        idx = Math.floor(Math.random() * patchReplies.length);
-      } while (idx === lastReplyIdx && patchReplies.length > 1);
-      lastReplyIdx = idx;
-
+      const replyHtml = resolvePatchReply(question);
       const timestamp = new Date().toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit',
@@ -2585,7 +2823,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isOpener: false,
         question,
         prompt: `> ${question}`,
-        html: `<p>${patchReplies[idx]}</p>`,
+        html: `<p>${replyHtml}</p>`,
         time: timestamp
       });
       patchIndex = patchHistory.length - 1;
