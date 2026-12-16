@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V24 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V36 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -83,11 +83,11 @@ const SITE_CONFIG = {
       },
       {
         prompt: '> PATCH // ONLINE',
-        html: '<p>Still waiting on Paul to finish soldering my full math board&mdash;fire away with a question while the iron heats up.</p>'
+        html: '<p>Still waiting on Paul to finish soldering my full math board. Fire away with a question while the iron heats up.</p>'
       },
       {
         prompt: '> PATCH // BENCH CHECK',
-        html: '<p>No corporate fluff, just gauges and guesswork until V25. Hit me with a tent question.</p>'
+        html: '<p>No corporate fluff, just gauges and guesswork until my next firmware flash. Hit me with a tent question.</p>'
       }
     ],
     replies: [
@@ -1601,7 +1601,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initUnifiedDailyFeed();
 
   /* ------------------------------------------------------------------------
-     9. GitHub Telemetry & Repository Modal
+     9. GitHub Telemetry & Repository Modal (3 Commits on Card, 10 in Modal)
      ------------------------------------------------------------------------ */
   const GH_REPO_LABEL = SITE_CONFIG.github.repoLabel;
   const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
@@ -1809,25 +1809,45 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchGitHub();
 
   /* ------------------------------------------------------------------------
-     10. YouTube Audio Deck (Album Art + Band Name + IFrame Player API)
+     10. YouTube Audio Deck (Stereo Telemetry + Progress Bar + SVG Controls)
      ------------------------------------------------------------------------ */
   const audioDeckCard = document.getElementById('audio-deck-card');
+  const ytTrackCounter = document.getElementById('yt-track-counter');
   const ytTrackThumb = document.getElementById('yt-track-thumb');
   const ytTrackTitle = document.getElementById('yt-track-title');
   const ytTrackArtist = document.getElementById('yt-track-artist');
   const ytPrevBtn = document.getElementById('yt-prev-btn');
   const ytPlayBtn = document.getElementById('yt-play-btn');
   const ytNextBtn = document.getElementById('yt-next-btn');
+  const ytShuffleBtn = document.getElementById('yt-shuffle-btn');
   const ytMuteBtn = document.getElementById('yt-mute-btn');
   const ytPlaylistLink = document.getElementById('yt-playlist-link');
+  const ytTimeElapsed = document.getElementById('yt-time-elapsed');
+  const ytTimeDuration = document.getElementById('yt-time-duration');
+  const ytProgressTrack = document.getElementById('yt-progress-track');
+  const ytProgressFill = document.getElementById('yt-progress-fill');
   const ytHostEl = document.getElementById('yt-audio-host');
 
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
+
+  const YT_SVG_PLAY = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>`;
+  const YT_SVG_PAUSE = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+  const YT_SVG_VOL = `<svg class="yt-ctrl-svg yt-vol-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+  const YT_SVG_MUTE = `<svg class="yt-ctrl-svg yt-vol-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
 
   let ytPlayer = null;
   let ytReady = false;
   let ytApiRequested = false;
   let ytPendingAction = null;
+  let ytProgressTimer = null;
+
+  const formatAudioTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const total = Math.floor(sec);
+    const mins = Math.floor(total / 60);
+    const secs = total % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  };
 
   const cleanYouTubeArtist = (author = '') => {
     const cleaned = String(author)
@@ -1837,12 +1857,56 @@ document.addEventListener('DOMContentLoaded', () => {
     return cleaned || 'Tomatoes & Transistors Mix';
   };
 
+  const stopAudioProgressTimer = () => {
+    if (ytProgressTimer) {
+      clearInterval(ytProgressTimer);
+      ytProgressTimer = null;
+    }
+  };
+
+  const syncAudioProgress = () => {
+    if (!ytPlayer || !ytReady) return;
+    const rawCurrent = typeof ytPlayer.getCurrentTime === 'function' ? ytPlayer.getCurrentTime() : 0;
+    const rawDuration = typeof ytPlayer.getDuration === 'function' ? ytPlayer.getDuration() : 0;
+    const current = Number.isFinite(rawCurrent) && rawCurrent > 0 ? rawCurrent : 0;
+    const duration = Number.isFinite(rawDuration) && rawDuration > 0 ? rawDuration : 0;
+    const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+
+    if (ytTimeElapsed) ytTimeElapsed.textContent = formatAudioTime(current);
+    if (ytTimeDuration) ytTimeDuration.textContent = formatAudioTime(duration);
+    if (ytProgressFill) ytProgressFill.style.width = `${pct.toFixed(1)}%`;
+    if (ytProgressTrack) ytProgressTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
+  };
+
+  const startAudioProgressTimer = () => {
+    stopAudioProgressTimer();
+    syncAudioProgress();
+    ytProgressTimer = setInterval(syncAudioProgress, 500);
+  };
+
   const syncAudioUI = (state) => {
     const isPlaying = state === 1;
 
     if (audioDeckCard) audioDeckCard.classList.toggle('audio-playing', isPlaying);
     if (ytPlayBtn) {
-      ytPlayBtn.innerHTML = isPlaying ? '&#10074;&#10074; PAUSE' : '&#9654; PLAY';
+      ytPlayBtn.innerHTML = isPlaying ? YT_SVG_PAUSE : YT_SVG_PLAY;
+    }
+
+    if (isPlaying) {
+      startAudioProgressTimer();
+    } else {
+      stopAudioProgressTimer();
+      syncAudioProgress();
+    }
+
+    if (ytPlayer && typeof ytPlayer.getPlaylist === 'function') {
+      const list = ytPlayer.getPlaylist();
+      const idx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
+      if (ytTrackCounter && Array.isArray(list) && list.length > 0 && idx >= 0) {
+        const curStr = String(idx + 1).padStart(2, '0');
+        const totalStr = String(list.length).padStart(2, '0');
+        ytTrackCounter.textContent = `TRK ${curStr}/${totalStr}`;
+      }
     }
 
     if (ytPlayer && typeof ytPlayer.getVideoData === 'function') {
@@ -1869,9 +1933,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const runYtAction = (action) => {
+  const runYtAction = (action, payload = null) => {
     if (!ytPlayer || !ytReady) {
-      ytPendingAction = action;
+      ytPendingAction = { action, payload };
       return;
     }
     if (action === 'toggle') {
@@ -1882,17 +1946,21 @@ document.addEventListener('DOMContentLoaded', () => {
       ytPlayer.nextVideo();
     } else if (action === 'prev') {
       ytPlayer.previousVideo();
+    } else if (action === 'playAt' && typeof payload === 'number') {
+      if (typeof ytPlayer.playVideoAt === 'function') {
+        ytPlayer.playVideoAt(payload);
+      }
     } else if (action === 'mute') {
       if (ytPlayer.isMuted()) {
         ytPlayer.unMute();
         if (ytMuteBtn) {
-          ytMuteBtn.textContent = 'VOL';
+          ytMuteBtn.innerHTML = YT_SVG_VOL;
           ytMuteBtn.classList.remove('is-muted');
         }
       } else {
         ytPlayer.mute();
         if (ytMuteBtn) {
-          ytMuteBtn.textContent = 'MUTE';
+          ytMuteBtn.innerHTML = YT_SVG_MUTE;
           ytMuteBtn.classList.add('is-muted');
         }
       }
@@ -1916,11 +1984,26 @@ document.addEventListener('DOMContentLoaded', () => {
       events: {
         onReady: () => {
           ytReady = true;
+          if (typeof ytPlayer.setShuffle === 'function') {
+            ytPlayer.setShuffle(true);
+          }
+          const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
+          if (Array.isArray(list) && list.length > 1 && typeof ytPlayer.cuePlaylist === 'function') {
+            const startIdx = Math.floor(Math.random() * list.length);
+            ytPlayer.cuePlaylist({
+              listType: 'playlist',
+              list: SITE_CONFIG.audio.playlistId,
+              index: startIdx
+            });
+          }
+
           syncAudioUI(-1);
+          setTimeout(() => syncAudioUI(typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1), 650);
+
           if (ytPendingAction) {
-            const act = ytPendingAction;
+            const { action, payload } = ytPendingAction;
             ytPendingAction = null;
-            runYtAction(act);
+            runYtAction(action, payload);
           }
         },
         onStateChange: (e) => {
@@ -1963,8 +2046,36 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ytPrevBtn) ytPrevBtn.addEventListener('click', () => runYtAction('prev'));
   if (ytMuteBtn) ytMuteBtn.addEventListener('click', () => runYtAction('mute'));
 
+  if (ytProgressTrack) {
+    ytProgressTrack.style.cursor = 'pointer';
+    ytProgressTrack.addEventListener('click', (e) => {
+      if (!ytPlayer || !ytReady || typeof ytPlayer.getDuration !== 'function') return;
+      const duration = ytPlayer.getDuration();
+      if (!Number.isFinite(duration) || duration <= 0) return;
+      const rect = ytProgressTrack.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      ytPlayer.seekTo(duration * ratio, true);
+      syncAudioProgress();
+    });
+  }
+
+  if (ytShuffleBtn) {
+    ytShuffleBtn.addEventListener('click', () => {
+      if (!ytPlayer || !ytReady || typeof ytPlayer.getPlaylist !== 'function') return;
+      const list = ytPlayer.getPlaylist();
+      if (!Array.isArray(list) || list.length <= 1) return;
+      const current = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : 0;
+      let randIdx = current;
+      while (randIdx === current) {
+        randIdx = Math.floor(Math.random() * list.length);
+      }
+      runYtAction('playAt', randIdx);
+    });
+  }
+
   /* ------------------------------------------------------------------------
-     11. Net / IP Telemetry (WAN Lookup + Browser Estimate + Live Speed Test)
+     11. Net / IP Telemetry (WAN Lookup + Edge Ping + Protocol + Uplink Meter)
      ------------------------------------------------------------------------ */
   const netStatusBadge = document.getElementById('net-status-badge');
   const netIpValue = document.getElementById('net-ip-value');
@@ -1975,13 +2086,71 @@ document.addEventListener('DOMContentLoaded', () => {
   const netLocVal = document.getElementById('net-loc-val');
   const netLinkLabel = document.getElementById('net-link-label');
   const netLinkVal = document.getElementById('net-link-val');
+  const netPingVal = document.getElementById('net-ping-val');
+  const netProtoVal = document.getElementById('net-proto-val');
   const netEnvVal = document.getElementById('net-env-val');
+  const netSignalLabel = document.getElementById('net-signal-label');
+  const netSignalTrack = document.getElementById('net-signal-track');
+  const netSignalFill = document.getElementById('net-signal-fill');
 
   let netRevealed = false;
   let netLastIp = '';
   let netCopyTimer = null;
   let netSpeedMeasured = false;
   let netSpeedRunning = false;
+
+  const setUplinkMeter = (percent, labelText, stateClass = '') => {
+    const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+    if (netSignalLabel) {
+      netSignalLabel.textContent = labelText;
+      netSignalLabel.classList.remove('is-good', 'is-mid', 'is-low', 'is-testing');
+      if (stateClass) netSignalLabel.classList.add(stateClass);
+    }
+    if (netSignalFill) {
+      netSignalFill.style.width = `${clamped}%`;
+      netSignalFill.classList.remove('is-good', 'is-mid', 'is-low', 'is-testing');
+      if (stateClass) netSignalFill.classList.add(stateClass);
+    }
+    if (netSignalTrack) {
+      netSignalTrack.setAttribute('aria-valuenow', String(clamped));
+    }
+  };
+
+  const detectProtocolTls = () => {
+    if (!netProtoVal) return;
+    let proto = '';
+    try {
+      const navEntry = performance.getEntriesByType('navigation')[0];
+      const hop = (navEntry && navEntry.nextHopProtocol) ? navEntry.nextHopProtocol.toLowerCase() : '';
+      if (hop.startsWith('h3')) proto = 'HTTP/3';
+      else if (hop === 'h2') proto = 'HTTP/2';
+      else if (hop.startsWith('http/1')) proto = 'HTTP/1.1';
+    } catch (e) {}
+
+    const isHttps = window.location.protocol === 'https:';
+    const tlsLabel = isHttps ? 'TLS' : 'LOCAL';
+    netProtoVal.textContent = proto ? `${proto} • ${tlsLabel}` : (isHttps ? 'HTTPS • TLS' : 'HTTP • LOCAL');
+  };
+
+  const probeEdgePing = async () => {
+    if (!netPingVal) return null;
+    if (!navigator.onLine) {
+      netPingVal.textContent = 'OFFLINE';
+      return null;
+    }
+    const baseUrl = SITE_CONFIG.network.speedEndpoint;
+    const makeNonce = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    try {
+      const t0 = performance.now();
+      await fetchWithTimeout(`${baseUrl}?bytes=0&nc=${makeNonce()}`, { cache: 'no-store' }, 4500);
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      netPingVal.textContent = `${ms} ms • CF EDGE`;
+      return ms;
+    } catch (e) {
+      netPingVal.textContent = 'TIMEOUT';
+      return null;
+    }
+  };
 
   const updateLocalNetTelemetry = () => {
     if (netLinkVal && (!netSpeedMeasured || !navigator.onLine)) {
@@ -1991,6 +2160,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (netLinkLabel) netLinkLabel.textContent = 'EST. LINK / RTT';
         netLinkVal.textContent = 'OFFLINE';
         netLinkVal.removeAttribute('title');
+        setUplinkMeter(0, 'OFFLINE', 'is-low');
       } else if (conn) {
         const parts = [];
         if (conn.effectiveType) {
@@ -2021,11 +2191,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const vp = `${window.innerWidth}×${window.innerHeight}`;
       netEnvVal.textContent = tzShort ? `${vp} • ${tzShort}` : vp;
     }
+
+    detectProtocolTls();
   };
 
   updateLocalNetTelemetry();
+  probeEdgePing();
   window.addEventListener('resize', updateLocalNetTelemetry, { passive: true });
-  window.addEventListener('online', updateLocalNetTelemetry);
+  window.addEventListener('online', () => {
+    updateLocalNetTelemetry();
+    probeEdgePing();
+  });
   window.addEventListener('offline', updateLocalNetTelemetry);
 
   const maskNetTelemetry = () => {
@@ -2113,6 +2289,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (netSpeedRunning || !netLinkVal) return;
     if (!navigator.onLine) {
       netLinkVal.textContent = 'OFFLINE';
+      setUplinkMeter(0, 'OFFLINE', 'is-low');
       return;
     }
 
@@ -2124,6 +2301,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (netLinkLabel) netLinkLabel.textContent = 'SPEED TEST';
     netLinkVal.textContent = 'Pinging edge...';
+    if (netPingVal) netPingVal.textContent = 'Pinging...';
+    setUplinkMeter(28, 'PINGING EDGE...', 'is-testing');
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), SITE_CONFIG.network.speedTimeoutMs);
@@ -2146,8 +2325,11 @@ document.addEventListener('DOMContentLoaded', () => {
         pings.push(performance.now() - t0);
       }
       const pingMs = Math.max(1, Math.round(Math.min(...pings)));
+      if (netPingVal) netPingVal.textContent = `${pingMs} ms • CF EDGE`;
 
       netLinkVal.textContent = `Testing DL • ${pingMs}ms`;
+      setUplinkMeter(62, `MEASURING DL • ${pingMs}ms`, 'is-testing');
+
       const probeStart = performance.now();
       const probeRes = await fetch(`${baseUrl}?bytes=1000000&nc=${makeNonce()}`, {
         cache: 'no-store',
@@ -2188,14 +2370,21 @@ document.addEventListener('DOMContentLoaded', () => {
       netLinkVal.textContent = `${formattedMbps} Mbps • ${pingMs}ms`;
       netLinkVal.title = `Measured via Cloudflare edge (${(totalBytes / 1_000_000).toFixed(0)} MB across ${streams} parallel streams)`;
       if (netSpeedBtn) netSpeedBtn.textContent = 'RETEST';
+
+      const meterPct = Math.min(100, Math.max(12, Math.round((Math.log10(measuredMbps + 1) / Math.log10(500)) * 100)));
+      const tierClass = measuredMbps >= 75 ? 'is-good' : measuredMbps >= 20 ? 'is-mid' : 'is-low';
+      const tierTag = measuredMbps >= 75 ? 'OPTIMAL' : measuredMbps >= 20 ? 'STABLE' : 'CONSTRAINED';
+      setUplinkMeter(meterPct, `${formattedMbps} Mbps // ${tierTag}`, tierClass);
     } catch (err) {
       if (netLinkLabel) netLinkLabel.textContent = 'EST. LINK / RTT';
       netLinkVal.textContent = 'TEST FAILED';
       if (netSpeedBtn) netSpeedBtn.textContent = 'RETRY';
+      setUplinkMeter(0, 'TEST FAILED // RETRY', 'is-low');
       setTimeout(() => {
         if (!netSpeedMeasured && !netSpeedRunning) {
           updateLocalNetTelemetry();
           if (netSpeedBtn) netSpeedBtn.textContent = 'TEST';
+          setUplinkMeter(0, 'STANDBY // CLICK TEST', '');
         }
       }, 2200);
     } finally {
@@ -2286,10 +2475,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const growAgentInput = document.getElementById('grow-agent-input');
   const gbPromptEcho = document.getElementById('gb-prompt-echo');
   const gbResponseBody = document.getElementById('gb-response-body');
-  const gbHistPrev = document.getElementById('gb-hist-prev');
-  const gbHistNext = document.getElementById('gb-hist-next');
-  const gbHistCounter = document.getElementById('gb-hist-counter');
+  const gbPrevBtn = document.getElementById('gb-prev-btn');
+  const gbNextBtn = document.getElementById('gb-next-btn');
   const gbClearBtn = document.getElementById('gb-clear-btn');
+  const gbChipBtns = document.querySelectorAll('.gb-chip-btn');
 
   const growLogModal = document.getElementById('grow-log-modal');
   const gbModalLogList = document.getElementById('gb-modal-log-list');
@@ -2371,17 +2560,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = patchHistory[patchIndex];
       gbPromptEcho.textContent = current.prompt;
       gbResponseBody.innerHTML = current.html;
-      if (gbHistCounter) {
-        gbHistCounter.textContent = `${patchIndex + 1} / ${patchHistory.length}`;
-      }
-      if (gbHistPrev) gbHistPrev.disabled = patchIndex === 0;
-      if (gbHistNext) gbHistNext.disabled = patchIndex === patchHistory.length - 1;
+      if (gbPrevBtn) gbPrevBtn.disabled = patchIndex <= 0;
+      if (gbNextBtn) gbNextBtn.disabled = patchIndex >= patchHistory.length - 1;
       renderPatchLogModal();
     };
 
-    growAgentForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const question = growAgentInput.value.trim();
+    const submitPatchQuestion = (rawQuestion) => {
+      const question = String(rawQuestion || '').trim();
       if (!question) return;
 
       let idx;
@@ -2406,10 +2591,22 @@ document.addEventListener('DOMContentLoaded', () => {
       patchIndex = patchHistory.length - 1;
       growAgentInput.value = '';
       renderPatchEntry();
+    };
+
+    growAgentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitPatchQuestion(growAgentInput.value);
     });
 
-    if (gbHistPrev) {
-      gbHistPrev.addEventListener('click', () => {
+    gbChipBtns.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const promptText = chip.getAttribute('data-prompt');
+        if (promptText) submitPatchQuestion(promptText);
+      });
+    });
+
+    if (gbPrevBtn) {
+      gbPrevBtn.addEventListener('click', () => {
         if (patchIndex > 0) {
           patchIndex--;
           renderPatchEntry();
@@ -2417,8 +2614,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    if (gbHistNext) {
-      gbHistNext.addEventListener('click', () => {
+    if (gbNextBtn) {
+      gbNextBtn.addEventListener('click', () => {
         if (patchIndex < patchHistory.length - 1) {
           patchIndex++;
           renderPatchEntry();
