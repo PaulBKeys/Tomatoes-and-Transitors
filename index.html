@@ -73,19 +73,34 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=37">
+  <link rel="stylesheet" href="css/style.css?v=40">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- Top Command Bar -->
   <div class="hero-outer-wrapper" id="home">
-    <div class="top-command-bar">
+    <div class="top-command-bar" id="top-command-bar">
+      <button type="button" id="nav-menu-toggle" class="nav-menu-toggle" aria-expanded="false" aria-controls="dock-nav-tray" aria-label="Toggle navigation menu">
+        <svg class="nav-menu-icon nav-menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg class="nav-menu-icon nav-menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+        <span>MENU</span>
+      </button>
+
       <nav class="dock-nav" aria-label="Main Navigation">
-        <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
-        <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects">PROJECTS</a>
-        <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth">GROWTH</a>
-        <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives">ARCHIVES</a>
+        <div id="dock-nav-tray" class="dock-nav-tray">
+          <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
+          <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects">PROJECTS</a>
+          <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth">GROWTH</a>
+          <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives">ARCHIVES</a>
+        </div>
         <div class="dock-nav-tools">
           <button type="button" class="nav-tool-btn open-about-modal" data-target="about-card" title="About Paul Keys" aria-label="About Paul Keys">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -105,7 +120,13 @@
         </div>
       </nav>
 
-      <span class="command-trace" aria-hidden="true"></span>
+      <div class="command-center-slot">
+        <span class="command-trace" aria-hidden="true"></span>
+        <button type="button" id="nav-now-playing" class="nav-now-playing" hidden title="Now playing — click to pause or resume" aria-label="Now playing — click to pause or resume">
+          <span class="nav-np-dot" aria-hidden="true"></span>
+          <span class="nav-np-text" id="nav-now-playing-text">PLAYING</span>
+        </button>
+      </div>
 
       <div class="hero-utility-pill">
         <button type="button" id="contact-trigger-btn" class="utility-contact-btn open-contact-modal" title="Get in touch with Paul Keys" aria-label="Get in touch">
@@ -113,17 +134,30 @@
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
-          <span>GET IN TOUCH</span>
+          <span class="contact-label-full">GET IN TOUCH</span>
+          <span class="contact-label-short">CONTACT</span>
         </button>
-        <button type="button" id="theme-toggle-btn" class="theme-pill-switch" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
-          <span class="theme-opt theme-opt-dark active">DARK</span>
-          <span class="theme-opt theme-opt-light">LIGHT</span>
+        <button type="button" id="theme-toggle-btn" class="theme-icon-btn" role="switch" aria-checked="false" title="Switch between Dark and Light mode" aria-label="Toggle Dark and Light mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 3-Column Asymmetric Console Dashboard -->
+  <!-- 3-2-3 Asymmetric Console Dashboard -->
   <div class="dashboard-wrapper">
     <main class="console-grid">
 
@@ -172,7 +206,7 @@
           <div class="bento-header header-split grow-bench-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
-              <span>PATCH // GROW BENCH</span>
+              <span>PATCH<span class="header-label-ext"> // GROW BENCH</span></span>
             </div>
             <div class="header-controls-group">
               <div class="gb-stepper-group" role="group" aria-label="Chat history navigation">
@@ -196,16 +230,17 @@
                 <div class="gb-response-body" id="gb-response-body">
                   <p>Bench is warm, sensors nominal. Drop a temp/RH reading or ask a grow question.</p>
                 </div>
-                <div class="gb-quick-chips" role="group" aria-label="Quick prompts">
-                  <button type="button" class="gb-chip-btn" data-prompt="78F 60% RH VPD?">78&deg;F 60% RH</button>
-                  <button type="button" class="gb-chip-btn" data-prompt="Ideal coco pH range?">Coco pH</button>
-                  <button type="button" class="gb-chip-btn" data-prompt="Target veg DLI?">Veg DLI</button>
-                </div>
               </div>
             </div>
 
+            <div class="gb-quick-chips" role="group" aria-label="Quick prompts">
+              <button type="button" class="gb-chip-btn" data-prompt="78F 60% RH VPD?">78&deg;F 60% RH</button>
+              <button type="button" class="gb-chip-btn" data-prompt="Ideal coco pH range?">Coco pH</button>
+              <button type="button" class="gb-chip-btn" data-prompt="Target veg DLI?">Veg DLI</button>
+            </div>
+
             <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
-              <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH (VPD, pH, EC, lighting)..." aria-label="Ask PATCH Grow Bench Assistant">
+              <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH (VPD, pH, EC)..." aria-label="Ask PATCH Grow Bench Assistant">
               <button type="submit" id="grow-agent-send" class="gb-send-btn">ASK &#8629;</button>
             </form>
           </div>
@@ -239,147 +274,129 @@
 
       </aside>
 
-      <!-- CENTER STAGE: Hero Banner, Featured Project, GitHub + Net Telemetry Row -->
+      <!-- CENTER STAGE: Unified Workbench Hero + Featured Project, Unified Dual-Bay Telemetry -->
       <section class="stage-center" aria-label="Workbench Highlights">
 
-        <section class="bento-card theme-red hero-stage-card card--hero" aria-label="Workbench Showcase">
-          <div class="bento-header header-split">
+        <article id="projects" class="bento-card theme-red hero-project-card card--hero open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes &amp; Transistors case study">
+          <div class="bento-header header-split hero-stage-header">
             <div class="header-title-group">
               <span class="dot"></span>
-              <span>WORKBENCH // BOTANICAL TINKERER</span>
+              <span>WORKBENCH<span class="header-label-ext"> // FEATURED PROJECT</span></span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-meta-text">SHOP_V2</span>
-            </div>
-          </div>
-          <div class="hero-stage-media">
-            <img src="images/HeroBan.png" alt="Tomatoes &amp; Transistors Workshop" class="hero-stage-img" fetchpriority="high">
-          </div>
-        </section>
-
-        <article id="projects" class="bento-card theme-red flagship-project-card card--hero open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes &amp; Transistors case study">
-          <div class="bento-header header-split">
-            <div class="header-title-group">
-              <span class="dot"></span>
-              <span>FEATURED PROJECT</span>
-            </div>
-            <div class="header-controls-group">
+              <span class="hud-meta-text hero-shop-tag">SHOP_V2</span>
               <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
             </div>
           </div>
 
-          <!-- Horizontal Compact Layout: Thumbnail (Left) + Framed Copy & Pills (Right) -->
-          <div class="flagship-body flagship-horizontal">
-            <div id="flagship-preview-touch" class="flagship-preview-shell swipe-surface">
-              <div class="flagship-media-preview">
-                <img id="flagship-preview-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js logic for Tomatoes &amp; Transistors" class="flagship-preview-img">
-              </div>
-              <div class="preview-caption-bar">
-                <span id="flagship-preview-tag" class="preview-caption-label">VS CODE // MAIN.JS</span>
-                <span id="flagship-preview-counter" class="preview-caption-count">1 / 3</span>
-              </div>
-            </div>
+          <div class="hero-stage-media">
+            <img src="images/HeroBan.png" alt="Tomatoes &amp; Transistors Workshop" class="hero-stage-img" fetchpriority="high">
+          </div>
 
-            <div class="flagship-copy">
+          <div class="flagship-copy hero-project-copy">
+            <div class="hero-project-headline-row">
               <h2 class="bento-title flagship-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
-              <p class="bento-desc clamp-3">
-                Zero-framework bento dashboard in HTML, CSS Grid, and vanilla JS with live GitHub telemetry, daily RSS feeds, and a 28-piece art archive.
-              </p>
-
               <div class="tech-stack-pills" aria-label="Tech stack">
                 <span class="tech-pill">HTML5 / CSS Grid</span>
                 <span class="tech-pill">Vanilla JS</span>
                 <span class="tech-pill">GitHub REST API</span>
               </div>
             </div>
+            <p class="bento-desc clamp-2">
+              Zero-framework bento dashboard in HTML, CSS Grid, and vanilla JS featuring live GitHub telemetry, daily RSS feeds, a local VPD grow assistant, and a 28-piece art archive.
+            </p>
           </div>
         </article>
 
-        <!-- Two-Up Telemetry Row: GitHub Telemetry + Net Telemetry -->
-        <div class="stage-utility-row">
-          <section id="github-card" class="bento-card theme-red github-compact-card card--passive open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span>GITHUB TELEMETRY</span>
-              </div>
-              <div class="header-controls-group">
-                <span class="hud-badge hud-action-badge">TOP 10 &#8599;</span>
-              </div>
+        <!-- Unified Dual-Bay Telemetry Console: GitHub (Left) + Network/IP (Right) -->
+        <section id="telemetry-hub-card" class="bento-card theme-red telemetry-hub-card card--interactive" aria-label="GitHub and Network Telemetry">
+          <div class="bento-header header-split telemetry-hub-header">
+            <div class="header-title-group">
+              <span class="dot"></span>
+              <span>TELEMETRY<span class="header-label-ext"> // GIT &amp; NETWORK</span></span>
             </div>
-            <div class="bento-terminal" id="github-feed-content">
-              Syncing repository telemetry...
+            <div class="header-controls-group">
+              <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
+              <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
             </div>
-            <div class="github-card-footer">
-              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub">VIEW REPOSITORY ON GITHUB &#8599;</a>
-            </div>
-          </section>
+          </div>
 
-          <section id="net-telemetry-card" class="bento-card theme-red net-telemetry-card card--interactive" aria-label="Network and IP Telemetry">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span>NET // IP TELEMETRY</span>
+          <div class="telemetry-dual-grid">
+            <!-- Left Bay: GitHub Commits + Language Telemetry -->
+            <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
+              <div class="bento-terminal" id="github-feed-content">
+                Syncing repository telemetry...
               </div>
-              <div class="header-controls-group">
-                <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
+              <div class="github-card-footer">
+                <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub">VIEW REPOSITORY ON GITHUB &#8599;</a>
               </div>
             </div>
 
-            <div class="net-telemetry-box">
-              <div class="net-wan-row">
-                <div class="net-wan-meta">
-                  <span class="net-field-label">VISITOR WAN IP</span>
-                  <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
+            <!-- Right Bay: Visitor WAN IP + Uplink Meter + 4x2 Telemetry Grid -->
+            <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
+              <div class="net-telemetry-box">
+                <div class="net-wan-row net-wan-inline">
+                  <div class="net-wan-meta">
+                    <span class="net-field-label">VISITOR WAN IP</span>
+                    <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
+                  </div>
+                  <div class="net-wan-actions">
+                    <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
+                    <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
+                    <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" hidden title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
+                  </div>
                 </div>
-                <div class="net-wan-actions">
-                  <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary">RUN IP LOOKUP</button>
-                  <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
-                  <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" hidden title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
-                </div>
-              </div>
 
-              <!-- Live Signal / Throughput Meter -->
-              <div class="net-signal-strip" aria-live="polite">
-                <div class="net-signal-meta">
-                  <span class="net-field-label">UPLINK METER</span>
-                  <span class="net-signal-status" id="net-signal-label">STANDBY // CLICK TEST</span>
+                <!-- Live Signal / Throughput Meter -->
+                <div class="net-signal-strip" aria-live="polite">
+                  <div class="net-signal-meta">
+                    <span class="net-field-label">UPLINK METER</span>
+                    <span class="net-signal-status" id="net-signal-label">STANDBY // CLICK TEST</span>
+                  </div>
+                  <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
+                    <div class="net-signal-fill" id="net-signal-fill"></div>
+                  </div>
                 </div>
-                <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
-                  <div class="net-signal-fill" id="net-signal-fill"></div>
-                </div>
-              </div>
 
-              <!-- 3x2 Telemetry Grid -->
-              <div class="net-stats-grid">
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">ISP / ASN</span>
-                  <span class="net-stat-val" id="net-isp-val">On-demand</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">LOCATION</span>
-                  <span class="net-stat-val" id="net-loc-val">Masked</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
-                  <span class="net-stat-val" id="net-link-val">Detecting...</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">EDGE PING</span>
-                  <span class="net-stat-val" id="net-ping-val">Probing...</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">PROTOCOL / TLS</span>
-                  <span class="net-stat-val" id="net-proto-val">Detecting...</span>
-                </div>
-                <div class="net-stat-cell">
-                  <span class="net-stat-label">VIEWPORT / TZ</span>
-                  <span class="net-stat-val" id="net-env-val">Detecting...</span>
+                <!-- 4x2 Telemetry Grid -->
+                <div class="net-stats-grid">
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label">ISP / ASN</span>
+                    <span class="net-stat-val" id="net-isp-val">On-demand</span>
+                  </div>
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label">LOCATION</span>
+                    <span class="net-stat-val" id="net-loc-val">Masked</span>
+                  </div>
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
+                    <span class="net-stat-val" id="net-link-val">Detecting...</span>
+                  </div>
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label">EDGE PING</span>
+                    <span class="net-stat-val" id="net-ping-val">Probing...</span>
+                  </div>
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label">PROTOCOL / TLS</span>
+                    <span class="net-stat-val" id="net-proto-val">Detecting...</span>
+                  </div>
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label">VIEWPORT / TZ</span>
+                    <span class="net-stat-val" id="net-env-val">Detecting...</span>
+                  </div>
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label">BROWSER / OS</span>
+                    <span class="net-stat-val" id="net-client-val">Detecting...</span>
+                  </div>
+                  <div class="net-stat-cell">
+                    <span class="net-stat-label">HARDWARE</span>
+                    <span class="net-stat-val" id="net-hw-val">Detecting...</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
       </section>
 
@@ -387,7 +404,7 @@
       <aside class="rail-right">
 
         <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Ambient Feed full view">
-          <div class="bento-header header-split">
+          <div class="bento-header header-split live-feed-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
               <span>AMBIENT FEED</span>
@@ -410,7 +427,7 @@
               <span>AUDIO // T&amp;T MIX</span>
             </div>
             <div class="header-controls-group">
-              <span class="hud-meta-text yt-track-counter" id="yt-track-counter">TRK --/--</span>
+              <span class="hud-meta-text yt-track-counter" id="yt-track-counter" hidden>TRK --/--</span>
               <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="hud-badge yt-header-btn" title="Open playlist on YouTube Music">YT &#8599;</a>
             </div>
           </div>
@@ -763,6 +780,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=38"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>

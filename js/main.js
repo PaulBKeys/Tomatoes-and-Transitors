@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V38 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V40 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -18,7 +18,6 @@ const SITE_CONFIG = {
   },
 
   timings: {
-    projectCycleMs: 11000,
     artCycleMs: 14000,
     gardenCycleMs: 8000,
     dailyFeedCycleMs: 15000,
@@ -37,26 +36,33 @@ const SITE_CONFIG = {
     repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
     apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
     commitLimit: 10,
-    defaultLangSplit: { html: 20, css: 39, js: 41 },
+    defaultLangSplit: { html: 19, css: 38, js: 43 },
     fallbackCommits: [
       {
-        dateStr: '[2026-12-13]',
-        hash: 'd419158',
-        msg: 'UI_Polish_V23: Wire PATCH interactive Q&A quips, history stepper & clear controls',
+        dateStr: '[2026-12-16]',
+        hash: '4efe373',
+        msg: 'UI_Polish_V38: PATCH local VPD/grow engine, framed project copy, audio metadata & CSS fixes',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-13]',
-        hash: '5a1a107',
-        msg: 'UI_Polish_V22: PATCH Grow Bench Q&A console, green/amber/red theme & CSS/JS cleanup',
+        dateStr: '[2026-12-16]',
+        hash: '1f5f468',
+        msg: 'Hotfix_About_Img: Match lowercase abmethumb.png path for GitHub Pages',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-13]',
-        hash: 'e29ca15',
-        msg: 'UI_Polish_V21: Mobile nav centering, Grow Bench height lock & light-mode hover polish',
+        dateStr: '[2026-12-15]',
+        hash: 'd25fc62',
+        msg: 'UI_Polish_V27: Machined UI, 3-font stack, single-row stereo deck & PATCH stepper',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
+      {
+        dateStr: '[2026-12-14]',
+        hash: 'fd51be4',
+        msg: 'UI_Polish_V26',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       }
@@ -327,12 +333,99 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   /* ------------------------------------------------------------------------
-     2. Modal Manager, Touch Swipe & Back-to-Top
+     2. Command Bar Dropdown, Auto-Hide Shelf, Modal Manager & Touch Swipe
      ------------------------------------------------------------------------ */
+  const heroOuterWrapper = document.getElementById('home');
+  const topCommandBar = document.getElementById('top-command-bar');
+  const navMenuToggle = document.getElementById('nav-menu-toggle');
   const activeModals = new Set();
   const backToTopBtn = document.getElementById('mobile-back-to-top');
   let lastFocusedElement = null;
   let lastGlobalSwipeAt = 0;
+  let lastNavScrollY = window.scrollY;
+  let navHidden = false;
+  let navScrollTicking = false;
+
+  const isNavMenuOpen = () => Boolean(topCommandBar && topCommandBar.classList.contains('is-menu-open'));
+
+  const setNavHidden = (hidden) => {
+    if (!heroOuterWrapper || navHidden === hidden) return;
+    navHidden = hidden;
+    heroOuterWrapper.classList.toggle('is-nav-hidden', hidden);
+  };
+
+  const closeNavMenu = (restoreFocus = false) => {
+    if (!topCommandBar || !topCommandBar.classList.contains('is-menu-open')) return;
+    topCommandBar.classList.remove('is-menu-open');
+    if (navMenuToggle) {
+      navMenuToggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) navMenuToggle.focus();
+    }
+  };
+
+  const toggleNavMenu = () => {
+    if (!topCommandBar) return;
+    const nextOpen = !topCommandBar.classList.contains('is-menu-open');
+    topCommandBar.classList.toggle('is-menu-open', nextOpen);
+    if (navMenuToggle) navMenuToggle.setAttribute('aria-expanded', String(nextOpen));
+    if (nextOpen) setNavHidden(false);
+  };
+
+  const updateNavAutoHide = () => {
+    navScrollTicking = false;
+    if (!heroOuterWrapper) return;
+
+    const currentY = Math.max(0, window.scrollY);
+    if (window.innerWidth > 1200 || isNavMenuOpen() || activeModals.size > 0 || currentY <= 48) {
+      setNavHidden(false);
+      lastNavScrollY = currentY;
+      return;
+    }
+
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (maxScroll > 0 && currentY >= maxScroll - 4) {
+      lastNavScrollY = currentY;
+      return;
+    }
+
+    const delta = currentY - lastNavScrollY;
+    if (delta > 8 && currentY > 72) {
+      setNavHidden(true);
+      lastNavScrollY = currentY;
+    } else if (delta < -6) {
+      setNavHidden(false);
+      lastNavScrollY = currentY;
+    }
+  };
+
+  if (navMenuToggle && topCommandBar) {
+    navMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleNavMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isNavMenuOpen() && !topCommandBar.contains(e.target)) {
+        closeNavMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1200 && isNavMenuOpen()) {
+        closeNavMenu();
+      }
+      updateNavAutoHide();
+    }, { passive: true });
+  } else {
+    window.addEventListener('resize', updateNavAutoHide, { passive: true });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!navScrollTicking) {
+      navScrollTicking = true;
+      requestAnimationFrame(updateNavAutoHide);
+    }
+  }, { passive: true });
 
   const isSwipeGuarded = () => Date.now() - lastGlobalSwipeAt < 350;
 
@@ -361,6 +454,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openModal = (modal) => {
     if (!modal) return;
+    closeNavMenu();
+    setNavHidden(false);
     if (activeModals.size === 0) {
       lastFocusedElement = document.activeElement;
     }
@@ -390,6 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navEl.addEventListener('click', () => {
       document.querySelectorAll('.dock-nav-link').forEach(link => link.classList.remove('active'));
       navEl.classList.add('active');
+      closeNavMenu();
     });
   });
 
@@ -483,15 +579,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     4. Featured Project Carousel & Modal
+     4. Featured Project Case Study Modal (3-Slide Gallery)
      ------------------------------------------------------------------------ */
   const projectsData = SITE_CONFIG.projects;
-  const PROJECT_CYCLE_MS = SITE_CONFIG.timings.projectCycleMs;
   const projectsCard = document.getElementById('projects');
-  const flagshipPreviewImg = document.getElementById('flagship-preview-img');
-  const flagshipPreviewTag = document.getElementById('flagship-preview-tag');
-  const flagshipPreviewCounter = document.getElementById('flagship-preview-counter');
-
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
   const modalProjHeading = document.getElementById('modal-project-heading');
@@ -501,77 +592,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalProjTitle = document.getElementById('modal-project-title');
   const modalProjCounter = document.getElementById('modal-project-counter');
 
-  let currentPreviewIndex = 0;
   let currentSlide = 0;
-  let projectFadeTimer = null;
+  let projectsPreloaded = false;
 
   bindCardKeyboard(projectsCard);
 
-  projectsData.forEach(item => {
-    const preloadImg = new Image();
-    preloadImg.src = item.img;
-  });
-
-  const updateProjectCardPreview = (index, animate = true) => {
-    currentPreviewIndex = (index + projectsData.length) % projectsData.length;
-    const shot = projectsData[currentPreviewIndex];
-
-    if (!flagshipPreviewImg) return;
-    if (projectFadeTimer) {
-      clearTimeout(projectFadeTimer);
-      projectFadeTimer = null;
-    }
-
-    const applyShot = () => {
-      flagshipPreviewImg.src = shot.img;
-      flagshipPreviewImg.alt = shot.title;
-      if (flagshipPreviewTag) flagshipPreviewTag.textContent = shot.tag;
-      if (flagshipPreviewCounter) {
-        flagshipPreviewCounter.textContent = `${currentPreviewIndex + 1} / ${projectsData.length}`;
-      }
-    };
-
-    if (!animate) {
-      flagshipPreviewImg.classList.remove('is-fading');
-      applyShot();
-      return;
-    }
-
-    flagshipPreviewImg.classList.add('is-fading');
-    projectFadeTimer = setTimeout(() => {
-      applyShot();
-      requestAnimationFrame(() => {
-        flagshipPreviewImg.classList.remove('is-fading');
-      });
-      projectFadeTimer = null;
-    }, 240);
-  };
-
-  updateProjectCardPreview(0, false);
-
-  const startProjectInterval = () => setInterval(() => {
-    if (document.hidden) return;
-    updateProjectCardPreview(currentPreviewIndex + 1, true);
-  }, PROJECT_CYCLE_MS);
-
-  let projectInterval = startProjectInterval();
-  const resetProjectInterval = () => {
-    clearInterval(projectInterval);
-    projectInterval = startProjectInterval();
-  };
-
-  if (projectsCard) {
-    projectsCard.addEventListener('mouseenter', () => clearInterval(projectInterval));
-    projectsCard.addEventListener('mouseleave', () => {
-      if (!activeModals.has(projectModal)) resetProjectInterval();
+  const preloadProjectShots = () => {
+    if (projectsPreloaded) return;
+    projectsPreloaded = true;
+    projectsData.forEach(item => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = item.img;
     });
-  }
-
-  attachTouchSwipe(
-    document.getElementById('flagship-preview-touch'),
-    () => { updateProjectCardPreview(currentPreviewIndex + 1, true); resetProjectInterval(); },
-    () => { updateProjectCardPreview(currentPreviewIndex - 1, true); resetProjectInterval(); }
-  );
+  };
 
   const updateProjectSlide = (index) => {
     currentSlide = (index + projectsData.length) % projectsData.length;
@@ -619,19 +653,15 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       if (isSwipeGuarded()) return;
       e.preventDefault();
-      clearInterval(projectInterval);
+      preloadProjectShots();
       const idxAttr = btn.getAttribute('data-project-index');
-      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : currentPreviewIndex;
-      updateProjectSlide(Number.isNaN(targetIdx) ? currentPreviewIndex : targetIdx);
+      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : currentSlide;
+      updateProjectSlide(Number.isNaN(targetIdx) ? 0 : targetIdx);
       openModal(projectModal);
     });
   });
 
-  bindModalCloseEvents(projectModal, () => {
-    closeModal(projectModal);
-    updateProjectCardPreview(currentSlide, false);
-    resetProjectInterval();
-  });
+  bindModalCloseEvents(projectModal);
 
   /* ------------------------------------------------------------------------
      5. Art Archive Gallery (MIX 1-for-1 + Local Archive + Cleveland CMA API)
@@ -1152,13 +1182,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loadAndPlayVideo = (videoEl, src, syncTime = 0) => {
     if (!videoEl) return;
-    if (videoEl.getAttribute('src') !== src) {
+    const isNewSrc = videoEl.getAttribute('src') !== src;
+    if (isNewSrc) {
       videoEl.setAttribute('src', src);
       videoEl.load();
     }
-    try {
-      videoEl.currentTime = syncTime;
-    } catch (e) {}
+    if (!isNewSrc || syncTime > 0) {
+      try {
+        videoEl.currentTime = syncTime;
+      } catch (e) {}
+    }
     const playPromise = videoEl.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {});
@@ -1272,9 +1305,14 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   /* ------------------------------------------------------------------------
-     7. Global Modal Keyboard Shortcuts & Focus Trap
+     7. Global Keyboard Shortcuts (Nav Dropdown + Modal Focus Trap)
      ------------------------------------------------------------------------ */
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeModals.size === 0 && isNavMenuOpen()) {
+      closeNavMenu(true);
+      return;
+    }
+
     if (activeModals.size === 0) return;
 
     if (e.key === 'Tab') {
@@ -1307,17 +1345,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (e.key === 'Escape') {
-      const wasProjectOpen = activeModals.has(projectModal);
       const wasArtOpen = activeModals.has(artModal);
       if (activeModals.has(gardenModal) && modalFeedVideo) {
         modalFeedVideo.pause();
       }
       Array.from(activeModals).forEach(modal => closeModal(modal));
       if (wasArtOpen) clearArtModalImage();
-      if (wasProjectOpen) {
-        updateProjectCardPreview(currentSlide, false);
-        resetProjectInterval();
-      }
       resetArtInterval();
       resetGardenInterval();
     } else if (e.key === 'ArrowLeft') {
@@ -1645,7 +1678,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initUnifiedDailyFeed();
 
   /* ------------------------------------------------------------------------
-     9. GitHub Telemetry & Repository Modal (3 Commits on Card, 10 in Modal)
+     9. GitHub Telemetry & Repository Modal (4 Commits on Card, 10 in Modal)
      ------------------------------------------------------------------------ */
   const GH_REPO_LABEL = SITE_CONFIG.github.repoLabel;
   const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
@@ -1745,7 +1778,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
-    const commitsHtml = commitsList.slice(0, 3).map(c => {
+    const commitsHtml = commitsList.slice(0, 4).map(c => {
       const safeDate = escapeHtml(c.dateStr);
       const safeHash = escapeHtml(c.hash);
       const safeMsg = escapeHtml(c.msg);
@@ -1853,7 +1886,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchGitHub();
 
   /* ------------------------------------------------------------------------
-     10. YouTube Audio Deck (Stereo Telemetry + Progress Bar + SVG Controls)
+     10. YouTube Audio Deck + Command Bar Now Playing Ticker
      ------------------------------------------------------------------------ */
   const audioDeckCard = document.getElementById('audio-deck-card');
   const ytTrackCounter = document.getElementById('yt-track-counter');
@@ -1871,8 +1904,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const ytProgressTrack = document.getElementById('yt-progress-track');
   const ytProgressFill = document.getElementById('yt-progress-fill');
   const ytHostEl = document.getElementById('yt-audio-host');
+  const navNowPlayingBtn = document.getElementById('nav-now-playing');
+  const navNowPlayingText = document.getElementById('nav-now-playing-text');
 
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
+  if (ytTrackCounter) ytTrackCounter.hidden = true;
 
   const YT_SVG_PLAY = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>`;
   const YT_SVG_PAUSE = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
@@ -1907,12 +1943,47 @@ document.addEventListener('DOMContentLoaded', () => {
     return cleaned || 'Tomatoes & Transistors Mix';
   };
 
+  const syncTrackCounter = () => {
+    if (!ytTrackCounter || !ytPlayer || typeof ytPlayer.getPlaylist !== 'function') return false;
+    const list = ytPlayer.getPlaylist();
+    const idx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
+    if (Array.isArray(list) && list.length > 0) {
+      const safeIdx = idx >= 0 ? idx : 0;
+      const curStr = String(safeIdx + 1).padStart(2, '0');
+      const totalStr = String(list.length).padStart(2, '0');
+      ytTrackCounter.textContent = `TRK ${curStr}/${totalStr}`;
+      ytTrackCounter.hidden = false;
+      return true;
+    }
+    return false;
+  };
+
+  const syncNavNowPlaying = (isPlaying) => {
+    if (!navNowPlayingBtn) return;
+    if (!isPlaying) {
+      navNowPlayingBtn.hidden = true;
+      return;
+    }
+    const title = ytTrackTitle ? ytTrackTitle.textContent.trim() : '';
+    const artist = ytTrackArtist ? ytTrackArtist.textContent.trim() : '';
+    const hasArtist = artist && artist !== 'Tomatoes & Transistors Mix';
+    const label = title && hasArtist ? `${title} — ${artist}` : (title || 'T&T MIX PLAYING');
+    if (navNowPlayingText) navNowPlayingText.textContent = label;
+    navNowPlayingBtn.title = `Now playing: ${label} (click to pause)`;
+    navNowPlayingBtn.hidden = false;
+  };
+
   const fetchTrackArtistFallback = async (videoId) => {
     if (!videoId || !ytTrackArtist) return;
 
     if (ytArtistCache.has(videoId)) {
       const cached = ytArtistCache.get(videoId);
-      if (cached) ytTrackArtist.textContent = cached;
+      if (cached) {
+        ytTrackArtist.textContent = cached;
+        if (ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
+          syncNavNowPlaying(true);
+        }
+      }
       return;
     }
 
@@ -1930,6 +2001,9 @@ document.addEventListener('DOMContentLoaded', () => {
           : null;
         if (!activeId || activeId === videoId) {
           ytTrackArtist.textContent = cleaned;
+          if (ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
+            syncNavNowPlaying(true);
+          }
         }
       }
     } catch (e) {}
@@ -1959,6 +2033,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ytTimeDuration) ytTimeDuration.textContent = formatAudioTime(duration);
     if (ytProgressFill) ytProgressFill.style.width = `${pct.toFixed(1)}%`;
     if (ytProgressTrack) ytProgressTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
+
+    if (ytTrackCounter && ytTrackCounter.hidden) {
+      syncTrackCounter();
+    }
   };
 
   const startAudioProgressTimer = () => {
@@ -1983,32 +2061,23 @@ document.addEventListener('DOMContentLoaded', () => {
       syncAudioProgress();
     }
 
-    let hasCounter = false;
     if (ytPlayer && typeof ytPlayer.getPlaylist === 'function') {
       const list = ytPlayer.getPlaylist();
-      const idx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
-      if (Array.isArray(list) && list.length > 0) {
-        if (!ytInitialCueDone && list.length > 1 && state === -1 && typeof ytPlayer.cuePlaylist === 'function') {
-          ytInitialCueDone = true;
-          const startIdx = Math.floor(Math.random() * list.length);
-          ytPlayer.cuePlaylist({
-            listType: 'playlist',
-            list: SITE_CONFIG.audio.playlistId,
-            index: startIdx
-          });
-          if (typeof ytPlayer.setShuffle === 'function') {
-            ytPlayer.setShuffle(true);
-          }
-        }
-        const safeIdx = idx >= 0 ? idx : 0;
-        if (ytTrackCounter) {
-          const curStr = String(safeIdx + 1).padStart(2, '0');
-          const totalStr = String(list.length).padStart(2, '0');
-          ytTrackCounter.textContent = `TRK ${curStr}/${totalStr}`;
-          hasCounter = true;
+      if (Array.isArray(list) && list.length > 1 && !ytInitialCueDone && state === -1 && typeof ytPlayer.cuePlaylist === 'function') {
+        ytInitialCueDone = true;
+        const startIdx = Math.floor(Math.random() * list.length);
+        ytPlayer.cuePlaylist({
+          listType: 'playlist',
+          list: SITE_CONFIG.audio.playlistId,
+          index: startIdx
+        });
+        if (typeof ytPlayer.setShuffle === 'function') {
+          ytPlayer.setShuffle(true);
         }
       }
     }
+
+    const hasCounter = syncTrackCounter();
 
     let hasArtist = false;
     if (ytPlayer && typeof ytPlayer.getVideoData === 'function') {
@@ -2047,6 +2116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    syncNavNowPlaying(isPlaying);
     return hasCounter && hasArtist;
   };
 
@@ -2176,6 +2246,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initYouTubeAudio();
 
   if (ytPlayBtn) ytPlayBtn.addEventListener('click', () => runYtAction('toggle'));
+  if (navNowPlayingBtn) navNowPlayingBtn.addEventListener('click', () => runYtAction('toggle'));
   if (ytNextBtn) ytNextBtn.addEventListener('click', () => runYtAction('next'));
   if (ytPrevBtn) ytPrevBtn.addEventListener('click', () => runYtAction('prev'));
   if (ytMuteBtn) ytMuteBtn.addEventListener('click', () => runYtAction('mute'));
@@ -2209,7 +2280,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     11. Net / IP Telemetry (WAN Lookup + Edge Ping + Protocol + Uplink Meter)
+     11. Net / IP Telemetry (WAN Lookup + Edge Ping + Protocol + Hardware)
      ------------------------------------------------------------------------ */
   const netStatusBadge = document.getElementById('net-status-badge');
   const netIpValue = document.getElementById('net-ip-value');
@@ -2223,6 +2294,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const netPingVal = document.getElementById('net-ping-val');
   const netProtoVal = document.getElementById('net-proto-val');
   const netEnvVal = document.getElementById('net-env-val');
+  const netClientVal = document.getElementById('net-client-val');
+  const netHwVal = document.getElementById('net-hw-val');
   const netSignalLabel = document.getElementById('net-signal-label');
   const netSignalTrack = document.getElementById('net-signal-track');
   const netSignalFill = document.getElementById('net-signal-fill');
@@ -2266,6 +2339,47 @@ document.addEventListener('DOMContentLoaded', () => {
     netProtoVal.textContent = proto ? `${proto} • ${tlsLabel}` : (isHttps ? 'HTTPS • TLS' : 'HTTP • LOCAL');
   };
 
+  const detectClientHardware = () => {
+    if (netClientVal) {
+      const ua = navigator.userAgent || '';
+      let browser = 'Browser';
+      if (/Edg\//i.test(ua)) browser = 'Edge';
+      else if (/OPR\//i.test(ua)) browser = 'Opera';
+      else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+      else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+      else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+      let os = (navigator.userAgentData && navigator.userAgentData.platform) || '';
+      if (!os) {
+        if (/Windows/i.test(ua)) os = 'Windows';
+        else if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+        else if (/Mac OS X/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+        else os = 'OS';
+      }
+      netClientVal.textContent = `${browser} • ${os}`;
+    }
+
+    if (netHwVal) {
+      const cores = navigator.hardwareConcurrency;
+      const ram = navigator.deviceMemory;
+      if (cores && ram) {
+        netHwVal.textContent = `${cores}T • ${ram}GB+ RAM`;
+        netHwVal.title = `${cores} logical threads • ${ram}GB+ reported memory`;
+      } else if (cores) {
+        netHwVal.textContent = `${cores} Threads`;
+        netHwVal.removeAttribute('title');
+      } else if (ram) {
+        netHwVal.textContent = `${ram}GB+ RAM`;
+        netHwVal.removeAttribute('title');
+      } else {
+        netHwVal.textContent = 'Standard';
+        netHwVal.removeAttribute('title');
+      }
+    }
+  };
+
   const probeEdgePing = async () => {
     if (!netPingVal) return null;
     if (!navigator.onLine) {
@@ -2275,6 +2389,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const baseUrl = SITE_CONFIG.network.speedEndpoint;
     const makeNonce = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     try {
+      // Warm up DNS/TLS connection before timing actual edge RTT
+      await fetchWithTimeout(`${baseUrl}?bytes=0&nc=${makeNonce()}`, { cache: 'no-store' }, 4500);
       const t0 = performance.now();
       await fetchWithTimeout(`${baseUrl}?bytes=0&nc=${makeNonce()}`, { cache: 'no-store' }, 4500);
       const ms = Math.max(1, Math.round(performance.now() - t0));
@@ -2297,11 +2413,10 @@ document.addEventListener('DOMContentLoaded', () => {
         setUplinkMeter(0, 'OFFLINE', 'is-low');
       } else if (conn) {
         const parts = [];
-        if (conn.effectiveType) {
-          parts.push(conn.effectiveType === '4g' ? 'BROADBAND' : conn.effectiveType.toUpperCase());
-        }
         if (typeof conn.downlink === 'number' && conn.downlink > 0) {
-          parts.push(conn.downlink >= 10 ? '10+ Mbps (CAP)' : `${conn.downlink} Mbps`);
+          parts.push(conn.downlink >= 10 ? '10+ Mbps' : `${conn.downlink} Mbps`);
+        } else if (conn.effectiveType) {
+          parts.push(conn.effectiveType === '4g' ? 'Broadband' : conn.effectiveType.toUpperCase());
         }
         if (typeof conn.rtt === 'number' && conn.rtt > 0) {
           parts.push(`${conn.rtt}ms`);
@@ -2330,6 +2445,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   updateLocalNetTelemetry();
+  detectClientHardware();
   probeEdgePing();
   window.addEventListener('resize', updateLocalNetTelemetry, { passive: true });
   window.addEventListener('online', () => {
@@ -2348,7 +2464,7 @@ document.addEventListener('DOMContentLoaded', () => {
       netStatusBadge.textContent = 'MASKED';
       netStatusBadge.classList.remove('is-live');
     }
-    if (netLookupBtn) netLookupBtn.textContent = 'RUN IP LOOKUP';
+    if (netLookupBtn) netLookupBtn.textContent = 'LOOKUP';
     if (netCopyBtn) netCopyBtn.hidden = true;
   };
 
@@ -2360,7 +2476,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (netLookupBtn) {
       netLookupBtn.disabled = true;
-      netLookupBtn.textContent = 'QUERYING...';
+      netLookupBtn.textContent = 'WAIT...';
     }
     if (netStatusBadge) netStatusBadge.textContent = 'SYNCING';
 
@@ -2411,11 +2527,11 @@ document.addEventListener('DOMContentLoaded', () => {
         netStatusBadge.textContent = 'LIVE';
         netStatusBadge.classList.add('is-live');
       }
-      if (netLookupBtn) netLookupBtn.textContent = 'MASK IP';
+      if (netLookupBtn) netLookupBtn.textContent = 'MASK';
       if (netCopyBtn) netCopyBtn.hidden = false;
     } else {
       if (netStatusBadge) netStatusBadge.textContent = 'OFFLINE';
-      if (netLookupBtn) netLookupBtn.textContent = 'RETRY LOOKUP';
+      if (netLookupBtn) netLookupBtn.textContent = 'RETRY';
     }
   };
 
@@ -2431,7 +2547,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (netSpeedBtn) {
       netSpeedBtn.disabled = true;
       netSpeedBtn.classList.add('is-testing');
-      netSpeedBtn.textContent = 'TESTING...';
+      netSpeedBtn.textContent = 'RUN...';
     }
     if (netLinkLabel) netLinkLabel.textContent = 'SPEED TEST';
     netLinkVal.textContent = 'Pinging edge...';
@@ -2553,12 +2669,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     12. Theme Switcher (Dark / Light)
+     12. Theme Switcher (Single-Key Sun / Moon Toggle)
      ------------------------------------------------------------------------ */
   const THEME_STORAGE_KEY = SITE_CONFIG.storageKeys.theme;
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  const darkOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-dark') : null;
-  const lightOpt = themeToggleBtn ? themeToggleBtn.querySelector('.theme-opt-light') : null;
 
   const applyTheme = (themeId) => {
     const isLight = themeId === 'light';
@@ -2568,9 +2682,12 @@ document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.removeAttribute('data-theme');
     }
 
-    if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', String(isLight));
-    if (darkOpt) darkOpt.classList.toggle('active', !isLight);
-    if (lightOpt) lightOpt.classList.toggle('active', isLight);
+    if (themeToggleBtn) {
+      const nextLabel = isLight ? 'Switch to Dark mode' : 'Switch to Light mode';
+      themeToggleBtn.setAttribute('aria-checked', String(isLight));
+      themeToggleBtn.setAttribute('aria-label', nextLabel);
+      themeToggleBtn.title = nextLabel;
+    }
 
     try {
       localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
@@ -2597,6 +2714,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (backToTopBtn) {
     window.addEventListener('scroll', syncBackToTop, { passive: true });
     backToTopBtn.addEventListener('click', () => {
+      setNavHidden(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     syncBackToTop();
