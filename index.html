@@ -73,7 +73,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=40">
+  <link rel="stylesheet" href="css/style.css?v=41">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -100,23 +100,6 @@
           <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects">PROJECTS</a>
           <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth">GROWTH</a>
           <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives">ARCHIVES</a>
-        </div>
-        <div class="dock-nav-tools">
-          <button type="button" class="nav-tool-btn open-about-modal" data-target="about-card" title="About Paul Keys" aria-label="About Paul Keys">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            <span>ABOUT</span>
-          </button>
-          <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="nav-tool-btn nav-linkedin-btn" title="Connect on LinkedIn" aria-label="LinkedIn Profile">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-            <span>LINKEDIN</span>
-          </a>
         </div>
       </nav>
 
@@ -165,38 +148,32 @@
       <aside class="rail-left">
 
         <header class="bento-card theme-red identity-plaque-card card--interactive">
-          <div class="logo-plaque" role="heading" aria-level="1" aria-label="Tomatoes &amp; Transistors">
-            <div class="plaque-title-red">TOMATOES</div>
-            <div class="plaque-divider-wrap">
+          <h1 class="logo-plaque" aria-label="Tomatoes &amp; Transistors">
+            <span class="plaque-title-red">TOMATOES</span>
+            <span class="plaque-divider-wrap">
               <span class="plaque-line"></span>
               <span class="plaque-amp">&amp;</span>
               <span class="plaque-line"></span>
-            </div>
-            <div class="plaque-title-white">TRANSISTORS</div>
-            <div class="plaque-subtitles">
+            </span>
+            <span class="plaque-title-white">TRANSISTORS</span>
+            <span class="plaque-subtitles">
               <span class="sub-green">GROWING IDEAS.</span>
               <span class="sub-red">BUILDING TECH.</span>
               <span class="sub-muted">SHARING KNOWLEDGE.</span>
-            </div>
-          </div>
+            </span>
+          </h1>
 
           <div id="about-card" class="identity-bio-block open-about-modal clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
             <div class="identity-bio-top">
               <img src="images/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar">
               <div class="identity-bio-meta">
                 <div class="bento-title title-tight">Paul Keys</div>
-                <div class="about-role-sub">Networking Student &bull; Tinkerer</div>
+                <div class="about-role-sub">Networking Student &bull; Ex-Avionics/Diesel</div>
               </div>
               <span class="hud-badge hud-action-badge identity-bio-btn">BIO &#8599;</span>
             </div>
 
-            <p class="identity-bio-blurb">
-              AAS Networking student &amp; former avionics/diesel tech building zero-framework web tools and indoor grow telemetry.
-            </p>
-
             <div class="identity-status-pills" aria-label="Profile highlights">
-              <span class="identity-pill">AAS NETWORKING</span>
-              <span class="identity-pill">ZERO-FRAMEWORK</span>
               <span class="identity-pill identity-pill--open">OPEN TO WORK</span>
             </div>
           </div>
@@ -226,9 +203,9 @@
               </div>
 
               <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
-                <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; PATCH // BENCH READY</div>
+                <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; PATCH // READY</div>
                 <div class="gb-response-body" id="gb-response-body">
-                  <p>Bench is warm, sensors nominal. Drop a temp/RH reading or ask a grow question.</p>
+                  <p>Drop a temp/RH reading or pick a preset.</p>
                 </div>
               </div>
             </div>
@@ -267,7 +244,7 @@
             </div>
             <div class="rss-text-wrap" id="daily-text-wrap">
               <div class="bento-title clamp-2" id="daily-link-title">Soil Perlite Ratios, Fabric Grow Bags &amp; Root Zone Oxygenation Guide</div>
-              <div class="bento-desc clamp-2" id="daily-link-desc">How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.</div>
+              <div class="bento-desc clamp-2" id="daily-link-desc" hidden></div>
             </div>
           </a>
         </section>
@@ -302,9 +279,6 @@
                 <span class="tech-pill">GitHub REST API</span>
               </div>
             </div>
-            <p class="bento-desc clamp-2">
-              Zero-framework bento dashboard in HTML, CSS Grid, and vanilla JS featuring live GitHub telemetry, daily RSS feeds, a local VPD grow assistant, and a 28-piece art archive.
-            </p>
           </div>
         </article>
 
@@ -323,7 +297,7 @@
 
           <div class="telemetry-dual-grid">
             <!-- Left Bay: GitHub Commits + Language Telemetry -->
-            <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-label="Open GitHub repository log with last 10 updates">
+            <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card">
               <div class="bento-terminal" id="github-feed-content">
                 Syncing repository telemetry...
               </div>
@@ -332,7 +306,7 @@
               </div>
             </div>
 
-            <!-- Right Bay: Visitor WAN IP + Uplink Meter + 4x2 Telemetry Grid -->
+            <!-- Right Bay: Visitor WAN IP + Uplink Meter + Collapsible Telemetry Grid -->
             <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
               <div class="net-telemetry-box">
                 <div class="net-wan-row net-wan-inline">
@@ -358,7 +332,7 @@
                   </div>
                 </div>
 
-                <!-- 4x2 Telemetry Grid -->
+                <!-- Core 2x2 Telemetry Grid -->
                 <div class="net-stats-grid">
                   <div class="net-stat-cell">
                     <span class="net-stat-label">ISP / ASN</span>
@@ -376,23 +350,30 @@
                     <span class="net-stat-label">EDGE PING</span>
                     <span class="net-stat-val" id="net-ping-val">Probing...</span>
                   </div>
-                  <div class="net-stat-cell">
-                    <span class="net-stat-label">PROTOCOL / TLS</span>
-                    <span class="net-stat-val" id="net-proto-val">Detecting...</span>
-                  </div>
-                  <div class="net-stat-cell">
-                    <span class="net-stat-label">VIEWPORT / TZ</span>
-                    <span class="net-stat-val" id="net-env-val">Detecting...</span>
-                  </div>
-                  <div class="net-stat-cell">
-                    <span class="net-stat-label">BROWSER / OS</span>
-                    <span class="net-stat-val" id="net-client-val">Detecting...</span>
-                  </div>
-                  <div class="net-stat-cell">
-                    <span class="net-stat-label">HARDWARE</span>
-                    <span class="net-stat-val" id="net-hw-val">Detecting...</span>
-                  </div>
                 </div>
+
+                <!-- Secondary Client Telemetry Drawer -->
+                <details class="net-details-drawer">
+                  <summary class="net-details-toggle">CLIENT DETAILS &#9662;</summary>
+                  <div class="net-stats-grid net-stats-extra">
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">PROTOCOL / TLS</span>
+                      <span class="net-stat-val" id="net-proto-val">Detecting...</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">VIEWPORT / TZ</span>
+                      <span class="net-stat-val" id="net-env-val">Detecting...</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">BROWSER / OS</span>
+                      <span class="net-stat-val" id="net-client-val">Detecting...</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">HARDWARE</span>
+                      <span class="net-stat-val" id="net-hw-val">Detecting...</span>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
           </div>
@@ -493,7 +474,7 @@
           <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true" inert></div>
         </section>
 
-        <section id="archives" class="bento-card theme-amber card--passive open-archive-modal clickable-card" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+        <section id="archives" class="bento-card theme-amber card--passive open-archive-modal clickable-card">
           <div class="bento-header header-split art-card-header">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -517,7 +498,7 @@
               </button>
             </div>
           </div>
-          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch">
+          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch" tabindex="0" role="button" aria-label="Open Art Archive gallery">
             <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
             <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
           </div>
@@ -526,7 +507,7 @@
               <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
               <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
             </div>
-            <div id="art-card-desc" class="bento-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</div>
+            <div id="art-card-desc" class="bento-desc clamp-2" hidden></div>
           </div>
         </section>
 
@@ -780,6 +761,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=40"></script>
+  <script src="js/main.js?v=41"></script>
 </body>
 </html>

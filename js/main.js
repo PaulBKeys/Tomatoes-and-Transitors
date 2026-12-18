@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V40 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V41 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -73,19 +73,19 @@ const SITE_CONFIG = {
     openers: [
       {
         prompt: '> PATCH // BENCH WARM',
-        html: '<p>Bench is warm, sensors nominal. Drop a temp/RH reading (like 78F 60% RH) or ask about pH, EC, or DLI.</p>'
+        html: '<p>Sensors nominal. Drop a temp/RH reading or pick a preset.</p>'
       },
       {
         prompt: '> PATCH // STANDING BY',
-        html: '<p>Standing by. Toss me a temp and humidity reading for instant VPD math, or hit one of the quick bench checks below.</p>'
+        html: '<p>Ready for VPD math, pH targets, EC, or DLI checks.</p>'
       },
       {
-        prompt: '> PATCH // READY FOR INPUT',
-        html: '<p>Tubes are glowing and the coffee&rsquo;s hot. Drop a tent reading, ask about coco/soil pH, or check target lighting.</p>'
+        prompt: '> PATCH // READY',
+        html: '<p>Coffee&rsquo;s hot. Enter a tent reading or hit a preset below.</p>'
       },
       {
         prompt: '> PATCH // CANOPY WATCH',
-        html: '<p>Local math board is live for VPD, pH, EC, DLI, and airflow. Ask away and I&rsquo;ll log the session.</p>'
+        html: '<p>Local VPD, pH, EC &amp; DLI math board is live.</p>'
       }
     ],
     replies: [
@@ -689,6 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let museumShuffleCount = 0;
 
   const archivesCard = document.getElementById('archives');
+  const artCardTouch = document.getElementById('art-card-touch');
   const artHeaderLabel = document.getElementById('art-header-label');
   const artCardThumb = document.getElementById('art-card-thumb');
   const artCardBackdrop = document.getElementById('art-card-backdrop');
@@ -709,7 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const artModeBtns = document.querySelectorAll('.art-mode-btn');
   const artShuffleBtns = document.querySelectorAll('.art-shuffle-btn');
 
-  bindCardKeyboard(archivesCard);
+  bindCardKeyboard(artCardTouch);
 
   const getActiveArtSource = () => {
     if (artMode === 'museum') return museumItems.length > 0 ? 'museum' : 'local';
@@ -1133,7 +1134,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   attachTouchSwipe(
-    document.getElementById('art-card-touch'),
+    artCardTouch,
     () => { stepArt(1); resetArtInterval(); },
     () => { stepArt(-1); resetArtInterval(); },
     '.art-mode-pills, .art-shuffle-btn'
@@ -1320,9 +1321,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const topModal = openList[openList.length - 1];
       const focusables = Array.from(
         topModal.querySelectorAll(
-          'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'a[href], button:not([disabled]), summary, input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
         )
-      ).filter(el => el.offsetParent !== null);
+      ).filter(el => el.getClientRects().length > 0);
 
       if (focusables.length === 0) {
         e.preventDefault();
@@ -1688,7 +1689,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const GH_CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
   const defaultLangSplit = SITE_CONFIG.github.defaultLangSplit;
 
-  const githubCard = document.getElementById('github-card');
   const githubCardRepoLink = document.getElementById('github-card-repo-link');
   const githubModal = document.getElementById('github-repo-modal');
   const githubModalRepoName = document.getElementById('github-modal-repo-name');
@@ -1699,8 +1699,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const githubModalLangBar = document.getElementById('github-modal-lang-bar');
   const githubModalLangLegend = document.getElementById('github-modal-lang-legend');
   const githubModalCommits = document.getElementById('github-modal-commits');
-
-  bindCardKeyboard(githubCard);
 
   if (githubCardRepoLink) githubCardRepoLink.href = GH_REPO_URL;
   if (githubModalRepoName) githubModalRepoName.textContent = GH_REPO_LABEL;
@@ -1886,7 +1884,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchGitHub();
 
   /* ------------------------------------------------------------------------
-     10. YouTube Audio Deck + Command Bar Now Playing Ticker
+     10. YouTube Audio Deck (Lazy-Loaded on Interaction) + Now Playing Ticker
      ------------------------------------------------------------------------ */
   const audioDeckCard = document.getElementById('audio-deck-card');
   const ytTrackCounter = document.getElementById('yt-track-counter');
@@ -1909,6 +1907,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
   if (ytTrackCounter) ytTrackCounter.hidden = true;
+  if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
+  if (ytTrackArtist) ytTrackArtist.textContent = 'Press Play to load deck';
 
   const YT_SVG_PLAY = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>`;
   const YT_SVG_PAUSE = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
@@ -1923,7 +1923,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let ytPendingAction = null;
   let ytProgressTimer = null;
   let ytConsecutiveErrors = 0;
-  let ytInitialCueDone = false;
   let ytMetaRetryTimers = [];
 
   const formatAudioTime = (sec) => {
@@ -1966,7 +1965,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const title = ytTrackTitle ? ytTrackTitle.textContent.trim() : '';
     const artist = ytTrackArtist ? ytTrackArtist.textContent.trim() : '';
-    const hasArtist = artist && artist !== 'Tomatoes & Transistors Mix';
+    const hasArtist = artist && artist !== 'Tomatoes & Transistors Mix' && artist !== 'Press Play to load deck';
     const label = title && hasArtist ? `${title} — ${artist}` : (title || 'T&T MIX PLAYING');
     if (navNowPlayingText) navNowPlayingText.textContent = label;
     navNowPlayingBtn.title = `Now playing: ${label} (click to pause)`;
@@ -2061,22 +2060,6 @@ document.addEventListener('DOMContentLoaded', () => {
       syncAudioProgress();
     }
 
-    if (ytPlayer && typeof ytPlayer.getPlaylist === 'function') {
-      const list = ytPlayer.getPlaylist();
-      if (Array.isArray(list) && list.length > 1 && !ytInitialCueDone && state === -1 && typeof ytPlayer.cuePlaylist === 'function') {
-        ytInitialCueDone = true;
-        const startIdx = Math.floor(Math.random() * list.length);
-        ytPlayer.cuePlaylist({
-          listType: 'playlist',
-          list: SITE_CONFIG.audio.playlistId,
-          index: startIdx
-        });
-        if (typeof ytPlayer.setShuffle === 'function') {
-          ytPlayer.setShuffle(true);
-        }
-      }
-    }
-
     const hasCounter = syncTrackCounter();
 
     let hasArtist = false;
@@ -2133,39 +2116,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  const runYtAction = (action, payload = null) => {
-    ytConsecutiveErrors = 0;
-    if (!ytPlayer || !ytReady) {
-      ytPendingAction = { action, payload };
-      return;
-    }
-    if (action === 'toggle') {
-      const state = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
-      if (state === 1) ytPlayer.pauseVideo();
-      else ytPlayer.playVideo();
-    } else if (action === 'next') {
-      ytPlayer.nextVideo();
-    } else if (action === 'prev') {
-      ytPlayer.previousVideo();
-    } else if (action === 'playAt' && typeof payload === 'number') {
+  const playRandomFromPlaylist = () => {
+    if (!ytPlayer || !ytReady) return;
+    const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
+    if (Array.isArray(list) && list.length > 1) {
+      const current = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
+      let randIdx = Math.floor(Math.random() * list.length);
+      if (randIdx === current) {
+        randIdx = (randIdx + 1) % list.length;
+      }
       if (typeof ytPlayer.playVideoAt === 'function') {
-        ytPlayer.playVideoAt(payload);
-      }
-    } else if (action === 'mute') {
-      if (ytPlayer.isMuted()) {
-        ytPlayer.unMute();
-        if (ytMuteBtn) {
-          ytMuteBtn.innerHTML = YT_SVG_VOL;
-          ytMuteBtn.classList.remove('is-muted');
-        }
-      } else {
-        ytPlayer.mute();
-        if (ytMuteBtn) {
-          ytMuteBtn.innerHTML = YT_SVG_MUTE;
-          ytMuteBtn.classList.add('is-muted');
-        }
+        ytPlayer.playVideoAt(randIdx);
+        return;
       }
     }
+    ytPlayer.playVideo();
   };
 
   const createYtPlayer = () => {
@@ -2185,28 +2150,32 @@ document.addEventListener('DOMContentLoaded', () => {
       events: {
         onReady: () => {
           ytReady = true;
-          const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
-          if (Array.isArray(list) && list.length > 1 && typeof ytPlayer.cuePlaylist === 'function') {
-            ytInitialCueDone = true;
-            const startIdx = Math.floor(Math.random() * list.length);
-            ytPlayer.cuePlaylist({
-              listType: 'playlist',
-              list: SITE_CONFIG.audio.playlistId,
-              index: startIdx
-            });
-          }
           if (typeof ytPlayer.setShuffle === 'function') {
             ytPlayer.setShuffle(true);
           }
 
-          syncAudioUI(-1);
-          scheduleAudioMetaSync();
-
           if (ytPendingAction) {
             const { action, payload } = ytPendingAction;
             ytPendingAction = null;
-            runYtAction(action, payload);
+            if (action === 'toggle' || action === 'shuffle') {
+              const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
+              if (Array.isArray(list) && list.length > 1 && typeof ytPlayer.loadPlaylist === 'function') {
+                const startIdx = Math.floor(Math.random() * list.length);
+                ytPlayer.loadPlaylist({
+                  listType: 'playlist',
+                  list: SITE_CONFIG.audio.playlistId,
+                  index: startIdx
+                });
+              } else {
+                ytPlayer.playVideo();
+              }
+            } else {
+              runYtAction(action, payload);
+            }
           }
+
+          syncAudioUI(-1);
+          scheduleAudioMetaSync();
         },
         onStateChange: (e) => {
           const complete = syncAudioUI(e.data);
@@ -2243,12 +2212,51 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(tag);
   };
 
-  initYouTubeAudio();
+  const runYtAction = (action, payload = null) => {
+    ytConsecutiveErrors = 0;
+    if (!ytPlayer || !ytReady) {
+      ytPendingAction = { action, payload };
+      if (ytTrackTitle && action !== 'mute') ytTrackTitle.textContent = 'Loading YouTube Deck...';
+      if (ytTrackArtist && action !== 'mute') ytTrackArtist.textContent = 'Connecting playlist...';
+      initYouTubeAudio();
+      return;
+    }
+    if (action === 'toggle') {
+      const state = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+      if (state === 1) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else if (action === 'next') {
+      ytPlayer.nextVideo();
+    } else if (action === 'prev') {
+      ytPlayer.previousVideo();
+    } else if (action === 'shuffle') {
+      playRandomFromPlaylist();
+    } else if (action === 'playAt' && typeof payload === 'number') {
+      if (typeof ytPlayer.playVideoAt === 'function') {
+        ytPlayer.playVideoAt(payload);
+      }
+    } else if (action === 'mute') {
+      if (ytPlayer.isMuted()) {
+        ytPlayer.unMute();
+        if (ytMuteBtn) {
+          ytMuteBtn.innerHTML = YT_SVG_VOL;
+          ytMuteBtn.classList.remove('is-muted');
+        }
+      } else {
+        ytPlayer.mute();
+        if (ytMuteBtn) {
+          ytMuteBtn.innerHTML = YT_SVG_MUTE;
+          ytMuteBtn.classList.add('is-muted');
+        }
+      }
+    }
+  };
 
   if (ytPlayBtn) ytPlayBtn.addEventListener('click', () => runYtAction('toggle'));
   if (navNowPlayingBtn) navNowPlayingBtn.addEventListener('click', () => runYtAction('toggle'));
   if (ytNextBtn) ytNextBtn.addEventListener('click', () => runYtAction('next'));
   if (ytPrevBtn) ytPrevBtn.addEventListener('click', () => runYtAction('prev'));
+  if (ytShuffleBtn) ytShuffleBtn.addEventListener('click', () => runYtAction('shuffle'));
   if (ytMuteBtn) ytMuteBtn.addEventListener('click', () => runYtAction('mute'));
 
   if (ytProgressTrack) {
@@ -2262,20 +2270,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
       ytPlayer.seekTo(duration * ratio, true);
       syncAudioProgress();
-    });
-  }
-
-  if (ytShuffleBtn) {
-    ytShuffleBtn.addEventListener('click', () => {
-      if (!ytPlayer || !ytReady || typeof ytPlayer.getPlaylist !== 'function') return;
-      const list = ytPlayer.getPlaylist();
-      if (!Array.isArray(list) || list.length <= 1) return;
-      const current = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : 0;
-      let randIdx = current;
-      while (randIdx === current) {
-        randIdx = Math.floor(Math.random() * list.length);
-      }
-      runYtAction('playAt', randIdx);
     });
   }
 
