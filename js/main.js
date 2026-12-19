@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V41 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V42 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -8,7 +8,7 @@ const SITE_CONFIG = {
 
   audio: {
     playlistId: 'PLSebMVy5d6tw',
-    playlistUrl: 'https://music.youtube.com/playlist?list=PLSebMVy5d6tw'
+    playlistUrl: 'https://music.youtube.com/playlist?list=PLSebMVy5d6tw&si=uvTjkJjl_xY5oSMp&drli=1'
   },
 
   network: {
@@ -39,6 +39,20 @@ const SITE_CONFIG = {
     defaultLangSplit: { html: 19, css: 38, js: 43 },
     fallbackCommits: [
       {
+        dateStr: '[2026-12-18]',
+        hash: '8ed595a',
+        msg: 'UI_Polish_V41: Tighter copy, glass nav, YT lazy-load & a11y',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
+      {
+        dateStr: '[2026-12-16]',
+        hash: 'dfb2b3f',
+        msg: 'UI_Polish_V40: 3-2-3 layout consolidation, dual-bay telemetry & mobile nav polish',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
+      {
         dateStr: '[2026-12-16]',
         hash: '4efe373',
         msg: 'UI_Polish_V38: PATCH local VPD/grow engine, framed project copy, audio metadata & CSS fixes',
@@ -49,20 +63,6 @@ const SITE_CONFIG = {
         dateStr: '[2026-12-16]',
         hash: '1f5f468',
         msg: 'Hotfix_About_Img: Match lowercase abmethumb.png path for GitHub Pages',
-        author: 'PaulBKeys',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
-      },
-      {
-        dateStr: '[2026-12-15]',
-        hash: 'd25fc62',
-        msg: 'UI_Polish_V27: Machined UI, 3-font stack, single-row stereo deck & PATCH stepper',
-        author: 'PaulBKeys',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
-      },
-      {
-        dateStr: '[2026-12-14]',
-        hash: 'fd51be4',
-        msg: 'UI_Polish_V26',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       }
@@ -441,6 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
     activeModals.delete(modal);
     if (activeModals.size === 0) {
       document.body.style.overflow = '';
+      document.body.classList.remove('modal-open');
       document.querySelectorAll('.dock-nav-link').forEach(link => {
         link.classList.toggle('active', link.getAttribute('data-target') === 'home');
       });
@@ -462,6 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.display = 'flex';
     activeModals.add(modal);
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
     syncBackToTop();
     const closeBtn = modal.querySelector('.close-btn');
     if (closeBtn) closeBtn.focus();
@@ -1908,7 +1910,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
   if (ytTrackCounter) ytTrackCounter.hidden = true;
   if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
-  if (ytTrackArtist) ytTrackArtist.textContent = 'Press Play to load deck';
+  if (ytTrackArtist) ytTrackArtist.textContent = 'Ready to play';
 
   const YT_SVG_PLAY = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>`;
   const YT_SVG_PAUSE = `<svg class="yt-ctrl-svg yt-play-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
@@ -1965,7 +1967,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const title = ytTrackTitle ? ytTrackTitle.textContent.trim() : '';
     const artist = ytTrackArtist ? ytTrackArtist.textContent.trim() : '';
-    const hasArtist = artist && artist !== 'Tomatoes & Transistors Mix' && artist !== 'Press Play to load deck';
+    const hasArtist = artist && artist !== 'Tomatoes & Transistors Mix' && artist !== 'Ready to play';
     const label = title && hasArtist ? `${title} — ${artist}` : (title || 'T&T MIX PLAYING');
     if (navNowPlayingText) navNowPlayingText.textContent = label;
     navNowPlayingBtn.title = `Now playing: ${label} (click to pause)`;
@@ -2185,6 +2187,10 @@ document.addEventListener('DOMContentLoaded', () => {
           ytConsecutiveErrors++;
           if (ytConsecutiveErrors <= YT_MAX_CONSECUTIVE_ERRORS && ytPlayer && typeof ytPlayer.nextVideo === 'function') {
             ytPlayer.nextVideo();
+          } else {
+            if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
+            if (ytTrackArtist) ytTrackArtist.textContent = 'Open playlist via YT \u2197';
+            syncAudioUI(-1);
           }
         }
       }
@@ -2209,6 +2215,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const tag = document.createElement('script');
     tag.src = 'https://www.youtube.com/iframe_api';
     tag.async = true;
+    tag.onerror = () => {
+      ytApiRequested = false;
+      ytPendingAction = null;
+      if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
+      if (ytTrackArtist) ytTrackArtist.textContent = 'Offline — open YT \u2197';
+    };
     document.head.appendChild(tag);
   };
 
@@ -2216,8 +2228,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ytConsecutiveErrors = 0;
     if (!ytPlayer || !ytReady) {
       ytPendingAction = { action, payload };
-      if (ytTrackTitle && action !== 'mute') ytTrackTitle.textContent = 'Loading YouTube Deck...';
-      if (ytTrackArtist && action !== 'mute') ytTrackArtist.textContent = 'Connecting playlist...';
+      if (ytTrackTitle && action !== 'mute') ytTrackTitle.textContent = 'Loading Deck...';
+      if (ytTrackArtist && action !== 'mute') ytTrackArtist.textContent = 'Connecting...';
       initYouTubeAudio();
       return;
     }
@@ -2663,10 +2675,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     12. Theme Switcher (Single-Key Sun / Moon Toggle)
+     12. Theme Switcher (Single-Key Sun / Moon Toggle + Mobile Theme-Color)
      ------------------------------------------------------------------------ */
   const THEME_STORAGE_KEY = SITE_CONFIG.storageKeys.theme;
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   const applyTheme = (themeId) => {
     const isLight = themeId === 'light';
@@ -2674,6 +2687,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.setAttribute('data-theme', 'light');
     } else {
       document.documentElement.removeAttribute('data-theme');
+    }
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isLight ? '#e5dfd2' : '#0a0f0e');
     }
 
     if (themeToggleBtn) {

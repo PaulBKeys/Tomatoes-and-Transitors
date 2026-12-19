@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b110e">
 
   <!-- Primary Meta & SEO -->
   <title>Paul Keys | Tomatoes &amp; Transistors</title>
@@ -73,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=41">
+  <link rel="stylesheet" href="css/style.css?v=42">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -97,9 +98,9 @@
       <nav class="dock-nav" aria-label="Main Navigation">
         <div id="dock-nav-tray" class="dock-nav-tray">
           <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
-          <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects">PROJECTS</a>
-          <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth">GROWTH</a>
-          <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives">ARCHIVES</a>
+          <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects" aria-haspopup="dialog">PROJECTS</a>
+          <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth" aria-haspopup="dialog">GROWTH</a>
+          <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives" aria-haspopup="dialog">ARCHIVES</a>
         </div>
       </nav>
 
@@ -112,7 +113,7 @@
       </div>
 
       <div class="hero-utility-pill">
-        <button type="button" id="contact-trigger-btn" class="utility-contact-btn open-contact-modal" title="Get in touch with Paul Keys" aria-label="Get in touch">
+        <button type="button" id="contact-trigger-btn" class="utility-contact-btn open-contact-modal" title="Get in touch with Paul Keys" aria-label="Get in touch" aria-haspopup="dialog">
           <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
@@ -163,18 +164,19 @@
             </span>
           </h1>
 
-          <div id="about-card" class="identity-bio-block open-about-modal clickable-card" tabindex="0" role="button" aria-label="Open full biography for Paul Keys">
+          <div id="about-card" class="identity-bio-block open-about-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full biography for Paul Keys">
             <div class="identity-bio-top">
               <img src="images/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar">
               <div class="identity-bio-meta">
-                <div class="bento-title title-tight">Paul Keys</div>
+                <div class="identity-name-row">
+                  <div class="bento-title title-tight">Paul Keys</div>
+                  <span class="identity-pill identity-pill--open">
+                    <span class="status-dot" aria-hidden="true"></span>OPEN TO WORK
+                  </span>
+                </div>
                 <div class="about-role-sub">Networking Student &bull; Ex-Avionics/Diesel</div>
               </div>
-              <span class="hud-badge hud-action-badge identity-bio-btn">BIO &#8599;</span>
-            </div>
-
-            <div class="identity-status-pills" aria-label="Profile highlights">
-              <span class="identity-pill identity-pill--open">OPEN TO WORK</span>
+              <span class="hud-badge hud-action-badge identity-bio-btn" aria-hidden="true">BIO &#8599;</span>
             </div>
           </div>
         </header>
@@ -191,7 +193,7 @@
                 <button type="button" id="gb-next-btn" class="gb-step-btn" title="Next chat" aria-label="Next chat" disabled>&#8250;</button>
               </div>
               <button type="button" id="gb-clear-btn" class="hud-badge gb-clear-btn" title="Reset to welcome screen">CLR</button>
-              <button type="button" id="gb-log-btn" class="hud-badge hud-action-badge open-grow-log-modal" title="View full session log">LOG &#8599;</button>
+              <button type="button" id="gb-log-btn" class="hud-badge hud-action-badge open-grow-log-modal" title="View full session log" aria-haspopup="dialog" aria-label="Open PATCH session log modal">LOG &#8599;</button>
             </div>
           </div>
 
@@ -254,7 +256,7 @@
       <!-- CENTER STAGE: Unified Workbench Hero + Featured Project, Unified Dual-Bay Telemetry -->
       <section class="stage-center" aria-label="Workbench Highlights">
 
-        <article id="projects" class="bento-card theme-red hero-project-card card--hero open-project-modal clickable-card" tabindex="0" role="button" aria-label="Open Tomatoes &amp; Transistors case study">
+        <article id="projects" class="bento-card theme-red hero-project-card card--hero open-project-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Tomatoes &amp; Transistors case study">
           <div class="bento-header header-split hero-stage-header">
             <div class="header-title-group">
               <span class="dot"></span>
@@ -262,7 +264,7 @@
             </div>
             <div class="header-controls-group">
               <span class="hud-meta-text hero-shop-tag">SHOP_V2</span>
-              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
+              <span class="hud-badge hud-action-badge" aria-hidden="true">FULL VIEW &#8599;</span>
             </div>
           </div>
 
@@ -291,7 +293,7 @@
             </div>
             <div class="header-controls-group">
               <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
-              <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
+              <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
             </div>
           </div>
 
@@ -302,7 +304,7 @@
                 Syncing repository telemetry...
               </div>
               <div class="github-card-footer">
-                <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub">VIEW REPOSITORY ON GITHUB &#8599;</a>
+                <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">VIEW REPOSITORY ON GITHUB &#8599;</a>
               </div>
             </div>
 
@@ -384,7 +386,7 @@
       <!-- RIGHT RAIL: Ambient Feed, Audio Deck, Art Archive -->
       <aside class="rail-right">
 
-        <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-label="Open Ambient Feed full view">
+        <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
           <div class="bento-header header-split live-feed-header">
             <div class="header-title-group">
               <span class="dot pulse-dot"></span>
@@ -393,7 +395,7 @@
             </div>
             <div class="header-controls-group">
               <span id="garden-clock" class="hud-meta-text hud-time">00:00:00</span>
-              <span class="hud-badge hud-action-badge">FULL VIEW &#8599;</span>
+              <span class="hud-badge hud-action-badge" aria-hidden="true">FULL VIEW &#8599;</span>
             </div>
           </div>
           <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
@@ -409,7 +411,7 @@
             </div>
             <div class="header-controls-group">
               <span class="hud-meta-text yt-track-counter" id="yt-track-counter" hidden>TRK --/--</span>
-              <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="hud-badge yt-header-btn" title="Open playlist on YouTube Music">YT &#8599;</a>
+              <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw&amp;si=uvTjkJjl_xY5oSMp&amp;drli=1" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="hud-badge yt-header-btn" title="Open playlist on YouTube Music" aria-label="Open playlist on YouTube Music (opens in new tab)">YT &#8599;</a>
             </div>
           </div>
 
@@ -418,8 +420,8 @@
               <div class="yt-track-row">
                 <img src="images/HeroBan.png" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb">
                 <div class="yt-track-meta">
-                  <div class="yt-track-title clamp-1" id="yt-track-title">Shuffling Mix...</div>
-                  <div class="yt-track-artist clamp-1" id="yt-track-artist">Tomatoes &amp; Transistors Mix</div>
+                  <div class="yt-track-title clamp-1" id="yt-track-title">T&amp;T Workshop Mix</div>
+                  <div class="yt-track-artist clamp-1" id="yt-track-artist">Ready to play</div>
                 </div>
               </div>
 
@@ -498,7 +500,7 @@
               </button>
             </div>
           </div>
-          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch" tabindex="0" role="button" aria-label="Open Art Archive gallery">
+          <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Art Archive gallery">
             <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img">
             <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img">
           </div>
@@ -761,6 +763,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=41"></script>
+  <script src="js/main.js?v=42"></script>
 </body>
 </html>
