@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V42 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V46 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -36,8 +36,15 @@ const SITE_CONFIG = {
     repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
     apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
     commitLimit: 10,
-    defaultLangSplit: { html: 19, css: 38, js: 43 },
+    defaultLangSplit: { html: 18, css: 40, js: 42 },
     fallbackCommits: [
+      {
+        dateStr: '[2026-12-18]',
+        hash: '9858c88',
+        msg: 'UI_Polish_V42: Profile, Light Mode & mobile',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+      },
       {
         dateStr: '[2026-12-18]',
         hash: '8ed595a',
@@ -56,13 +63,6 @@ const SITE_CONFIG = {
         dateStr: '[2026-12-16]',
         hash: '4efe373',
         msg: 'UI_Polish_V38: PATCH local VPD/grow engine, framed project copy, audio metadata & CSS fixes',
-        author: 'PaulBKeys',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
-      },
-      {
-        dateStr: '[2026-12-16]',
-        hash: '1f5f468',
-        msg: 'Hotfix_About_Img: Match lowercase abmethumb.png path for GitHub Pages',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       }
@@ -109,7 +109,7 @@ const SITE_CONFIG = {
     {
       tag: 'DUAL MONITOR // LIVE DEV',
       title: 'Tomatoes & Transistors: Dual-Monitor Live Debugging',
-      desc: 'Side-by-side layout tuning and visual QA across the live bento dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
+      desc: 'Side-by-side layout tuning and visual QA across the live telemetry dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
       pills: ['VS Code', 'Chrome DevTools', 'Visual QA', 'Responsive CSS Grid', 'Live Server'],
       notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
       img: 'images/Site_VS_Dual.png'
@@ -584,7 +584,6 @@ document.addEventListener('DOMContentLoaded', () => {
      4. Featured Project Case Study Modal (3-Slide Gallery)
      ------------------------------------------------------------------------ */
   const projectsData = SITE_CONFIG.projects;
-  const projectsCard = document.getElementById('projects');
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
   const modalProjHeading = document.getElementById('modal-project-heading');
@@ -596,8 +595,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentSlide = 0;
   let projectsPreloaded = false;
-
-  bindCardKeyboard(projectsCard);
 
   const preloadProjectShots = () => {
     if (projectsPreloaded) return;
@@ -1886,10 +1883,9 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchGitHub();
 
   /* ------------------------------------------------------------------------
-     10. YouTube Audio Deck (Lazy-Loaded on Interaction) + Now Playing Ticker
+     10. Docked YouTube Audio Deck (Lazy-Loaded on Interaction)
      ------------------------------------------------------------------------ */
   const audioDeckCard = document.getElementById('audio-deck-card');
-  const ytTrackCounter = document.getElementById('yt-track-counter');
   const ytTrackThumb = document.getElementById('yt-track-thumb');
   const ytTrackTitle = document.getElementById('yt-track-title');
   const ytTrackArtist = document.getElementById('yt-track-artist');
@@ -1904,11 +1900,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const ytProgressTrack = document.getElementById('yt-progress-track');
   const ytProgressFill = document.getElementById('yt-progress-fill');
   const ytHostEl = document.getElementById('yt-audio-host');
-  const navNowPlayingBtn = document.getElementById('nav-now-playing');
-  const navNowPlayingText = document.getElementById('nav-now-playing-text');
 
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
-  if (ytTrackCounter) ytTrackCounter.hidden = true;
   if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
   if (ytTrackArtist) ytTrackArtist.textContent = 'Ready to play';
 
@@ -1944,47 +1937,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return cleaned || 'Tomatoes & Transistors Mix';
   };
 
-  const syncTrackCounter = () => {
-    if (!ytTrackCounter || !ytPlayer || typeof ytPlayer.getPlaylist !== 'function') return false;
-    const list = ytPlayer.getPlaylist();
-    const idx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
-    if (Array.isArray(list) && list.length > 0) {
-      const safeIdx = idx >= 0 ? idx : 0;
-      const curStr = String(safeIdx + 1).padStart(2, '0');
-      const totalStr = String(list.length).padStart(2, '0');
-      ytTrackCounter.textContent = `TRK ${curStr}/${totalStr}`;
-      ytTrackCounter.hidden = false;
-      return true;
-    }
-    return false;
-  };
-
-  const syncNavNowPlaying = (isPlaying) => {
-    if (!navNowPlayingBtn) return;
-    if (!isPlaying) {
-      navNowPlayingBtn.hidden = true;
-      return;
-    }
-    const title = ytTrackTitle ? ytTrackTitle.textContent.trim() : '';
-    const artist = ytTrackArtist ? ytTrackArtist.textContent.trim() : '';
-    const hasArtist = artist && artist !== 'Tomatoes & Transistors Mix' && artist !== 'Ready to play';
-    const label = title && hasArtist ? `${title} — ${artist}` : (title || 'T&T MIX PLAYING');
-    if (navNowPlayingText) navNowPlayingText.textContent = label;
-    navNowPlayingBtn.title = `Now playing: ${label} (click to pause)`;
-    navNowPlayingBtn.hidden = false;
-  };
-
   const fetchTrackArtistFallback = async (videoId) => {
     if (!videoId || !ytTrackArtist) return;
 
     if (ytArtistCache.has(videoId)) {
       const cached = ytArtistCache.get(videoId);
-      if (cached) {
-        ytTrackArtist.textContent = cached;
-        if (ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
-          syncNavNowPlaying(true);
-        }
-      }
+      if (cached) ytTrackArtist.textContent = cached;
       return;
     }
 
@@ -2002,9 +1960,6 @@ document.addEventListener('DOMContentLoaded', () => {
           : null;
         if (!activeId || activeId === videoId) {
           ytTrackArtist.textContent = cleaned;
-          if (ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
-            syncNavNowPlaying(true);
-          }
         }
       }
     } catch (e) {}
@@ -2034,10 +1989,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ytTimeDuration) ytTimeDuration.textContent = formatAudioTime(duration);
     if (ytProgressFill) ytProgressFill.style.width = `${pct.toFixed(1)}%`;
     if (ytProgressTrack) ytProgressTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
-
-    if (ytTrackCounter && ytTrackCounter.hidden) {
-      syncTrackCounter();
-    }
   };
 
   const startAudioProgressTimer = () => {
@@ -2062,14 +2013,14 @@ document.addEventListener('DOMContentLoaded', () => {
       syncAudioProgress();
     }
 
-    const hasCounter = syncTrackCounter();
-
+    let hasTitle = false;
     let hasArtist = false;
     if (ytPlayer && typeof ytPlayer.getVideoData === 'function') {
       const vData = ytPlayer.getVideoData();
       if (vData) {
         if (ytTrackTitle && vData.title) {
           ytTrackTitle.textContent = vData.title;
+          hasTitle = true;
         }
         if (ytTrackArtist) {
           if (vData.author) {
@@ -2101,8 +2052,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    syncNavNowPlaying(isPlaying);
-    return hasCounter && hasArtist;
+    return hasTitle && hasArtist;
   };
 
   const scheduleAudioMetaSync = () => {
@@ -2265,7 +2215,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (ytPlayBtn) ytPlayBtn.addEventListener('click', () => runYtAction('toggle'));
-  if (navNowPlayingBtn) navNowPlayingBtn.addEventListener('click', () => runYtAction('toggle'));
   if (ytNextBtn) ytNextBtn.addEventListener('click', () => runYtAction('next'));
   if (ytPrevBtn) ytPrevBtn.addEventListener('click', () => runYtAction('prev'));
   if (ytShuffleBtn) ytShuffleBtn.addEventListener('click', () => runYtAction('shuffle'));
@@ -3045,5 +2994,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderPatchEntry();
+  }
+
+  /* ------------------------------------------------------------------------
+     15. Editorial Band Scroll Reveal (Progressive Enhancement)
+     ------------------------------------------------------------------------ */
+  const revealBands = document.querySelectorAll('.reveal-band');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (revealBands.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const bandObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -28px 0px'
+    });
+
+    revealBands.forEach(band => {
+      const rect = band.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.92) {
+        band.classList.add('reveal-ready');
+        bandObserver.observe(band);
+      }
+    });
   }
 });
