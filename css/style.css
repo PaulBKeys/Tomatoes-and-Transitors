@@ -3867,3 +3867,24 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+/* PATCH Edge AI Loading & Multi-Paragraph Log Polish */
+.gb-loading-line {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-green);
+  animation: statusPulse 1.4s ease-in-out infinite;
+}
+
+.gb-send-btn:disabled,
+.gb-chip-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.gb-log-answer p {
+  margin: 0 0 8px;
+}
+
+.gb-log-answer p:last-child {
+  margin-bottom: 0;
+}

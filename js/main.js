@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V46 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V47 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -70,30 +70,30 @@ const SITE_CONFIG = {
   },
 
   patch: {
+    endpoint: 'https://patch-agent.ashtreyhead.workers.dev/',
+    timeoutMs: 15000,
     openers: [
       {
         prompt: '> PATCH // BENCH WARM',
-        html: '<p>Sensors nominal. Drop a temp/RH reading or pick a preset.</p>'
+        html: '<p>Sensors nominal. Drop a temp/RH reading, pick a preset, or ask anything.</p>'
       },
       {
         prompt: '> PATCH // STANDING BY',
-        html: '<p>Ready for VPD math, pH targets, EC, or DLI checks.</p>'
+        html: '<p>Local VPD/pH/EC/DLI math + live Edge AI online. What are we working on?</p>'
       },
       {
         prompt: '> PATCH // READY',
-        html: '<p>Coffee&rsquo;s hot. Enter a tent reading or hit a preset below.</p>'
+        html: '<p>Coffee&rsquo;s hot. Enter a tent reading, hit a preset, or ask a general question.</p>'
       },
       {
         prompt: '> PATCH // CANOPY WATCH',
-        html: '<p>Local VPD, pH, EC &amp; DLI math board is live.</p>'
+        html: '<p>Local math board &amp; Cloudflare Edge AI uplink are live.</p>'
       }
     ],
     replies: [
-      "<strong>BENCH NOTE:</strong> That one is outside my local lookup table. Drop a temp/RH reading for VPD math, or ask about pH, EC, DLI, airflow, watering, or pests.",
-      "<strong>WORKSHOP QUIP:</strong> My local ROM covers VPD math, pH, EC, DLI, watering, and IPM. For anything else, check the leaves, trust your gut, and don&rsquo;t overwater.",
-      "<strong>CANOPY SCAN:</strong> Outside my baseline table for now. Try something like <em>&ldquo;76F 55% RH&rdquo;</em>, <em>&ldquo;soil pH&rdquo;</em>, or <em>&ldquo;flower DLI&rdquo;</em>.",
-      "<strong>SOLENOID ALERT:</strong> Sounds like a classic case of &lsquo;two more weeks.&rsquo; If you want hard numbers, feed me a temp/RH pair or a pH, EC, or lighting question.",
-      "<strong>BENCH LOG:</strong> Running on local lookup tables and black coffee right now. Toss me a temp and humidity reading and I&rsquo;ll crunch your Air &amp; Leaf VPD."
+      "<strong>BENCH NOTE:</strong> Edge uplink is offline right now. Drop a temp/RH reading for local VPD math, or ask about pH, EC, DLI, airflow, watering, or pests.",
+      "<strong>WORKSHOP QUIP:</strong> Edge link timed out—falling back to local ROM (VPD, pH, EC, DLI, watering, and IPM). Try again in a moment.",
+      "<strong>CANOPY SCAN:</strong> Couldn&rsquo;t reach the Cloudflare Worker. Local math is still online—try <em>&ldquo;76F 55% RH&rdquo;</em>, <em>&ldquo;soil pH&rdquo;</em>, or <em>&ldquo;flower DLI&rdquo;</em>."
     ]
   },
 
@@ -2681,10 +2681,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     14. PATCH // GROW BENCH (LOCAL HORTICULTURE ENGINE + SESSION LOG)
+     14. PATCH // GROW BENCH (LOCAL HORTICULTURE ENGINE + EDGE AI + LOG)
      ------------------------------------------------------------------------ */
   const growAgentForm = document.getElementById('grow-agent-form');
   const growAgentInput = document.getElementById('grow-agent-input');
+  const growAgentSend = document.getElementById('grow-agent-send');
   const growAgentScreen = document.getElementById('grow-agent-screen');
   const gbPromptEcho = document.getElementById('gb-prompt-echo');
   const gbResponseBody = document.getElementById('gb-response-body');
@@ -2702,10 +2703,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (growAgentForm && growAgentInput && gbPromptEcho && gbResponseBody) {
     const patchOpeners = SITE_CONFIG.patch.openers;
     const patchReplies = SITE_CONFIG.patch.replies;
+    const patchEndpoint = SITE_CONFIG.patch.endpoint;
+    const patchTimeoutMs = SITE_CONFIG.patch.timeoutMs || 15000;
 
     let lastOpenerIdx = -1;
     let lastReplyIdx = -1;
     let logCopyResetTimer = null;
+    let patchBusy = false;
 
     const pickRandomOpener = () => {
       let idx;
@@ -2728,6 +2732,22 @@ document.addEventListener('DOMContentLoaded', () => {
       } while (idx === lastReplyIdx && patchReplies.length > 1);
       lastReplyIdx = idx;
       return patchReplies[idx];
+    };
+
+    const formatEdgeProseToHtml = (rawText = '') => {
+      const cleaned = String(rawText || '').trim();
+      if (!cleaned) return '<p>No response returned from PATCH Edge.</p>';
+
+      return cleaned
+        .split(/\n{2,}/)
+        .map(block => {
+          const safe = escapeHtml(block.trim())
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.+?)\*/g, '<em>$1</em>')
+            .replace(/\n/g, '<br>');
+          return `<p>${safe}</p>`;
+        })
+        .join('');
     };
 
     const calculateVpdReply = (rawInput) => {
@@ -2779,7 +2799,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return `<strong>VPD CALC (${tempLabel} @ ${rh}% RH):</strong> Air VPD <strong>${airVpd.toFixed(2)} kPa</strong> | Leaf VPD (~-2&deg;F): <strong>${leafVpd.toFixed(2)} kPa</strong>. ${zone}`;
     };
 
-    const resolvePatchReply = (rawQuestion) => {
+    const resolveLocalPatchReply = (rawQuestion) => {
       const vpdResult = calculateVpdReply(rawQuestion);
       if (vpdResult) return vpdResult;
 
@@ -2795,7 +2815,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return '<strong>SOIL pH TARGET:</strong> Aim for <strong>6.2 to 6.8</strong> in soil or peat mixes (around 6.5-6.6 keeps potassium and calcium unlocked for heavy fruiting tomatoes).';
       }
 
-      if (/\bdli\b|\bppfd\b|\bpar\b|light|led|lux/.test(q)) {
+      if (/\bdli\b|\bppfd\b|\bpar\b/.test(q)) {
         if (/veg|vegetative|seedling|clone/.test(q)) {
           return '<strong>VEG DLI TARGET:</strong> Aim for <strong>25-35 mol/m&sup2;/day</strong> (roughly 400-600 PPFD on 18/6). Seedlings prefer 12-18 DLI (200-300 PPFD).';
         }
@@ -2809,29 +2829,39 @@ document.addEventListener('DOMContentLoaded', () => {
         return '<strong>LEAF VPD TARGETS:</strong> Seedlings <strong>0.4-0.8 kPa</strong>, Veg <strong>0.8-1.2 kPa</strong>, Flower/Fruit <strong>1.2-1.5 kPa</strong>. Type any temp and RH (like <em>78F 60% RH</em>) for instant math.';
       }
 
-      if (/\bec\b|\bppm\b|runoff|feed|nute|nutrient|fertiliz|calmag|calcium|magnesium|potassium|nitrogen/.test(q)) {
+      if (/\bec\b|\bppm\b|\brunoff\b/.test(q)) {
         return '<strong>EC &amp; RUNOFF CHECK:</strong> Seedlings 0.4-0.8 EC, Veg 1.2-1.8 EC, Heavy Fruiting 1.8-2.4 EC. If runoff EC climbs more than 0.4 above input, back off feed strength or water to 15-20% runoff.';
       }
 
-      if (/water|droop|wilt|dryback|overwater|underwater|perlite|soil|pot|bag/.test(q)) {
-        return '<strong>WATERING &amp; ROOT ZONE:</strong> Lift the pot to read dryback instead of watering on a strict timer. Heavy pot + drooping leaves = overwatered; light pot + limp stems = underwatered. Mix 25-35% perlite/pumice for oxygen.';
-      }
-
-      if (/airflow|exhaust|fan|mold|mildew|humidity|temp|vent|duct/.test(q)) {
-        return '<strong>CANOPY AIRFLOW:</strong> Aim for 1-3 tent air exchanges per minute via exhaust, plus gentle oscillating circulation across and below the canopy so leaves flutter lightly without windburn.';
-      }
-
-      if (/pest|mite|gnat|aphid|thrip|bug|sticky|ipm/.test(q)) {
-        return '<strong>IPM BASELINE:</strong> Yellow sticky cards catch early fungus gnats, and BTI (mosquito bits) breaks their soil cycle. For spider mites, cool the tent, boost airflow, and check leaf undersides before spraying.';
-      }
-
-      return pickFallbackQuip();
+      return null;
     };
 
     let patchHistory = [pickRandomOpener()];
     let patchIndex = 0;
 
     const getLoggedEntries = () => patchHistory.filter(entry => !entry.isOpener);
+
+    const buildEdgeHistoryPayload = () => {
+      const recent = getLoggedEntries().slice(-4);
+      const turns = [];
+      recent.forEach(entry => {
+        turns.push({ role: 'user', text: entry.question });
+        turns.push({ role: 'model', text: htmlToPlainText(entry.html) });
+      });
+      return turns;
+    };
+
+    const setPatchBusy = (busy) => {
+      patchBusy = busy;
+      growAgentInput.disabled = busy;
+      if (growAgentSend) {
+        growAgentSend.disabled = busy;
+        growAgentSend.textContent = busy ? '...' : 'ASK \u21B5';
+      }
+      gbChipBtns.forEach(btn => {
+        btn.disabled = busy;
+      });
+    };
 
     const buildPlainTextLog = (entries) => {
       const today = new Date().toISOString().slice(0, 10);
@@ -2886,27 +2916,72 @@ document.addEventListener('DOMContentLoaded', () => {
       renderPatchLogModal();
     };
 
-    const submitPatchQuestion = (rawQuestion) => {
+    const submitPatchQuestion = async (rawQuestion) => {
+      if (patchBusy) return;
       const question = String(rawQuestion || '').trim();
       if (!question) return;
 
-      const replyHtml = resolvePatchReply(question);
       const timestamp = new Date().toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit'
       });
 
+      const localReplyHtml = resolveLocalPatchReply(question);
+      if (localReplyHtml) {
+        patchHistory.push({
+          isOpener: false,
+          question,
+          prompt: `> ${question}`,
+          html: `<p>${localReplyHtml}</p>`,
+          time: timestamp
+        });
+        patchIndex = patchHistory.length - 1;
+        growAgentInput.value = '';
+        renderPatchEntry();
+        return;
+      }
+
+      // Route general questions to Cloudflare Edge AI Worker
+      const historyPayload = buildEdgeHistoryPayload();
+      growAgentInput.value = '';
+      setPatchBusy(true);
+      gbPromptEcho.textContent = `> ${question}`;
+      gbResponseBody.innerHTML = '<p class="gb-loading-line">Querying PATCH Edge...</p>';
+      if (growAgentScreen) growAgentScreen.scrollTop = 0;
+
+      let finalHtml = '';
+      try {
+        const res = await fetchWithTimeout(
+          patchEndpoint,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: question, history: historyPayload })
+          },
+          patchTimeoutMs
+        );
+        const data = await res.json();
+        if (!res.ok || !data || !data.answer) {
+          throw new Error(data?.error || 'Edge proxy error');
+        }
+        finalHtml = formatEdgeProseToHtml(data.answer);
+      } catch (err) {
+        finalHtml = `<p>${pickFallbackQuip()}</p>`;
+      } finally {
+        setPatchBusy(false);
+      }
+
       patchHistory.push({
         isOpener: false,
         question,
         prompt: `> ${question}`,
-        html: `<p>${replyHtml}</p>`,
+        html: finalHtml,
         time: timestamp
       });
       patchIndex = patchHistory.length - 1;
-      growAgentInput.value = '';
       renderPatchEntry();
+      growAgentInput.focus();
     };
 
     growAgentForm.addEventListener('submit', (e) => {
@@ -2941,6 +3016,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (gbClearBtn) {
       gbClearBtn.addEventListener('click', () => {
+        if (patchBusy) return;
         patchHistory = [pickRandomOpener()];
         patchIndex = 0;
         growAgentInput.value = '';
