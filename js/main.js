@@ -76,7 +76,7 @@ const SITE_CONFIG = {
     openers: [
       {
         prompt: '> PATCH // BENCH WARM',
-        html: '<p>Sensors nominal. Drop a temp/RH reading, pick a preset, or ask anything.</p>'
+        html: '<p>Sensors nominal. Drop a temp/RH reading or ask anything.</p>'
       },
       {
         prompt: '> PATCH // STANDING BY',
@@ -84,7 +84,7 @@ const SITE_CONFIG = {
       },
       {
         prompt: '> PATCH // READY',
-        html: '<p>Coffee&rsquo;s hot. Enter a tent reading, hit a preset, or ask a general question.</p>'
+        html: '<p>Coffee&rsquo;s hot. Enter a tent reading or ask a general question.</p>'
       },
       {
         prompt: '> PATCH // CANOPY WATCH',
@@ -1907,7 +1907,17 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
+    
     renderGitHubModal(commitsList, langSplit);
+
+    const shopVersionTag = document.getElementById('shop-version-tag');
+    if (shopVersionTag && Array.isArray(commitsList)) {
+      const versionCommit = commitsList.find(c => /(?:^|[\s_-])(V\d+(?:\.\d+)?)\b/i.test(c.msg || ''));
+      const match = versionCommit && versionCommit.msg.match(/(?:^|[\s_-])(V\d+(?:\.\d+)?)\b/i);
+      if (match) {
+        shopVersionTag.textContent = `SHOP_${match[1].toUpperCase()}`;
+      }
+    }
   };
 
   const fetchGitHub = async () => {
@@ -2797,7 +2807,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const gbPrevBtn = document.getElementById('gb-prev-btn');
   const gbNextBtn = document.getElementById('gb-next-btn');
   const gbClearBtn = document.getElementById('gb-clear-btn');
-  const gbChipBtns = document.querySelectorAll('.gb-chip-btn');
 
   const growLogModal = document.getElementById('grow-log-modal');
   const gbModalLogList = document.getElementById('gb-modal-log-list');
@@ -2839,8 +2848,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return patchReplies[idx];
     };
 
-    const formatEdgeProseToHtml = (rawText = '') => {
-      const cleaned = String(rawText || '').trim();
+   const formatEdgeProseToHtml = (rawText = '') => {
+      const cleaned = String(rawText || '')
+        .trim()
+        .replace(/\s+\.(com|org|net|dev|io)\b/gi, '.$1');
       if (!cleaned) return '<p>No response returned from PATCH Edge.</p>';
 
       return cleaned
@@ -2849,7 +2860,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const safe = escapeHtml(block.trim())
             .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
             .replace(/\*(.+?)\*/g, '<em>$1</em>')
-            .replace(/\n/g, '<br>');
+            .replace(/\s*\n\s*/g, ' ');
           return `<p>${safe}</p>`;
         })
         .join('');
@@ -2944,7 +2955,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let patchHistory = [{
       isOpener: true,
       prompt: '> PATCH // READY',
-      html: '<p>Local VPD/pH/EC math + live Edge AI. Ask anything or pick a preset.</p>',
+      html: '<p>Local VPD/pH/EC math + live Edge AI. Ask anything.</p>',
       time: null
     }];
     let patchIndex = 0;
@@ -2968,9 +2979,6 @@ document.addEventListener('DOMContentLoaded', () => {
         growAgentSend.disabled = busy;
         growAgentSend.textContent = busy ? '...' : 'ASK \u21B5';
       }
-      gbChipBtns.forEach(btn => {
-        btn.disabled = busy;
-      });
     };
 
     const buildPlainTextLog = (entries) => {
@@ -3097,13 +3105,6 @@ document.addEventListener('DOMContentLoaded', () => {
     growAgentForm.addEventListener('submit', (e) => {
       e.preventDefault();
       submitPatchQuestion(growAgentInput.value);
-    });
-
-    gbChipBtns.forEach(chip => {
-      chip.addEventListener('click', () => {
-        const promptText = chip.getAttribute('data-prompt');
-        if (promptText) submitPatchQuestion(promptText);
-      });
     });
 
     if (gbPrevBtn) {

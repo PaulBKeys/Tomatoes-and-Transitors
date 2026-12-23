@@ -185,7 +185,7 @@
             <span>WORKBENCH<span class="header-label-ext"> // FEATURED PROJECT</span></span>
           </div>
           <div class="header-controls-group">
-            <span class="hud-meta-text hero-shop-tag">SHOP_V2</span>
+            <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V48</span>
           </div>
         </div>
 
@@ -351,16 +351,12 @@
                 <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
                   <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; PATCH // READY</div>
                   <div class="gb-response-body" id="gb-response-body">
-                    <p>Local VPD/pH/EC math + live Edge AI. Ask anything or pick a preset.</p>
+                    <p>Local VPD/pH/EC math + live Edge AI. Ask anything.</p>
                   </div>
                 </div>
               </div>
 
-              <div class="gb-quick-chips" role="group" aria-label="Quick prompts">
-                <button type="button" class="gb-chip-btn" data-prompt="78F 60% RH VPD?">78&deg;F 60% RH</button>
-                <button type="button" class="gb-chip-btn" data-prompt="Ideal coco pH range?">Coco pH</button>
-                <button type="button" class="gb-chip-btn" data-prompt="Target veg DLI?">Veg DLI</button>
-              </div>
+              
 
               <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
                 <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH anything..." aria-label="Ask PATCH Grow Bench Assistant">
