@@ -3635,6 +3635,50 @@ svg {
   .net-speed-btn { height: 32px; font-size: 0.55rem; }
   .net-details-toggle { min-height: 34px; }
 
+  /* PATCH Chalkboard: Stack Vertically on Mobile */
+  .gb-chalkboard-stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .gb-avatar-left {
+    height: 112px;
+  }
+
+  .gb-avatar-img {
+    object-position: 50% 20%;
+    transform: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 65%, transparent 100%);
+  }
+
+  :root[data-theme="light"] .gb-avatar-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(96, 88, 76, 0.24);
+  }
+
+  .grow-agent-screen {
+    padding: 10px 12px 12px;
+  }
+
+  /* Telemetry Commits: 2-Line Wrap & Limit to 3 on Mobile */
+  .github-commit-msg {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .github-commit-item:nth-child(n + 4) {
+    display: none;
+  }
+
+  .github-commit-item:nth-child(3) {
+    padding-bottom: 2px;
+    border-bottom: none;
+  }
+
   /* Compact Two-Row Mobile Bottom Audio Dock */
   .bottom-dock-bar {
     padding: 8px 14px;
