@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=47">
+  <link rel="stylesheet" href="css/style.css?v=48">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -243,7 +243,7 @@
 
             <div class="telemetry-dual-grid">
               <!-- Left Bay: GitHub Commits + Language Telemetry -->
-              <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card">
+              <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
                 <div class="bento-terminal" id="github-feed-content">
                   Syncing repository telemetry...
                 </div>
@@ -263,7 +263,7 @@
                     <div class="net-wan-actions">
                       <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
                       <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
-                      <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" hidden title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
+                      <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" disabled title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
                     </div>
                   </div>
 
@@ -394,7 +394,7 @@
               </div>
             </div>
             <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
-              <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="auto"></video>
             </div>
             <div class="media-card-foot">
               <span class="bento-title clamp-1 title-tight">Live Workshop Loop</span>
@@ -410,7 +410,7 @@
                 <span id="art-header-label">ART ARCHIVE</span>
               </div>
               <div class="header-controls-group">
-                <span class="hud-meta-text art-counter-text" id="card-art-counter">1 / 28</span>
+                <span class="hud-meta-text art-counter-text" id="card-art-counter">11 / 28</span>
                 <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Art Source Toggle">
                   <button type="button" class="art-mode-btn active" data-art-mode="mix" aria-pressed="true">MIX</button>
                   <button type="button" class="art-mode-btn" data-art-mode="local" aria-pressed="false">MINE</button>
@@ -586,7 +586,7 @@
           <span class="title modal-title-red" id="modal-project-title">// PROJECT CASE STUDY</span>
         </div>
         <div class="modal-header-controls">
-          <span class="hud-badge" id="modal-project-counter">1 / 3</span>
+          <span class="hud-badge" id="modal-project-counter">1 / 4</span>
           <button type="button" class="close-btn" aria-label="Close modal">&times;</button>
         </div>
       </div>
@@ -622,7 +622,7 @@
             <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
           </div>
           <button type="button" class="hud-badge art-shuffle-btn" id="modal-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
-          <span class="hud-badge" id="modal-art-counter">1 / 28</span>
+          <span class="hud-badge" id="modal-art-counter">11 / 28</span>
           <button type="button" class="close-btn" aria-label="Close modal">&times;</button>
         </div>
       </div>
@@ -779,6 +779,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=47"></script>
+  <script src="js/main.js?v=48"></script>
 </body>
 </html>

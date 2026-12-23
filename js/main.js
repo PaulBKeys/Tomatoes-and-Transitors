@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V47 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V48 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -18,6 +18,7 @@ const SITE_CONFIG = {
   },
 
   timings: {
+    projectThumbCycleMs: 9000,
     artCycleMs: 14000,
     gardenCycleMs: 8000,
     dailyFeedCycleMs: 15000,
@@ -26,7 +27,7 @@ const SITE_CONFIG = {
 
   storageKeys: {
     theme: 'tt_site_theme_v1',
-    dailyFeed: 'tt_unified_daily_pool_v2',
+    dailyFeed: 'tt_unified_daily_pool_v3',
     github: 'tt_github_telemetry_v4',
     museumArt: 'tt_museum_art_pool_v2'
   },
@@ -121,6 +122,14 @@ const SITE_CONFIG = {
       pills: ['Git & GitHub Pages', 'Custom CNAME / DNS', 'Google Search Console', 'Favicon Suite', 'Version Control'],
       notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, multi-device favicons, and live REST API stats.',
       img: 'images/Github_thumb.png'
+    },
+    {
+      tag: 'CLOUDFLARE // EDGE WORKER',
+      title: 'PATCH Edge AI: Serverless Cloudflare Worker Proxy',
+      desc: 'Lightweight Cloudflare Worker routing general horticulture and tech queries from the Grow Bench to live AI models while keeping API keys locked server-side.',
+      pills: ['Cloudflare Workers', 'Edge Compute', 'REST API Proxy', 'CORS & Secrets', 'Sub-ms CPU'],
+      notes: 'Architecture: Local VPD, pH, EC, and DLI math resolves instantly in-browser; open-ended questions fail over cleanly to the Cloudflare Worker with session history context.',
+      img: 'images/cloudflare_Thumb.png'
     }
   ],
 
@@ -214,7 +223,7 @@ const SITE_CONFIG = {
 
   techFeedSources: [
     { name: 'HACKADAY', url: 'https://hackaday.com/blog/feed/', category: 'tech' },
-    { name: 'ARS TECHNICA', url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'tech' },
+    { name: 'ARS TECHNICA', url: 'https://feeds.arstechnica.com/arstechnica/technology-lab', category: 'tech' },
     { name: "TOM'S HARDWARE", url: 'https://www.tomshardware.com/feeds/all', category: 'tech' },
     { name: 'SERVETHEHOME', url: 'https://www.servethehome.com/feed/', category: 'tech' },
     { name: 'JEFF GEERLING', url: 'https://www.jeffgeerling.com/blog.xml', category: 'tech' }
@@ -484,7 +493,11 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.querySelectorAll('.dock-nav-link').forEach(navEl => {
-    navEl.addEventListener('click', () => {
+    navEl.addEventListener('click', (e) => {
+      if (navEl.getAttribute('data-target') === 'home') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       document.querySelectorAll('.dock-nav-link').forEach(link => link.classList.remove('active'));
       navEl.classList.add('active');
       closeNavMenu();
@@ -581,9 +594,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     4. Featured Project Case Study Modal (3-Slide Gallery)
+     4. Featured Project Case Study Modal (4-Slide Gallery + Workbench Rotation)
      ------------------------------------------------------------------------ */
   const projectsData = SITE_CONFIG.projects;
+  const PROJECT_THUMB_CYCLE_MS = SITE_CONFIG.timings.projectThumbCycleMs || 9000;
+  const projectsCard = document.getElementById('projects');
+  const projectThumbButtons = Array.from(document.querySelectorAll('.featured-project-thumbs .featured-project-media'));
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
   const modalProjHeading = document.getElementById('modal-project-heading');
@@ -595,6 +611,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentSlide = 0;
   let projectsPreloaded = false;
+  let projectThumbStep = 0;
+  let projectThumbInterval = null;
 
   const preloadProjectShots = () => {
     if (projectsPreloaded) return;
@@ -606,6 +624,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  const renderWorkbenchThumbs = (pairIndices) => {
+    if (projectThumbButtons.length < 2 || projectsData.length < 2) return;
+    projectThumbButtons.forEach((btn, slot) => {
+      const idx = pairIndices[slot] % projectsData.length;
+      const slide = projectsData[idx];
+      const img = btn.querySelector('img');
+      btn.setAttribute('data-project-index', String(idx));
+      btn.setAttribute('aria-label', `Open Case Study slide ${idx + 1}: ${slide.title}`);
+      if (img && img.getAttribute('src') !== slide.img) {
+        img.classList.add('is-swapping');
+        setTimeout(() => {
+          img.src = slide.img;
+          img.alt = slide.title;
+          requestAnimationFrame(() => img.classList.remove('is-swapping'));
+        }, 160);
+      }
+    });
+  };
+
+  const startProjectThumbRotation = () => {
+    if (projectThumbButtons.length < 2 || projectsData.length <= 2) return;
+    if (projectThumbInterval) clearInterval(projectThumbInterval);
+    projectThumbInterval = setInterval(() => {
+      if (document.hidden || activeModals.has(projectModal)) return;
+      preloadProjectShots();
+      projectThumbStep = (projectThumbStep + 1) % projectsData.length;
+      const leftIdx = projectThumbStep;
+      const rightIdx = (projectThumbStep + 2) % projectsData.length;
+      renderWorkbenchThumbs([leftIdx, rightIdx]);
+    }, PROJECT_THUMB_CYCLE_MS);
+  };
+
+  if (projectsCard && projectThumbButtons.length >= 2 && projectsData.length > 2) {
+    startProjectThumbRotation();
+    projectsCard.addEventListener('mouseenter', () => {
+      if (projectThumbInterval) clearInterval(projectThumbInterval);
+    });
+    projectsCard.addEventListener('mouseleave', () => {
+      if (!activeModals.has(projectModal)) startProjectThumbRotation();
+    });
+  }
+
   const updateProjectSlide = (index) => {
     currentSlide = (index + projectsData.length) % projectsData.length;
     const activeData = projectsData[currentSlide];
@@ -614,7 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modalProjImg.src = activeData.img;
       modalProjImg.alt = activeData.title;
     }
-    if (modalProjTitle) modalProjTitle.textContent = `// ${activeData.title.toUpperCase()}`;
+    if (modalProjTitle) modalProjTitle.textContent = `// ${activeData.tag || activeData.title.toUpperCase()}`;
     if (modalProjHeading) modalProjHeading.textContent = activeData.title;
     if (modalProjDesc) modalProjDesc.textContent = activeData.desc;
     if (modalProjNotes) modalProjNotes.textContent = activeData.notes;
@@ -672,15 +732,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const artAnimTimers = new WeakMap();
   const preloadedArt = new Set();
 
-  const landscapeIndices = artItems
-    .map((item, idx) => (item.type === 'landscape' ? idx : -1))
-    .filter(idx => idx !== -1);
+  const defaultArtIdx = artItems.findIndex(item => item.file === 'limestone-peak1.jpg');
 
   let artMode = 'mix';          // 'mix' | 'local' | 'museum'
   let artMixSource = 'local';   // tracks active side when in 'mix' mode
-  let localArtIndex = landscapeIndices.length > 0
-    ? landscapeIndices[Math.floor(Math.random() * landscapeIndices.length)]
-    : 0;
+  let localArtIndex = defaultArtIdx >= 0 ? defaultArtIdx : 0;
   let museumArtIndex = 0;
   let currentArtIndex = localArtIndex;
   let museumItems = [];
@@ -1182,6 +1238,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loadAndPlayVideo = (videoEl, src, syncTime = 0) => {
     if (!videoEl) return;
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
     const isNewSrc = videoEl.getAttribute('src') !== src;
     if (isNewSrc) {
       videoEl.setAttribute('src', src);
@@ -1222,6 +1281,18 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   updateGardenFeed(0, false);
+
+  if (cardFeedVideo && 'IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && cardFeedVideo.paused) {
+          cardFeedVideo.muted = true;
+          cardFeedVideo.play().catch(() => {});
+        }
+      });
+    }, { threshold: 0.15 });
+    videoObserver.observe(cardFeedVideo);
+  }
 
   const updateTelemetryClocks = () => {
     const timeStr = new Date().toTimeString().split(' ')[0];
@@ -1346,13 +1417,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (e.key === 'Escape') {
       const wasArtOpen = activeModals.has(artModal);
-      if (activeModals.has(gardenModal) && modalFeedVideo) {
+      const wasGardenOpen = activeModals.has(gardenModal);
+      if (wasGardenOpen && modalFeedVideo) {
         modalFeedVideo.pause();
       }
       Array.from(activeModals).forEach(modal => closeModal(modal));
-      if (wasArtOpen) clearArtModalImage();
-      resetArtInterval();
-      resetGardenInterval();
+      if (wasArtOpen) {
+        clearArtModalImage();
+        resetArtInterval();
+      }
+      if (wasGardenOpen) {
+        resetGardenInterval();
+      }
     } else if (e.key === 'ArrowLeft') {
       if (activeModals.has(projectModal)) updateProjectSlide(currentSlide - 1);
       if (activeModals.has(artModal)) stepArt(-1);
@@ -1380,11 +1456,27 @@ document.addEventListener('DOMContentLoaded', () => {
     return text.length > 130 ? `${text.substring(0, 130).trimEnd()}...` : text;
   };
 
+  const isUsableFeedImg = (url = '') => {
+    if (!url || typeof url !== 'string') return false;
+    const clean = url.trim();
+    if (!/^https?:\/\//i.test(clean)) return false;
+    if (/1x1|pixel|gravatar|emoji|s\.w\.org|blank\.gif|spacer|placeholder/i.test(clean)) return false;
+    return true;
+  };
+
   const extractImageFromHtml = (html) => {
     if (!html) return null;
-    const match = html.match(/<img[^>]+src=["']([^"'>]+)["']/i);
-    if (match && match[1] && !match[1].includes('1x1') && !match[1].includes('pixel')) {
-      return match[1];
+    const imgTags = html.match(/<img[^>]+>/gi) || [];
+    for (const tag of imgTags) {
+      const candidates = [
+        tag.match(/data-lazy-src=["']([^"'>]+)["']/i)?.[1],
+        tag.match(/data-src=["']([^"'>]+)["']/i)?.[1],
+        tag.match(/data-original=["']([^"'>]+)["']/i)?.[1],
+        tag.match(/\bsrc=["']([^"'>]+)["']/i)?.[1]
+      ];
+      for (const candidate of candidates) {
+        if (isUsableFeedImg(candidate)) return candidate;
+      }
     }
     return null;
   };
@@ -1398,18 +1490,20 @@ document.addEventListener('DOMContentLoaded', () => {
       throw new Error('rss2json empty');
     }
     return data.items.slice(0, 2).map(item => {
-      const img =
-        item.thumbnail ||
-        (item.enclosure && (item.enclosure.link || item.enclosure.thumbnail)) ||
+      const rawImg =
+        (isUsableFeedImg(item.thumbnail) && item.thumbnail) ||
+        (item.enclosure && isUsableFeedImg(item.enclosure.link) && item.enclosure.link) ||
+        (item.enclosure && isUsableFeedImg(item.enclosure.thumbnail) && item.enclosure.thumbnail) ||
         extractImageFromHtml(item.content || item.description) ||
-        defaultFallbackImg;
+        null;
       return {
         category: sourceObj.category,
         source: sourceObj.name,
         title: item.title,
         desc: stripHtmlToText(item.description || item.content) || `Latest update from ${sourceObj.name}.`,
         link: item.link,
-        img
+        img: rawImg || defaultFallbackImg,
+        hasRealImg: Boolean(rawImg)
       };
     });
   };
@@ -1442,19 +1536,23 @@ document.addEventListener('DOMContentLoaded', () => {
             '';
           const encoded = node.getElementsByTagNameNS('*', 'encoded')[0]?.textContent || '';
 
-          let img = null;
+          let rawImg = null;
           const mediaContent = node.getElementsByTagNameNS('*', 'content')[0];
           const mediaThumb = node.getElementsByTagNameNS('*', 'thumbnail')[0];
           const enclosure = node.querySelector('enclosure');
 
-          if (mediaContent && mediaContent.getAttribute('url')) {
-            img = mediaContent.getAttribute('url');
-          } else if (mediaThumb && mediaThumb.getAttribute('url')) {
-            img = mediaThumb.getAttribute('url');
-          } else if (enclosure && enclosure.getAttribute('url')) {
-            img = enclosure.getAttribute('url');
+          const mediaUrl = mediaContent && mediaContent.getAttribute('url');
+          const thumbUrl = mediaThumb && mediaThumb.getAttribute('url');
+          const encUrl = enclosure && enclosure.getAttribute('url');
+
+          if (isUsableFeedImg(mediaUrl)) {
+            rawImg = mediaUrl;
+          } else if (isUsableFeedImg(thumbUrl)) {
+            rawImg = thumbUrl;
+          } else if (isUsableFeedImg(encUrl)) {
+            rawImg = encUrl;
           } else {
-            img = extractImageFromHtml(encoded || rawDesc);
+            rawImg = extractImageFromHtml(encoded || rawDesc);
           }
 
           return {
@@ -1463,7 +1561,8 @@ document.addEventListener('DOMContentLoaded', () => {
             title: title || `Latest from ${sourceObj.name}`,
             desc: stripHtmlToText(rawDesc || encoded) || `Read the full article on ${sourceObj.name}.`,
             link: link || 'https://github.com/PaulBKeys',
-            img: img || defaultFallbackImg
+            img: rawImg || defaultFallbackImg,
+            hasRealImg: Boolean(rawImg)
           };
         });
       } catch (e) {}
@@ -1651,11 +1750,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const growLists = fetchedLists.slice(0, growFeedSources.length).flat();
     const techLists = fetchedLists.slice(growFeedSources.length).flat();
 
+    const growWithImg = growLists.filter(item => item.hasRealImg);
+    const techWithImg = techLists.filter(item => item.hasRealImg);
+    const finalGrow = growWithImg.length > 0 ? growWithImg : growLists;
+    const finalTech = techWithImg.length > 0 ? techWithImg : techLists;
+
     const interleaved = [];
-    const maxLen = Math.max(growLists.length, techLists.length);
+    const maxLen = Math.max(finalGrow.length, finalTech.length);
     for (let i = 0; i < maxLen; i++) {
-      if (growLists[i]) interleaved.push(growLists[i]);
-      if (techLists[i]) interleaved.push(techLists[i]);
+      if (finalGrow[i]) interleaved.push(finalGrow[i]);
+      if (finalTech[i]) interleaved.push(finalTech[i]);
     }
 
     if (interleaved.length > 0) {
@@ -1689,6 +1793,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const defaultLangSplit = SITE_CONFIG.github.defaultLangSplit;
 
   const githubCardRepoLink = document.getElementById('github-card-repo-link');
+  bindCardKeyboard(document.getElementById('github-card'));
   const githubModal = document.getElementById('github-repo-modal');
   const githubModalRepoName = document.getElementById('github-modal-repo-name');
   const githubModalRepoBadge = document.getElementById('github-modal-repo-badge');
@@ -2420,7 +2525,7 @@ document.addEventListener('DOMContentLoaded', () => {
       netStatusBadge.classList.remove('is-live');
     }
     if (netLookupBtn) netLookupBtn.textContent = 'LOOKUP';
-    if (netCopyBtn) netCopyBtn.hidden = true;
+    if (netCopyBtn) netCopyBtn.disabled = true;
   };
 
   const runIpLookup = async () => {
@@ -2483,7 +2588,7 @@ document.addEventListener('DOMContentLoaded', () => {
         netStatusBadge.classList.add('is-live');
       }
       if (netLookupBtn) netLookupBtn.textContent = 'MASK';
-      if (netCopyBtn) netCopyBtn.hidden = false;
+      if (netCopyBtn) netCopyBtn.disabled = false;
     } else {
       if (netStatusBadge) netStatusBadge.textContent = 'OFFLINE';
       if (netLookupBtn) netLookupBtn.textContent = 'RETRY';
@@ -2836,7 +2941,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return null;
     };
 
-    let patchHistory = [pickRandomOpener()];
+    let patchHistory = [{
+      isOpener: true,
+      prompt: '> PATCH // READY',
+      html: '<p>Local VPD/pH/EC math + live Edge AI. Ask anything or pick a preset.</p>',
+      time: null
+    }];
     let patchIndex = 0;
 
     const getLoggedEntries = () => patchHistory.filter(entry => !entry.isOpener);
