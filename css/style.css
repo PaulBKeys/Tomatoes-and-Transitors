@@ -1685,11 +1685,11 @@ svg {
 
 .gb-chalkboard-stage {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-columns: 150px minmax(0, 1fr);
   align-items: stretch;
-  flex: 1 1 154px;
+  flex: 1 1 auto;
   min-height: 154px;
-  max-height: 215px;
+  max-height: none; /* was 215px */
   background: #0c1210;
   border: 1px solid rgba(34, 197, 94, 0.24);
   border-radius: 8px;
