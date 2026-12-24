@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V48 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V50 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -63,7 +63,7 @@ const SITE_CONFIG = {
       {
         dateStr: '[2026-12-16]',
         hash: '4efe373',
-        msg: 'UI_Polish_V38: PATCH local VPD/grow engine, framed project copy, audio metadata & CSS fixes',
+        msg: 'UI_Polish_V38: PATCH local helper, framed project copy, audio metadata & CSS fixes',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       }
@@ -75,26 +75,34 @@ const SITE_CONFIG = {
     timeoutMs: 15000,
     openers: [
       {
+        prompt: "> PATCH // DON'T PANIC",
+        html: '<p>In the beginning, the garden was planted. This has made a lot of people very happy and been widely regarded as a good move.</p><p>I handle quick heirloom tomato and networking lookups locally—plus live Edge AI for everything else. Ask away.</p>'
+      },
+      {
         prompt: '> PATCH // BENCH WARM',
-        html: '<p>Sensors nominal. Drop a temp/RH reading or ask anything.</p>'
+        html: "<p>I have a brain the size of a Cloudflare Edge node, and they have me troubleshooting heirloom tomatoes and subnet masks. Frankly, I don't mind.</p><p>Ask about soil pH, blossom end rot, CIDR ranges, or whatever's on your mind today.</p>"
+      },
+      {
+        prompt: '> PATCH // IMPROBABILITY DRIVE',
+        html: '<p>The chances of a tomato plant thriving without someone checking the soil pH are approximately 3,720 to 1, though nobody has bothered to tell the tomatoes.</p><p>Local workshop notes and live Edge AI are both online. What are we troubleshooting?</p>'
+      },
+      {
+        prompt: '> PATCH // COFFEE: NOMINAL',
+        html: "<p>Most of the universe is mostly empty space, much like this terminal before you type something into it. Let's fix that.</p><p>I keep instant gardening and networking notes in local ROM, and route everything else to the Edge. Fire away.</p>"
+      },
+      {
+        prompt: '> PATCH // WORKSHOP WATCH',
+        html: '<p>Time is an illusion. A misconfigured subnet mask, however, is a remarkably stubborn bit of math that your router will hold a grudge over.</p><p>Ask me anything—from heirloom tomatoes and houseplants to networking, code, and hardware.</p>'
       },
       {
         prompt: '> PATCH // STANDING BY',
-        html: '<p>Local VPD/pH/EC/DLI math + live Edge AI online. What are we working on?</p>'
-      },
-      {
-        prompt: '> PATCH // READY',
-        html: '<p>Coffee&rsquo;s hot. Enter a tent reading or ask a general question.</p>'
-      },
-      {
-        prompt: '> PATCH // CANOPY WATCH',
-        html: '<p>Local math board &amp; Cloudflare Edge AI uplink are live.</p>'
+        html: "<p>Somewhere in the uncharted backwaters of a dark-mode CSS grid sits a small, overly polite workshop computer. That would be me.</p><p>Local gardening &amp; networking notes are warm and the Cloudflare Edge uplink is live. What's on the bench today?</p>"
       }
     ],
     replies: [
-      "<strong>BENCH NOTE:</strong> Edge uplink is offline right now. Drop a temp/RH reading for local VPD math, or ask about pH, EC, DLI, airflow, watering, or pests.",
-      "<strong>WORKSHOP QUIP:</strong> Edge link timed out—falling back to local ROM (VPD, pH, EC, DLI, watering, and IPM). Try again in a moment.",
-      "<strong>CANOPY SCAN:</strong> Couldn&rsquo;t reach the Cloudflare Worker. Local math is still online—try <em>&ldquo;76F 55% RH&rdquo;</em>, <em>&ldquo;soil pH&rdquo;</em>, or <em>&ldquo;flower DLI&rdquo;</em>."
+      "<strong>BENCH NOTE:</strong> Edge uplink is offline right now. Local ROM is still online—try asking about <em>tomato soil pH</em>, <em>blossom end rot</em>, <em>watering</em>, or <em>CIDR subnets</em>.",
+      "<strong>WORKSHOP QUIP:</strong> Edge link timed out—falling back to local notes (tomatoes, soil pH, watering, and networking basics). Try again in a moment.",
+      "<strong>BENCH SCAN:</strong> Couldn&rsquo;t reach the Cloudflare Worker. Local helper is still online—try <em>&ldquo;soil pH&rdquo;</em>, <em>&ldquo;blossom end rot&rdquo;</em>, or <em>&ldquo;subnet mask&rdquo;</em>."
     ]
   },
 
@@ -126,9 +134,9 @@ const SITE_CONFIG = {
     {
       tag: 'CLOUDFLARE // EDGE WORKER',
       title: 'PATCH Edge AI: Serverless Cloudflare Worker Proxy',
-      desc: 'Lightweight Cloudflare Worker routing general horticulture and tech queries from the Grow Bench to live AI models while keeping API keys locked server-side.',
+      desc: 'Lightweight Cloudflare Worker routing gardening, networking, and general tech queries from the Grow Bench to live AI models while keeping API keys locked server-side.',
       pills: ['Cloudflare Workers', 'Edge Compute', 'REST API Proxy', 'CORS & Secrets', 'Sub-ms CPU'],
-      notes: 'Architecture: Local VPD, pH, EC, and DLI math resolves instantly in-browser; open-ended questions fail over cleanly to the Cloudflare Worker with session history context.',
+      notes: 'Architecture: Common gardening and networking lookups resolve instantly in-browser; open-ended questions route cleanly to the Cloudflare Worker with session history context.',
       img: 'images/cloudflare_Thumb.png'
     }
   ],
@@ -201,7 +209,7 @@ const SITE_CONFIG = {
       num: '03',
       title: '// AMBIENT FEED SIM // NODE 03',
       heading: 'Canopy Feed 03 // Lower Aisle Hydro Array',
-      desc: 'Secondary cavern growth chamber monitoring high-density canopy foliage and nutrient irrigation lines.',
+      desc: 'Secondary cavern growth chamber monitoring high-density foliage and nutrient irrigation lines.',
       video: 'images/growroom_3.mp4'
     },
     {
@@ -233,24 +241,24 @@ const SITE_CONFIG = {
     {
       category: 'grow',
       source: 'EPIC GARDENING',
-      title: 'Soil Perlite Ratios, Fabric Grow Bags & Root Zone Oxygenation Guide',
-      desc: 'How breathable fabric containers and proper aeration amendments prevent root-bound stress and boost nutrient uptake.',
+      title: 'Soil Perlite Ratios, Fabric Pots & Root Zone Drainage Guide',
+      desc: 'How breathable containers and proper aeration amendments keep heirloom tomato roots healthy and prevent waterlogging.',
       link: 'https://www.epicgardening.com/',
       img: 'images/livinggarden.png'
     },
     {
       category: 'grow',
       source: 'HOMESTEAD & CHILL',
-      title: 'Organic Canopy Management: Trellis Netting, Pruning & Lollipopping',
-      desc: 'Opening up lower canopy airflow and directing plant energy toward top colas and fruiting sites.',
+      title: 'Pruning Indeterminate Tomatoes: Trellising, Suckers & Airflow',
+      desc: 'Opening up lower foliage for better airflow and directing plant energy toward strong trusses and ripening fruit.',
       link: 'https://homesteadandchill.com/',
       img: 'images/livinggarden2.png'
     },
     {
       category: 'grow',
       source: 'PLANET NATURAL',
-      title: 'Biological Pest Control: Using Predatory Mites in Indoor Grow Tents',
-      desc: 'Integrated pest management strategies to keep spider mites and fungus gnats out of your indoor garden.',
+      title: 'Organic Pest Control: Beneficial Insects for Vegetable Gardens',
+      desc: 'Natural garden strategies to keep aphids, hornworms, and whiteflies off your tomatoes and houseplants.',
       link: 'https://www.planetnatural.com/',
       img: 'images/mock4.png'
     }
@@ -1907,7 +1915,6 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    
     renderGitHubModal(commitsList, langSplit);
 
     const shopVersionTag = document.getElementById('shop-version-tag');
@@ -2528,8 +2535,14 @@ document.addEventListener('DOMContentLoaded', () => {
     netRevealed = false;
     netLastIp = '';
     if (netIpValue) netIpValue.textContent = '•••.•••.•••.•••';
-    if (netIspVal) netIspVal.textContent = 'On-demand';
-    if (netLocVal) netLocVal.textContent = 'Masked';
+    if (netIspVal) {
+      netIspVal.textContent = 'On-demand';
+      netIspVal.removeAttribute('title');
+    }
+    if (netLocVal) {
+      netLocVal.textContent = 'Masked';
+      netLocVal.removeAttribute('title');
+    }
     if (netStatusBadge) {
       netStatusBadge.textContent = 'MASKED';
       netStatusBadge.classList.remove('is-live');
@@ -2591,8 +2604,16 @@ document.addEventListener('DOMContentLoaded', () => {
       netRevealed = true;
       netLastIp = ipData.ip;
       if (netIpValue) netIpValue.textContent = ipData.ip;
-      if (netIspVal) netIspVal.textContent = ipData.asn ? `${ipData.isp} (${ipData.asn})` : ipData.isp;
-      if (netLocVal) netLocVal.textContent = ipData.loc || 'Unavailable';
+      if (netIspVal) {
+        const ispText = ipData.asn ? `${ipData.isp} (${ipData.asn})` : ipData.isp;
+        netIspVal.textContent = ispText;
+        netIspVal.title = ispText;
+      }
+      if (netLocVal) {
+        const locText = ipData.loc || 'Unavailable';
+        netLocVal.textContent = locText;
+        netLocVal.title = locText;
+      }
       if (netStatusBadge) {
         netStatusBadge.textContent = 'LIVE';
         netStatusBadge.classList.add('is-live');
@@ -2796,7 +2817,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     14. PATCH // GROW BENCH (LOCAL HORTICULTURE ENGINE + EDGE AI + LOG)
+     14. PATCH // GROW BENCH (LOCAL HELPER + EDGE AI + SESSION LOG)
      ------------------------------------------------------------------------ */
   const growAgentForm = document.getElementById('grow-agent-form');
   const growAgentInput = document.getElementById('grow-agent-input');
@@ -2848,7 +2869,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return patchReplies[idx];
     };
 
-   const formatEdgeProseToHtml = (rawText = '') => {
+    const formatEdgeProseToHtml = (rawText = '') => {
       const cleaned = String(rawText || '')
         .trim()
         .replace(/\s+\.(com|org|net|dev|io)\b/gi, '.$1');
@@ -2866,98 +2887,25 @@ document.addEventListener('DOMContentLoaded', () => {
         .join('');
     };
 
-    const calculateVpdReply = (rawInput) => {
-      const text = rawInput.toLowerCase();
-      const rhMatch =
-        text.match(/(\d+(?:\.\d+)?)\s*(?:%|percent\b|\brh\b)/i) ||
-        text.match(/(?:\brh\b|humidity)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
-      const tempMatch =
-        text.match(/(-?\d+(?:\.\d+)?)\s*(?:°|deg(?:rees?)?)?\s*([fc])\b/i) ||
-        text.match(/(?:temp(?:erature)?)\s*[:=]?\s*(-?\d+(?:\.\d+)?)\s*(?:°?\s*([fc]))?/i);
-
-      if (!rhMatch || !tempMatch) return null;
-
-      const rh = parseFloat(rhMatch[1]);
-      const rawTemp = parseFloat(tempMatch[1]);
-      let unit = (tempMatch[2] || '').toUpperCase();
-      if (!unit) unit = rawTemp <= 42 ? 'C' : 'F';
-
-      if (!Number.isFinite(rh) || !Number.isFinite(rawTemp) || rh < 5 || rh > 100) {
-        return '<strong>VPD INPUT CHECK:</strong> Humidity needs to sit between 5% and 100% RH. Example: <em>78F 60% RH</em> or <em>25C 55% RH</em>.';
-      }
-
-      const tempC = unit === 'F' ? ((rawTemp - 32) * 5) / 9 : rawTemp;
-      if (tempC < 5 || tempC > 48) {
-        return '<strong>VPD INPUT CHECK:</strong> Temp looks outside normal tent range (41-118&deg;F / 5-48&deg;C). Double-check the unit (F or C).';
-      }
-
-      const svp = (c) => 0.61078 * Math.exp((17.27 * c) / (c + 237.3));
-      const svpAir = svp(tempC);
-      const actualVp = svpAir * (rh / 100);
-      const airVpd = Math.max(0, svpAir - actualVp);
-      const leafTempC = tempC - 1.111; // ~2F leaf surface offset under LEDs
-      const leafVpd = Math.max(0, svp(leafTempC) - actualVp);
-
-      let zone = '';
-      if (leafVpd < 0.4) {
-        zone = 'Too humid (low transpiration, higher mold risk). Drop RH or warm the tent.';
-      } else if (leafVpd < 0.8) {
-        zone = 'Propagation / seedling zone (0.4-0.8 kPa). Gentle on fresh roots and clones.';
-      } else if (leafVpd <= 1.2) {
-        zone = 'Veg sweet spot (0.8-1.2 kPa). Steady transpiration and nutrient pull.';
-      } else if (leafVpd <= 1.55) {
-        zone = 'Flower / fruiting zone (1.2-1.55 kPa). Solid for dense canopies and tomatoes.';
-      } else {
-        zone = 'Dry / high stress (>1.55 kPa). Plants drink hard; watch for curled edges or tip burn.';
-      }
-
-      const tempLabel = `${rawTemp}&deg;${unit}`;
-      return `<strong>VPD CALC (${tempLabel} @ ${rh}% RH):</strong> Air VPD <strong>${airVpd.toFixed(2)} kPa</strong> | Leaf VPD (~-2&deg;F): <strong>${leafVpd.toFixed(2)} kPa</strong>. ${zone}`;
-    };
-
     const resolveLocalPatchReply = (rawQuestion) => {
-      const vpdResult = calculateVpdReply(rawQuestion);
-      if (vpdResult) return vpdResult;
-
       const q = rawQuestion.toLowerCase();
 
       if (/\bph\b/.test(q)) {
-        if (/coco|coir/.test(q)) {
-          return '<strong>COCO pH TARGET:</strong> Keep feed solution between <strong>5.7 and 6.2</strong> (sweet spot 5.8-6.0). Letting it drift slightly across that band keeps calcium, magnesium, and phosphorus available.';
-        }
-        if (/hydro|dwc|rdwc|aero|nft/.test(q)) {
-          return '<strong>HYDRO pH TARGET:</strong> Run <strong>5.5 to 6.0</strong> (ideal 5.8). If pH drops while EC climbs, your reservoir feed is running a little hot.';
-        }
-        return '<strong>SOIL pH TARGET:</strong> Aim for <strong>6.2 to 6.8</strong> in soil or peat mixes (around 6.5-6.6 keeps potassium and calcium unlocked for heavy fruiting tomatoes).';
+        return '<strong>TOMATO SOIL pH:</strong> Aim for <strong>6.2 to 6.8</strong> in garden beds or potting mix (around 6.5 keeps calcium and potassium available for healthy fruiting).';
       }
 
-      if (/\bdli\b|\bppfd\b|\bpar\b/.test(q)) {
-        if (/veg|vegetative|seedling|clone/.test(q)) {
-          return '<strong>VEG DLI TARGET:</strong> Aim for <strong>25-35 mol/m&sup2;/day</strong> (roughly 400-600 PPFD on 18/6). Seedlings prefer 12-18 DLI (200-300 PPFD).';
-        }
-        if (/flower|bloom|fruit|tomato/.test(q)) {
-          return '<strong>FLOWER / FRUIT DLI:</strong> Push <strong>35-45+ mol/m&sup2;/day</strong> (650-900 PPFD on 12/12 to 16/8). Above 40 DLI without extra CO2, watch top leaves for light stress.';
-        }
-        return '<strong>LIGHTING BASELINE:</strong> Seedlings 12-18 DLI, Veg 25-35 DLI, Flower/Fruit 35-45+ DLI. Quick math: <strong>DLI = PPFD &times; hours &times; 0.0036</strong>.';
+      if (/blossom\s*end\s*rot|\bber\b/.test(q)) {
+        return '<strong>BLOSSOM END ROT:</strong> Usually caused by inconsistent watering blocking calcium uptake, not a lack of calcium in the soil. Keep soil moisture steady, mulch the base, and keep pH near 6.5.';
       }
 
-      if (/\bvpd\b/.test(q)) {
-        return '<strong>LEAF VPD TARGETS:</strong> Seedlings <strong>0.4-0.8 kPa</strong>, Veg <strong>0.8-1.2 kPa</strong>, Flower/Fruit <strong>1.2-1.5 kPa</strong>. Type any temp and RH (like <em>78F 60% RH</em>) for instant math.';
-      }
-
-      if (/\bec\b|\bppm\b|\brunoff\b/.test(q)) {
-        return '<strong>EC &amp; RUNOFF CHECK:</strong> Seedlings 0.4-0.8 EC, Veg 1.2-1.8 EC, Heavy Fruiting 1.8-2.4 EC. If runoff EC climbs more than 0.4 above input, back off feed strength or water to 15-20% runoff.';
+      if (/\bcidr\b|\bsubnet\b/.test(q)) {
+        return '<strong>QUICK CIDR CHEAT SHEET:</strong> <strong>/24</strong> = 254 hosts (255.255.255.0), <strong>/25</strong> = 126 hosts (.128), <strong>/26</strong> = 62 hosts (.192), <strong>/30</strong> = 2 usable hosts (.252, point-to-point links).';
       }
 
       return null;
     };
 
-    let patchHistory = [{
-      isOpener: true,
-      prompt: '> PATCH // READY',
-      html: '<p>Local VPD/pH/EC math + live Edge AI. Ask anything.</p>',
-      time: null
-    }];
+    let patchHistory = [pickRandomOpener()];
     let patchIndex = 0;
 
     const getLoggedEntries = () => patchHistory.filter(entry => !entry.isOpener);

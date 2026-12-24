@@ -7,13 +7,13 @@
 
   <!-- Primary Meta & SEO -->
   <title>Paul Keys | Tomatoes &amp; Transistors</title>
-  <meta name="description" content="Tomatoes &amp; Transistors: The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.">
+  <meta name="description" content="Tomatoes &amp; Transistors: The personal workshop, web development dashboard, 3D render archive, and indoor gardening hub of Paul Keys.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://tomatoesandtransistors.com/">
 
   <!-- Open Graph & Social -->
   <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
-  <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and indoor horticulture.">
+  <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and heirloom tomatoes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomatoesandtransistors.com/">
   <meta property="og:image" content="https://tomatoesandtransistors.com/images/HeroBan.png">
@@ -41,7 +41,7 @@
         "@type": "WebPage",
         "name": "Paul Keys | Tomatoes & Transistors",
         "url": "https://tomatoesandtransistors.com/",
-        "description": "The personal workshop, web development dashboard, 3D render archive, and indoor horticulture hub of Paul Keys.",
+        "description": "The personal workshop, web development dashboard, 3D render archive, and indoor gardening hub of Paul Keys.",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://tomatoesandtransistors.com/images/HeroBan.png"
@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=48">
+  <link rel="stylesheet" href="css/style.css?v=50">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -185,7 +185,7 @@
             <span>WORKBENCH<span class="header-label-ext"> // FEATURED PROJECT</span></span>
           </div>
           <div class="header-controls-group">
-            <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V48</span>
+            <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V50</span>
           </div>
         </div>
 
@@ -202,7 +202,7 @@
           <div class="featured-project-copy">
             <h2 class="featured-project-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
             <p class="featured-project-desc">
-              A dark-mode workshop hub uniting live GitHub telemetry, on-demand WAN &amp; throughput diagnostics, and a local VPD/DLI grow bench—built with zero frameworks in semantic HTML5, CSS, and vanilla ES6 JS.
+              A dark-mode workshop hub uniting live GitHub telemetry, on-demand WAN &amp; throughput diagnostics, and an Edge AI assistant—built with zero frameworks in semantic HTML5, CSS, and vanilla ES6 JS.
             </p>
 
             <div class="tech-stack-pills" aria-label="Tech stack">
@@ -252,7 +252,7 @@
                 </div>
               </div>
 
-              <!-- Right Bay: Visitor WAN IP + Uplink Meter + Collapsible Telemetry Grid -->
+              <!-- Right Bay: Visitor WAN IP + Uplink Meter + Permanent 2x4 Telemetry Grid -->
               <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
                 <div class="net-telemetry-box">
                   <div class="net-wan-row net-wan-inline">
@@ -278,7 +278,7 @@
                     </div>
                   </div>
 
-                  <!-- Core 2x2 Telemetry Grid -->
+                  <!-- Core Network 2x2 Grid -->
                   <div class="net-stats-grid">
                     <div class="net-stat-cell">
                       <span class="net-stat-label">ISP / ASN</span>
@@ -298,28 +298,28 @@
                     </div>
                   </div>
 
-                  <!-- Secondary Client Telemetry Drawer -->
-                  <details class="net-details-drawer">
-                    <summary class="net-details-toggle">CLIENT DETAILS &#9662;</summary>
-                    <div class="net-stats-grid net-stats-extra">
-                      <div class="net-stat-cell">
-                        <span class="net-stat-label">PROTOCOL / TLS</span>
-                        <span class="net-stat-val" id="net-proto-val">Detecting...</span>
-                      </div>
-                      <div class="net-stat-cell">
-                        <span class="net-stat-label">VIEWPORT / TZ</span>
-                        <span class="net-stat-val" id="net-env-val">Detecting...</span>
-                      </div>
-                      <div class="net-stat-cell">
-                        <span class="net-stat-label">BROWSER / OS</span>
-                        <span class="net-stat-val" id="net-client-val">Detecting...</span>
-                      </div>
-                      <div class="net-stat-cell">
-                        <span class="net-stat-label">HARDWARE</span>
-                        <span class="net-stat-val" id="net-hw-val">Detecting...</span>
-                      </div>
+                  <!-- Client Telemetry Section (Always Visible) -->
+                  <div class="net-client-divider" aria-hidden="true">
+                    <span>CLIENT</span>
+                  </div>
+                  <div class="net-stats-grid net-stats-extra">
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">PROTOCOL / TLS</span>
+                      <span class="net-stat-val" id="net-proto-val">Detecting...</span>
                     </div>
-                  </details>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">VIEWPORT / TZ</span>
+                      <span class="net-stat-val" id="net-env-val">Detecting...</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">BROWSER / OS</span>
+                      <span class="net-stat-val" id="net-client-val">Detecting...</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">HARDWARE</span>
+                      <span class="net-stat-val" id="net-hw-val">Detecting...</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -351,12 +351,10 @@
                 <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
                   <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; PATCH // READY</div>
                   <div class="gb-response-body" id="gb-response-body">
-                    <p>Local VPD/pH/EC math + live Edge AI. Ask anything.</p>
+                    <p>Local gardening &amp; networking helper + live Edge AI. Ask anything.</p>
                   </div>
                 </div>
               </div>
-
-              
 
               <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
                 <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH anything..." aria-label="Ask PATCH Grow Bench Assistant">
@@ -557,12 +555,12 @@
         <div class="modal-text">
           <h3 class="modal-bio-headline">Lifelong Tinkerer, Troubleshooter &amp; Systems Builder</h3>
           <p>My obsession with how things work started in the 1980s: soldering a mechanical keyboard onto a Sinclair ZX81, writing GW-BASIC and Pascal on early home computers, and scripting MS-DOS batch files in Edlin. Before circling back to tech full-time, I spent decades troubleshooting complex systems in the real world: fifteen years turning wrenches as a diesel mechanic, running sawmills, repairing hardware at Zebra Technologies, and briefly working on fighter jet electronics in the early &rsquo;90s.</p>
-          <p>Today, at 53, I&rsquo;m proof that it&rsquo;s never too late to start a new chapter. I&rsquo;m a full-time Networking student at Dyersburg State Community College, a remote AI data evaluator, and the builder behind <em>Tomatoes &amp; Transistors</em>. Whether I&rsquo;m debugging frontend interfaces in VS Code, exploring cloud and machine learning on Microsoft Learn, or dialing in VPD, LED spectrums, and canopy airflow in my indoor garden, I love building systems from the ground up.</p>
+          <p>Today, at 53, I&rsquo;m proof that it&rsquo;s never too late to start a new chapter. I&rsquo;m a full-time Networking student at Dyersburg State Community College, a remote AI data evaluator, and the builder behind <em>Tomatoes &amp; Transistors</em>. Whether I&rsquo;m debugging frontend interfaces in VS Code, exploring cloud and machine learning on Microsoft Learn, or starting heirloom tomatoes and houseplants indoors, I love building systems from the ground up.</p>
           <div class="modal-badge-row">
             <span class="modal-skill-pill">AAS Networking @ Dyersburg State</span>
             <span class="modal-skill-pill">HTML / CSS / JS</span>
             <span class="modal-skill-pill">AI &amp; Cloud Fundamentals</span>
-            <span class="modal-skill-pill">Indoor Horticulture &amp; VPD</span>
+            <span class="modal-skill-pill">Heirloom Tomatoes &amp; Gardening</span>
             <span class="modal-skill-pill">Retro Computing &amp; 3D Art</span>
           </div>
           <div class="modal-links-row">
@@ -775,6 +773,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=48"></script>
+  <script src="js/main.js?v=50"></script>
 </body>
 </html>
