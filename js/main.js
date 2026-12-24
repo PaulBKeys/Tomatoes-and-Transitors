@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V50 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V51 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -1790,7 +1790,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initUnifiedDailyFeed();
 
   /* ------------------------------------------------------------------------
-     9. GitHub Telemetry & Repository Modal (4 Commits on Card, 10 in Modal)
+     9. GitHub Telemetry & Repository Modal (3 Commits on Card, 10 in Modal)
      ------------------------------------------------------------------------ */
   const GH_REPO_LABEL = SITE_CONFIG.github.repoLabel;
   const GH_REPO_URL = SITE_CONFIG.github.repoUrl;
@@ -1888,7 +1888,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
-    const commitsHtml = commitsList.slice(0, 4).map(c => {
+    const commitsHtml = commitsList.slice(0, 3).map(c => {
       const safeDate = escapeHtml(c.dateStr);
       const safeHash = escapeHtml(c.hash);
       const safeMsg = escapeHtml(c.msg);
