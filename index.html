@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=51">
+  <link rel="stylesheet" href="css/style.css?v=55">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -169,10 +169,10 @@
                 <span class="identity-pill identity-pill--open">
                   <span class="status-dot" aria-hidden="true"></span>OPEN TO WORK
                 </span>
+                <span class="hero-bio-link" aria-hidden="true">BIO <span class="hero-bio-arrow">&#8599;</span></span>
               </div>
               <div class="about-role-sub">Networking Student &bull; Ex-Avionics/Diesel</div>
             </div>
-            <span class="hud-badge hud-action-badge hero-bio-btn" aria-hidden="true">BIO &#8599;</span>
           </div>
         </div>
       </header>
@@ -185,7 +185,7 @@
             <span>WORKBENCH<span class="header-label-ext"> // FEATURED PROJECT</span></span>
           </div>
           <div class="header-controls-group">
-            <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V51</span>
+            <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V55</span>
           </div>
         </div>
 
@@ -237,7 +237,6 @@
               </div>
               <div class="header-controls-group">
                 <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
-                <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
               </div>
             </div>
 
@@ -249,6 +248,7 @@
                 </div>
                 <div class="github-card-footer">
                   <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">VIEW REPOSITORY ON GITHUB &#8599;</a>
+                  <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
                 </div>
               </div>
 
@@ -356,6 +356,13 @@
                 </div>
               </div>
 
+              <div class="gb-starter-chips" role="group" aria-label="Quick prompts for PATCH">
+                <button type="button" class="gb-chip-btn" data-patch-chip="joke">Tell a Joke</button>
+                <button type="button" class="gb-chip-btn" data-patch-chip="fact">Random Fact</button>
+                <button type="button" class="gb-chip-btn" data-patch-chip="history">Today in History</button>
+                <button type="button" class="gb-chip-btn" data-patch-chip="shower">Shower Thought</button>
+              </div>
+
               <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
                 <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH anything..." aria-label="Ask PATCH Grow Bench Assistant">
                 <button type="submit" id="grow-agent-send" class="gb-send-btn">ASK &#8629;</button>
@@ -366,7 +373,7 @@
         </div>
       </section>
 
-      <!-- BAND 4: Consolidated Workshop & Culture Media Band -->
+      <!-- BAND 4: Consolidated Workshop & Culture Media Band (Live Feed Left | Divider | 2+2 Filmstrip Right) -->
       <section class="editorial-band media-band reveal-band" aria-label="Workshop and Culture Media">
         <div class="band-eyebrow">
           <span class="band-eyebrow-label">WORKSHOP &amp; CULTURE</span>
@@ -374,7 +381,7 @@
         </div>
 
         <div class="media-grid">
-          <!-- Ambient Feed -->
+          <!-- Left: Dedicated Live Ambient Feed Card -->
           <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
             <div class="bento-header header-split live-feed-header">
               <div class="header-title-group">
@@ -384,81 +391,125 @@
               </div>
               <div class="header-controls-group">
                 <span id="garden-clock" class="hud-meta-text hud-time">00:00:00</span>
-                <span class="hud-badge hud-action-badge" aria-hidden="true">FULL VIEW &#8599;</span>
+                <span class="hud-badge hud-action-badge" aria-hidden="true">FULL &#8599;</span>
               </div>
             </div>
             <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
               <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="auto"></video>
             </div>
             <div class="media-card-foot">
-              <span class="bento-title clamp-1 title-tight">Live Workshop Loop</span>
+              <span class="hud-meta-text">LIVE WORKSHOP LOOP</span>
               <span class="hud-meta-text">4 SIM NODES</span>
             </div>
           </section>
 
-          <!-- Art Archive -->
-          <section id="archives" class="bento-card theme-amber card--passive open-archive-modal clickable-card" aria-label="Art Archive">
-            <div class="bento-header header-split art-card-header">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span id="art-header-label">ART ARCHIVE</span>
-              </div>
-              <div class="header-controls-group">
-                <span class="hud-meta-text art-counter-text" id="card-art-counter">11 / 28</span>
-                <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Art Source Toggle">
-                  <button type="button" class="art-mode-btn active" data-art-mode="mix" aria-pressed="true">MIX</button>
-                  <button type="button" class="art-mode-btn" data-art-mode="local" aria-pressed="false">MINE</button>
-                  <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
-                </div>
-                <button type="button" class="hud-badge art-shuffle-btn art-shuffle-icon-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">
-                  <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="16 3 21 3 21 8"></polyline>
-                    <line x1="4" y1="20" x2="21" y2="3"></line>
-                    <polyline points="21 16 21 21 16 21"></polyline>
-                    <line x1="15" y1="15" x2="21" y2="21"></line>
-                    <line x1="4" y1="4" x2="9" y2="9"></line>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="rss-img-wrap art-stage swipe-surface" id="art-card-touch" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Art Archive gallery">
-              <img src="images/art/limestone-peak1.jpg" id="art-card-backdrop" alt="" aria-hidden="true" class="art-backdrop-img" loading="lazy" decoding="async">
-              <img src="images/art/limestone-peak1.jpg" id="art-card-thumb" alt="Limestone Peak 1" class="art-main-img" loading="lazy" decoding="async">
-            </div>
-            <div class="rss-text-wrap">
-              <div class="art-caption-top">
-                <div class="bento-title clamp-1 title-tight" id="art-card-title">Limestone Peak 1</div>
-                <span id="art-card-tag" class="art-meta-tag">TERRAGEN + PS</span>
-              </div>
-              <div id="art-card-desc" class="bento-desc clamp-2" hidden></div>
-            </div>
-          </section>
+          <!-- Center Divider (Desktop) -->
+          <div class="media-band-divider" aria-hidden="true"></div>
 
-          <!-- Daily Grow / Tech Feed -->
-          <section id="daily-feed-card" class="bento-card theme-green swipe-surface card--passive" aria-label="Daily Grow and Tech Feed">
-            <div class="bento-header header-split daily-feed-header">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span id="daily-feed-header-label">GROW FEED</span>
-              </div>
-              <div class="header-controls-group">
-                <span class="hud-meta-text source-badge" id="daily-source-badge">EPIC GARDENING</span>
-                <div class="feed-mode-pills" role="group" aria-label="Feed Category Toggle">
-                  <button type="button" class="feed-filter-btn active" data-feed-mode="grow" aria-pressed="true">GROW</button>
-                  <button type="button" class="feed-filter-btn" data-feed-mode="tech" aria-pressed="false">TECH</button>
+          <!-- Right: Unified Calm Filmstrip Card (2 Art Cards | 2 Grow & Tech Cards) -->
+          <section id="media-filmstrip-card" class="bento-card card--passive filmstrip-card" aria-label="Art Archive and Grow &amp; Tech Filmstrip">
+            <div class="filmstrip-split">
+
+              <!-- Lane 1: Art Archive (2 Cards: Mine + Museum) -->
+              <div id="archives" class="filmstrip-lane filmstrip-lane--art theme-amber" aria-label="Art Archive Filmstrip">
+                <div class="bento-header header-split filmstrip-lane-header">
+                  <div class="header-title-group">
+                    <span class="dot"></span>
+                    <span id="art-header-label">ART ARCHIVE</span>
+                  </div>
+                  <div class="header-controls-group">
+                    <span class="hud-meta-text" id="art-lane-badge">MINE + CMA</span>
+                    <button type="button" class="hud-badge art-shuffle-btn shuffle-icon-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">
+                      <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 3 21 3 21 8"></polyline>
+                        <line x1="4" y1="20" x2="21" y2="3"></line>
+                        <polyline points="21 16 21 21 16 21"></polyline>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                        <line x1="4" y1="4" x2="9" y2="9"></line>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="art-filmstrip-track" class="filmstrip-track filmstrip-track--2col swipe-surface" role="list" aria-label="Art Archive cards">
+                  <button type="button" class="filmstrip-thumb filmstrip-thumb--art open-archive-modal" role="listitem" data-art-source="local" data-art-index="25" aria-haspopup="dialog" aria-label="View Valerai">
+                    <span class="filmstrip-img-box">
+                      <img src="images/art/Valerai_by_ashtreyhead.jpg" alt="Valerai" loading="lazy" decoding="async">
+                    </span>
+                    <span class="filmstrip-text-block">
+                      <span class="filmstrip-caption clamp-1">Valerai</span>
+                      <span class="filmstrip-sub clamp-1">TERRAGEN + PS</span>
+                    </span>
+                  </button>
+                  <button type="button" class="filmstrip-thumb filmstrip-thumb--art open-archive-modal" role="listitem" data-art-source="local" data-art-index="8" aria-haspopup="dialog" aria-label="View Grimstone">
+                    <span class="filmstrip-img-box">
+                      <img src="images/art/Grimstone_by_ashtreyhead.jpg" alt="Grimstone" loading="lazy" decoding="async">
+                    </span>
+                    <span class="filmstrip-text-block">
+                      <span class="filmstrip-caption clamp-1">Grimstone</span>
+                      <span class="filmstrip-sub clamp-1">TERRAGEN + PS</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="filmstrip-lane-foot">
+                  <span class="hud-meta-text" id="art-strip-meta">TERRAGEN &bull; PS &bull; CMA CC0</span>
+                  <span class="hud-meta-text art-counter-text" id="card-art-counter">28 ARCHIVED</span>
                 </div>
               </div>
-            </div>
 
-            <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" id="daily-feed-link" class="card-link daily-content-link">
-              <div class="rss-img-wrap">
-                <img src="images/livinggarden.png" id="daily-link-img" referrerpolicy="no-referrer" alt="Daily Feed" class="bento-img rss-locked-img" loading="lazy" decoding="async">
+              <!-- Internal Lane Divider -->
+              <div class="filmstrip-lane-divider" aria-hidden="true"></div>
+
+              <!-- Lane 2: Grow & Tech Feed (2 Cards: Grow + Tech) -->
+              <div id="daily-feed-card" class="filmstrip-lane filmstrip-lane--feed theme-green" aria-label="Grow and Tech Feed Filmstrip">
+                <div class="bento-header header-split filmstrip-lane-header">
+                  <div class="header-title-group">
+                    <span class="dot"></span>
+                    <span id="daily-feed-header-label">GROW &amp; TECH</span>
+                  </div>
+                  <div class="header-controls-group">
+                    <span class="hud-meta-text" id="feed-lane-badge">LIVE RSS</span>
+                    <button type="button" class="hud-badge feed-shuffle-btn shuffle-icon-btn" id="card-feed-shuffle" title="Next Grow &amp; Tech articles" aria-label="Next Grow and Tech articles">
+                      <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 3 21 3 21 8"></polyline>
+                        <line x1="4" y1="20" x2="21" y2="3"></line>
+                        <polyline points="21 16 21 21 16 21"></polyline>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                        <line x1="4" y1="4" x2="9" y2="9"></line>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="feed-filmstrip-track" class="filmstrip-track filmstrip-track--2col swipe-surface" role="list" aria-label="Grow and Tech reading cards">
+                  <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--grow" role="listitem">
+                    <span class="filmstrip-img-box">
+                      <img src="images/livinggarden.png" referrerpolicy="no-referrer" alt="Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide" loading="lazy" decoding="async">
+                      <span class="filmstrip-tag filmstrip-tag--grow">GROW</span>
+                    </span>
+                    <span class="filmstrip-text-block">
+                      <span class="filmstrip-caption clamp-2">Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide</span>
+                    </span>
+                  </a>
+                  <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--tech" role="listitem">
+                    <span class="filmstrip-img-box">
+                      <img src="images/server.png" referrerpolicy="no-referrer" alt="Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods" loading="lazy" decoding="async">
+                      <span class="filmstrip-tag filmstrip-tag--tech">TECH</span>
+                    </span>
+                    <span class="filmstrip-text-block">
+                      <span class="filmstrip-caption clamp-2">Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods</span>
+                    </span>
+                  </a>
+                </div>
+
+                <div class="filmstrip-lane-foot">
+                  <span class="hud-meta-text" id="daily-source-badge">RSS WIRE // STATIC STRIP</span>
+                  <span class="hud-meta-text">CLICK TO READ &#8599;</span>
+                </div>
               </div>
-              <div class="rss-text-wrap" id="daily-text-wrap">
-                <div class="bento-title clamp-1" id="daily-link-title">Soil Perlite Ratios, Fabric Grow Bags &amp; Root Zone Oxygenation Guide</div>
-                <div class="bento-desc clamp-2" id="daily-link-desc" hidden></div>
-              </div>
-            </a>
+
+            </div>
           </section>
         </div>
       </section>
@@ -610,25 +661,20 @@
           <span class="title modal-title-amber" id="art-modal-title">// DIGITAL ARCHIVES // TERRAGEN + PS</span>
         </div>
         <div class="modal-header-controls">
-          <div class="feed-mode-pills art-mode-pills" role="group" aria-label="Modal Art Source Toggle">
-            <button type="button" class="art-mode-btn active" data-art-mode="mix" aria-pressed="true">MIX</button>
-            <button type="button" class="art-mode-btn" data-art-mode="local" aria-pressed="false">MINE</button>
-            <button type="button" class="art-mode-btn" data-art-mode="museum" aria-pressed="false">MUSEUM</button>
-          </div>
           <button type="button" class="hud-badge art-shuffle-btn" id="modal-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">SHUFFLE</button>
-          <span class="hud-badge" id="modal-art-counter">11 / 28</span>
+          <span class="hud-badge" id="modal-art-counter">26 / 28</span>
           <button type="button" class="close-btn" aria-label="Close modal">&times;</button>
         </div>
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame art-modal-stage swipe-surface" id="modal-art-touch">
-          <img id="modal-art-backdrop" src="images/art/limestone-peak1.jpg" alt="" aria-hidden="true" class="art-backdrop-img" loading="lazy" decoding="async">
-          <img id="modal-art-img" src="images/art/limestone-peak1.jpg" alt="Limestone Peak 1" class="modal-art-foreground" loading="lazy" decoding="async">
+          <img id="modal-art-backdrop" src="images/art/Valerai_by_ashtreyhead.jpg" alt="" aria-hidden="true" class="art-backdrop-img" loading="lazy" decoding="async">
+          <img id="modal-art-img" src="images/art/Valerai_by_ashtreyhead.jpg" alt="Valerai" class="modal-art-foreground" loading="lazy" decoding="async">
         </div>
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-art-prev" aria-label="Previous artwork">&#10094;</button>
           <div class="modal-caption-text">
-            <h3 id="modal-art-heading" class="modal-item-heading">Limestone Peak 1</h3>
+            <h3 id="modal-art-heading" class="modal-item-heading">Valerai</h3>
             <p id="modal-art-desc" class="modal-clean-desc">Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.</p>
             <a id="modal-art-source" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-link art-source-link" style="display: none;">View at Cleveland Museum of Art &#8599;</a>
           </div>
@@ -773,6 +819,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=51"></script>
+  <script src="js/main.js?v=55"></script>
 </body>
 </html>
