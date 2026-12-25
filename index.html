@@ -27,10 +27,10 @@
   <meta name="apple-mobile-web-app-title" content="Tomatoes &amp; Transistors">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Fonts: Chakra Petch (Display) + Barlow (UI/Body) + JetBrains Mono (Telemetry) -->
+  <!-- Fonts: Teko (Display) + Barlow (UI/Body) + JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=55">
+  <link rel="stylesheet" href="css/style.css?v=56">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -142,89 +142,85 @@
   <div class="dashboard-wrapper">
     <main class="editorial-stack">
 
-      <!-- BAND 1: Widescreen Hero Banner (Full-Height Artwork Right + Identity Left) -->
-      <header class="hero-banner-card" aria-label="Tomatoes &amp; Transistors Hero">
-        <div class="hero-banner-bg" aria-hidden="true">
-          <img src="images/HeroBan.png" alt="" class="hero-banner-img" fetchpriority="high">
-          <div class="hero-banner-scrim"></div>
-        </div>
+      <!-- BAND 1: 60/40 Bento Top Row (Hero Banner Left + Single-Preview Featured Project Right) -->
+      <section class="editorial-band hero-bento-band" aria-label="Hero and Featured Project">
+        <div class="hero-bento-grid">
 
-        <div class="hero-banner-content">
-          <h1 class="hero-display-title" aria-label="Tomatoes &amp; Transistors">
-            <span class="hero-title-red">TOMATOES &amp;</span>
-            <span class="hero-title-white">TRANSISTORS</span>
-          </h1>
+          <!-- Left (60%): Hero Banner -->
+          <header class="hero-banner-card" aria-label="Tomatoes &amp; Transistors Hero">
+            <div class="hero-banner-bg" aria-hidden="true">
+              <img src="images/HeroBan.png" alt="" class="hero-banner-img" fetchpriority="high">
+              <div class="hero-banner-scrim"></div>
+            </div>
 
-          <p class="hero-subtitles">
-            <span class="sub-green">GROWING IDEAS.</span>
-            <span class="sub-red">BUILDING TECH.</span>
-            <span class="sub-muted">SHARING KNOWLEDGE.</span>
-          </p>
+            <div class="hero-banner-content">
+              <h1 class="hero-display-title" aria-label="Tomatoes &amp; Transistors">
+                <span class="hero-title-red">TOMATOES &amp;</span>
+                <span class="hero-title-white">TRANSISTORS</span>
+              </h1>
 
-          <div id="about-card" class="hero-bio-strip open-about-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full biography for Paul Keys">
-            <img src="images/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
-            <div class="identity-bio-meta">
-              <div class="identity-name-row">
-                <span class="hero-bio-name">Paul Keys</span>
-                <span class="identity-pill identity-pill--open">
-                  <span class="status-dot" aria-hidden="true"></span>OPEN TO WORK
-                </span>
-                <span class="hero-bio-link" aria-hidden="true">BIO <span class="hero-bio-arrow">&#8599;</span></span>
+              <p class="hero-subtitles">
+                <span class="sub-green">GROWING IDEAS.</span>
+                <span class="sub-red">BUILDING TECH.</span>
+                <span class="sub-muted">SHARING KNOWLEDGE.</span>
+              </p>
+
+              <div id="about-card" class="hero-bio-strip open-about-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full biography for Paul Keys">
+                <img src="images/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
+                <div class="identity-bio-meta">
+                  <div class="identity-name-row">
+                    <span class="hero-bio-name">Paul Keys</span>
+                    <span class="identity-pill identity-pill--open">
+                      <span class="status-dot" aria-hidden="true"></span>OPEN TO WORK
+                    </span>
+                    <span class="hero-bio-link" aria-hidden="true">BIO <span class="hero-bio-arrow">&#8599;</span></span>
+                  </div>
+                  <div class="about-role-sub">Networking Student &bull; Ex-Avionics/Diesel</div>
+                </div>
               </div>
-              <div class="about-role-sub">Networking Student &bull; Ex-Avionics/Diesel</div>
             </div>
-          </div>
-        </div>
-      </header>
+          </header>
 
-      <!-- BAND 2: Slim 3-Column Featured Project Strip (Double Thumbnails) -->
-      <article id="projects" class="bento-card theme-red featured-project-card card--hero" aria-label="Featured Project: Tomatoes &amp; Transistors">
-        <div class="bento-header header-split">
-          <div class="header-title-group">
-            <span class="dot"></span>
-            <span>WORKBENCH<span class="header-label-ext"> // FEATURED PROJECT</span></span>
-          </div>
-          <div class="header-controls-group">
-            <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V55</span>
-          </div>
-        </div>
-
-        <div class="featured-project-split">
-          <div class="featured-project-thumbs">
-            <button type="button" class="featured-project-media open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Architecture and main.js">
-              <img src="images/VS_Dual.png" alt="VS Code editor showing Tomatoes &amp; Transistors main.js" class="featured-project-img" decoding="async">
-            </button>
-            <button type="button" class="featured-project-media open-project-modal" data-project-index="2" aria-haspopup="dialog" aria-label="Open Case Study slide 3: GitHub Repository and Deployment">
-              <img src="images/Github_thumb.png" alt="Tomatoes &amp; Transistors GitHub repository and deployment" class="featured-project-img" decoding="async">
-            </button>
-          </div>
-
-          <div class="featured-project-copy">
-            <h2 class="featured-project-title">Tomatoes &amp; Transistors: Personal Telemetry Dashboard</h2>
-            <p class="featured-project-desc">
-              A dark-mode workshop hub uniting live GitHub telemetry, on-demand WAN &amp; throughput diagnostics, and an Edge AI assistant—built with zero frameworks in semantic HTML5, CSS, and vanilla ES6 JS.
-            </p>
-
-            <div class="tech-stack-pills" aria-label="Tech stack">
-              <span class="tech-pill">HTML5 / CSS Grid</span>
-              <span class="tech-pill">Vanilla JS (ES6+)</span>
-              <span class="tech-pill">GitHub REST API</span>
-              <span class="tech-pill">Cloudflare Edge</span>
+          <!-- Right (40%): Single-Preview Featured Project Card -->
+          <article id="projects" class="bento-card theme-red featured-project-card card--hero" aria-label="Featured Project: Zero-Framework Telemetry Dashboard">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>WORKBENCH<span class="header-label-ext"> // FEATURED</span></span>
+              </div>
+              <div class="header-controls-group">
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V56</span>
+              </div>
             </div>
-          </div>
 
-          <div class="featured-project-actions">
-            <button type="button" class="project-btn project-btn--primary open-project-modal" aria-haspopup="dialog">
-              CASE STUDY &#8599;
-            </button>
-            <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="project-btn project-btn--ghost">
-              VIEW REPO &#8599;
-            </a>
-          </div>
+            <div class="featured-project-console">
+              <div class="featured-project-thumbs">
+                <button type="button" class="featured-project-media open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Architecture and main.js">
+                  <img src="images/VS_Dual.png" alt="VS Code editor showing Tomatoes &amp; Transistors main.js" class="featured-project-img" decoding="async">
+                </button>
+              </div>
+
+              <div class="featured-project-copy">
+                <h2 class="featured-project-title">Zero-Framework Telemetry Dashboard</h2>
+                <p class="featured-project-desc">
+                  Live GitHub telemetry, on-demand WAN &amp; throughput diagnostics, and an Edge AI assistant—built in semantic HTML5, CSS Grid, and vanilla ES6 JS.
+                </p>
+                <div class="featured-project-specs" aria-label="Tech stack">
+                  HTML5 &middot; CSS Grid &middot; Vanilla JS &middot; GitHub API &middot; Cloudflare Edge
+                </div>
+              </div>
+            </div>
+
+            <div class="featured-project-footer">
+              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="github-footer-link" title="View repository on GitHub">VIEW REPOSITORY &#8599;</a>
+              <button type="button" class="hud-badge hud-action-badge open-project-modal" aria-haspopup="dialog">CASE STUDY &#8599;</button>
+            </div>
+          </article>
+
         </div>
-      </article>
+      </section>
 
-      <!-- BAND 3: Systems Band (Telemetry Dual-Bay + PATCH Grow Bench) -->
+      <!-- BAND 2: Systems Band (Telemetry Dual-Bay + PATCH Grow Bench) -->
       <section class="editorial-band systems-band reveal-band" aria-label="Telemetry and Grow Bench Systems">
         <div class="systems-grid">
 
@@ -252,9 +248,10 @@
                 </div>
               </div>
 
-              <!-- Right Bay: Visitor WAN IP + Uplink Meter + Permanent 2x4 Telemetry Grid -->
+              <!-- Right Bay: Decluttered Network & Client Telemetry -->
               <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
                 <div class="net-telemetry-box">
+                  <!-- Top Row: WAN IP + Actions -->
                   <div class="net-wan-row net-wan-inline">
                     <div class="net-wan-meta">
                       <span class="net-field-label">VISITOR WAN IP</span>
@@ -267,19 +264,31 @@
                     </div>
                   </div>
 
-                  <!-- Live Signal / Throughput Meter -->
+                  <!-- Hairline Uplink Meter -->
                   <div class="net-signal-strip" aria-live="polite">
                     <div class="net-signal-meta">
-                      <span class="net-field-label">UPLINK METER</span>
-                      <span class="net-signal-status" id="net-signal-label">STANDBY // CLICK TEST</span>
+                      <span class="net-field-label">UPLINK</span>
+                      <span class="net-signal-status" id="net-signal-label">STANDBY</span>
                     </div>
                     <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
                       <div class="net-signal-fill" id="net-signal-fill"></div>
                     </div>
                   </div>
 
-                  <!-- Core Network 2x2 Grid -->
-                  <div class="net-stats-grid">
+                  <!-- Primary Metrics (Borderless 2-Col) -->
+                  <div class="net-stats-grid net-stats-primary">
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">EDGE PING</span>
+                      <span class="net-stat-val net-stat-val--hero" id="net-ping-val">Probing...</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
+                      <span class="net-stat-val" id="net-link-val">Detecting...</span>
+                    </div>
+                  </div>
+
+                  <!-- On-Demand Lookup Details (Hidden until LOOKUP is clicked) -->
+                  <div class="net-stats-grid net-lookup-details" id="net-lookup-details">
                     <div class="net-stat-cell">
                       <span class="net-stat-label">ISP / ASN</span>
                       <span class="net-stat-val" id="net-isp-val">On-demand</span>
@@ -288,37 +297,17 @@
                       <span class="net-stat-label">LOCATION</span>
                       <span class="net-stat-val" id="net-loc-val">Masked</span>
                     </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
-                      <span class="net-stat-val" id="net-link-val">Detecting...</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">EDGE PING</span>
-                      <span class="net-stat-val" id="net-ping-val">Probing...</span>
-                    </div>
                   </div>
 
-                  <!-- Client Telemetry Section (Always Visible) -->
-                  <div class="net-client-divider" aria-hidden="true">
-                    <span>CLIENT</span>
-                  </div>
-                  <div class="net-stats-grid net-stats-extra">
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">PROTOCOL / TLS</span>
-                      <span class="net-stat-val" id="net-proto-val">Detecting...</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">VIEWPORT / TZ</span>
-                      <span class="net-stat-val" id="net-env-val">Detecting...</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">BROWSER / OS</span>
-                      <span class="net-stat-val" id="net-client-val">Detecting...</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">HARDWARE</span>
-                      <span class="net-stat-val" id="net-hw-val">Detecting...</span>
-                    </div>
+                  <!-- Quiet Single-Line Client Strip -->
+                  <div class="net-client-strip" aria-label="Client environment">
+                    <span id="net-client-val">Detecting...</span>
+                    <span class="net-sep" aria-hidden="true">&middot;</span>
+                    <span id="net-env-val">Detecting...</span>
+                    <span class="net-sep" aria-hidden="true">&middot;</span>
+                    <span id="net-hw-val">Detecting...</span>
+                    <span class="net-sep" aria-hidden="true">&middot;</span>
+                    <span id="net-proto-val">Detecting...</span>
                   </div>
                 </div>
               </div>
@@ -373,7 +362,7 @@
         </div>
       </section>
 
-      <!-- BAND 4: Consolidated Workshop & Culture Media Band (Live Feed Left | Divider | 2+2 Filmstrip Right) -->
+      <!-- BAND 3: Consolidated Workshop & Culture Media Band (Live Feed Left | Divider | 2+2 Filmstrip Right) -->
       <section class="editorial-band media-band reveal-band" aria-label="Workshop and Culture Media">
         <div class="band-eyebrow">
           <span class="band-eyebrow-label">WORKSHOP &amp; CULTURE</span>
@@ -819,6 +808,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=55"></script>
+  <script src="js/main.js?v=56"></script>
 </body>
 </html>

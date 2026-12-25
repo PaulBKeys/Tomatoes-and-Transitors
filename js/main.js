@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V55 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V56 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -26,7 +26,7 @@ const SITE_CONFIG = {
   storageKeys: {
     theme: 'tt_site_theme_v1',
     dailyFeed: 'tt_unified_daily_pool_v3',
-    github: 'tt_github_telemetry_v4',
+    github: 'tt_github_telemetry_v5',
     museumArt: 'tt_museum_art_pool_v2'
   },
 
@@ -38,21 +38,21 @@ const SITE_CONFIG = {
     defaultLangSplit: { html: 18, css: 40, js: 42 },
     fallbackCommits: [
       {
-        dateStr: '[2026-12-24]',
+        dateStr: '1d ago',
         hash: '9dd8b87',
         msg: 'V51: Compact desktop & tablet scale, trim Hero/Media heights & limit Git feed to 3 commits',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-24]',
+        dateStr: '1d ago',
         hash: '813cbc8',
         msg: 'V50: Compact Telemetry grid, lock IP lookup height, scrub copy & add PATCH openers',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
       },
       {
-        dateStr: '[2026-12-23]',
+        dateStr: '2d ago',
         hash: '745ded4',
         msg: 'Hotfix_V49.2: Stack PATCH chalkboard & wrap/limit Telemetry commits to 3 on mobile',
         author: 'PaulBKeys',
@@ -1868,7 +1868,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const formattedCommits = commits.slice(0, GH_COMMIT_LIMIT).map(c => {
             const hash = c.sha.substring(0, 7);
             const d = new Date(c.commit.author.date);
-            const dateStr = `[${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}]`;
+            const diffDays = Math.floor((Date.now() - d.getTime()) / 86400000);
+            const dateStr = diffDays <= 0
+              ? 'Today'
+              : diffDays === 1
+                ? '1d ago'
+                : diffDays < 30
+                  ? `${diffDays}d ago`
+                  : `${d.getMonth() + 1}/${d.getDate()}`;
             const msg = c.commit.message.split('\n')[0];
             const author = (c.author && c.author.login) || (c.commit && c.commit.author && c.commit.author.name) || 'PaulBKeys';
             const url = c.html_url || GH_REPO_URL;
@@ -2254,6 +2261,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      11. Net / IP Telemetry (WAN Lookup + Edge Ping + Protocol + Hardware)
      ------------------------------------------------------------------------ */
+  const netTelemetryCard = document.getElementById('net-telemetry-card');
   const netStatusBadge = document.getElementById('net-status-badge');
   const netIpValue = document.getElementById('net-ip-value');
   const netLookupBtn = document.getElementById('net-lookup-btn');
@@ -2428,6 +2436,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const maskNetTelemetry = () => {
     netRevealed = false;
     netLastIp = '';
+    if (netTelemetryCard) netTelemetryCard.classList.remove('is-revealed');
     if (netIpValue) netIpValue.textContent = '•••.•••.•••.•••';
     if (netIspVal) {
       netIspVal.textContent = 'On-demand';
@@ -2496,6 +2505,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (ipData) {
       netRevealed = true;
+      if (netTelemetryCard) netTelemetryCard.classList.add('is-revealed');
       netLastIp = ipData.ip;
       if (netIpValue) netIpValue.textContent = ipData.ip;
       if (netIspVal) {
@@ -2619,7 +2629,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!netSpeedMeasured && !netSpeedRunning) {
           updateLocalNetTelemetry();
           if (netSpeedBtn) netSpeedBtn.textContent = 'TEST';
-          setUplinkMeter(0, 'STANDBY // CLICK TEST', '');
+          setUplinkMeter(0, 'STANDBY', '');
         }
       }, 2200);
     } finally {
