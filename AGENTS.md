@@ -26,3 +26,9 @@ This file keeps project preferences and workspace context ready for future Antig
   1. Live preview: `http://localhost:8080/`
   2. GitHub repo: `https://github.com/PaulBKeys/Tomatoes-and-Transistors`
   3. Cloudflare Workers dashboard: `https://dash.cloudflare.com/` (`patch-agent`)
+
+## Google Drive Backups
+- **Active repo stays local** (`c:\Users\ashtr\Desktop\Project\Tomatoes-And-Transistors`) so `.git` never hits cloud-sync conflicts; old unused local assets live in `c:\Users\ashtr\Desktop\Project\Tomatoes-And-Transistors-Archive`.
+- **Drive Backup Folder:** `Tomatoes & Transistors Backups` (Folder ID: `1uRsGZb39BDPrKpzwUOhyJrYheLDXKLwW`) on `ashtreyhead@gmail.com`.
+- **Backup Workflow:** After major edits or on request ("back it up to Drive"), zip the entire project excluding `.git` as `Tomatoes-and-Transistors_V<version>_<YYYY-MM-DD>.zip` in scratch and upload via `gdrive mutate upload <zip> --parent 1uRsGZb39BDPrKpzwUOhyJrYheLDXKLwW`.
+

@@ -10,15 +10,16 @@ I started tinkering with computers back in the 1980s (soldering a keyboard onto 
 Zero frameworks and zero build steps—built cleanly in vanilla HTML, CSS, and JavaScript:
 
 - **3-Band Hardware-Bench Layout:** Full-bleed sticky command bar, fixed bottom YouTube audio dock, dark/light themes, crisp `IBM Plex Sans` / `IBM Plex Mono` / `Teko` typography, and unified sharp rectangular hardware controls.
-- **Live Ambient Feed:** Dedicated looping 4-node workshop CRT video bay with swipe/modal inspection.
-- **Projects, Home Net Lab & Capabilities:** Case study gallery for the dashboard, standalone managed-switch/VLAN home lab topology, and a concise Networking/Hardware/Web capability overview.
-- **Live GitHub & Network Telemetry:** Real-time GitHub commit/language telemetry via the GitHub REST API alongside an on-demand visitor WAN IP lookup, Cloudflare Edge ping probe, and live download throughput tester.
+- **Live Ambient Feed:** Dedicated looping 4-node workshop CRT video bay with direct `01–04` node switching and swipe/modal inspection.
+- **Projects, Home Net Lab & Capabilities:** Case study gallery for the dashboard, interactive managed-switch/VLAN home lab specs modal, printable privacy-safe web resume (`resume.html`), and a concise Networking/Hardware/Web capability overview.
+- **Live GitHub & Network Telemetry:** Real-time GitHub commit/language telemetry via the GitHub REST API alongside an on-demand visitor WAN IP lookup, live Cloudflare Edge latency sparkline, and download throughput tester.
 - **PATCH Edge AI Drawer:** Side-docked workshop assistant combining instant local gardening & networking notes with a serverless Cloudflare Worker (`patch-agent`).
 - **Archives & Reading Hub:** 4-tab switcher featuring 28 archived early-2000s Terragen/Bryce/Apophysis renders, Cleveland Museum of Art CC0 Open Access pieces, and live Grow & Tech RSS feeds.
 
 ## Project Structure
 ```text
 ├── index.html                           # Main page, semantic bands, PATCH drawer & modals
+├── resume.html                          # Printable, privacy-safe public web resume
 ├── css/
 │   └── style.css                        # Design tokens, dark/light themes & responsive grid
 ├── js/

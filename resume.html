@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0c0c">
+  <title>Paul Keys | Resume — Tomatoes &amp; Transistors</title>
+  <meta name="description" content="Resume of Paul Keys — IT Support, Technical Troubleshooting, Network Diagnostics, U.S. Air Force Avionics Veteran, and Networking Student.">
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      if (localStorage.getItem('tt_site_theme_v1') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    :root {
+      --bg: #0a0c0c;
+      --surface: #111414;
+      --surface-alt: #0d1010;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f3f5f4;
+      --text-sec: #b4c0bc;
+      --text-muted: #82908d;
+      --accent-red: #e85d4a;
+      --accent-green: #22c55e;
+      --accent-blue: #38bdf8;
+      --accent-amber: #f59e0b;
+      --btn-bg: rgba(255, 255, 255, 0.04);
+      --btn-bg-hover: rgba(255, 255, 255, 0.10);
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f3f2ee;
+      --surface: #ffffff;
+      --surface-alt: #f7f6f2;
+      --border: rgba(17, 20, 20, 0.10);
+      --border-strong: rgba(17, 20, 20, 0.26);
+      --text: #111414;
+      --text-sec: #3e4745;
+      --text-muted: #66706d;
+      --accent-red: #c9322b;
+      --accent-green: #15803d;
+      --accent-blue: #0284c7;
+      --accent-amber: #b45309;
+      --btn-bg: rgba(17, 20, 20, 0.04);
+      --btn-bg-hover: rgba(17, 20, 20, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.20) #0a0c0c;
+    }
+    :root[data-theme="light"] {
+      scrollbar-color: rgba(17, 20, 20, 0.28) #f3f2ee;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 2px; }
+    :root[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(17, 20, 20, 0.24); }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.52;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root[data-theme="light"] body {
+      background-image: radial-gradient(circle, rgba(17, 20, 20, 0.07) 1px, transparent 1px);
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 12, 12, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    :root[data-theme="light"] .top-bar {
+      background: rgba(243, 242, 238, 0.90);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      background: var(--btn-bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { background: var(--btn-bg-hover); border-color: var(--text-muted); }
+    .btn--primary {
+      background: rgba(232, 93, 74, 0.14);
+      border-color: rgba(232, 93, 74, 0.48);
+      color: #ffc5bc;
+    }
+    :root[data-theme="light"] .btn--primary {
+      background: rgba(201, 50, 43, 0.09);
+      border-color: rgba(201, 50, 43, 0.42);
+      color: #991b1b;
+    }
+    .btn--primary:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .resume-shell {
+      max-width: 960px;
+      margin: 28px auto 56px;
+      padding: 0 24px;
+    }
+
+    .resume-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .resume-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .resume-name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent-green);
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .resume-headline {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-sec);
+    }
+
+    .resume-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      color: var(--text-muted);
+    }
+    .resume-contact-row a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .resume-contact-row a:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--accent-red);
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .section-rule {
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .summary-text {
+      font-size: 0.92rem;
+      color: var(--text-sec);
+      line-height: 1.62;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .skill-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .skill-blue { color: var(--accent-blue); }
+    .skill-amber { color: var(--accent-amber); }
+    .skill-green { color: var(--accent-green); }
+    .skill-card p {
+      font-size: 0.84rem;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .entry {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+    .entry:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-role {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .entry-org {
+      color: var(--text-sec);
+      font-weight: 500;
+    }
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .entry-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 3px;
+    }
+    .entry-bullets li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.88rem;
+      color: var(--text-sec);
+      line-height: 1.54;
+    }
+    .entry-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--accent-red);
+      font-size: 0.72rem;
+      top: 1px;
+    }
+
+    .privacy-note {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar-inner { padding: 8px 14px; gap: 6px; flex-wrap: nowrap; }
+      .bar-actions { gap: 6px; }
+      .btn { height: 28px; padding: 0 9px; font-size: 0.60rem; white-space: nowrap; }
+      .resume-shell { margin: 16px auto 36px; padding: 0 14px; }
+      .resume-sheet { padding: 22px 18px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .resume-name { font-size: 1.55rem; }
+    }
+
+    @media print {
+      @page { margin: 0.5in; }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111111 !important;
+        font-size: 10pt;
+      }
+      .top-bar, .no-print { display: none !important; }
+      .resume-shell { margin: 0; padding: 0; max-width: none; }
+      .resume-sheet {
+        background: #ffffff !important;
+        border: none !important;
+        padding: 0 !important;
+        gap: 14px !important;
+      }
+      .resume-header { padding-bottom: 10px; border-bottom-color: #cccccc; }
+      .resume-name { font-size: 18pt; color: #000000 !important; }
+      .resume-headline, .summary-text, .entry-bullets li, .skill-card p, .entry-org { color: #222222 !important; }
+      .resume-contact-row, .entry-date, .privacy-note { color: #444444 !important; }
+      .resume-contact-row a { color: #111111 !important; border-bottom: none; }
+      .section-title, .entry-role { color: #000000 !important; }
+      .section-rule, .entry { border-color: #dddddd !important; }
+      .skill-card { background: #f8f8f8 !important; border-color: #dddddd !important; padding: 8px 10px; }
+      .section { gap: 7px; break-inside: avoid; }
+      .entry { gap: 3px; padding-bottom: 8px; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <a href="index.html" class="btn">&larr; WORKSHOP</a>
+      <div class="bar-actions">
+        <button type="button" id="resume-theme-btn" class="btn">THEME</button>
+        <button type="button" id="resume-print-btn" class="btn btn--primary">PRINT / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="resume-shell">
+    <article class="resume-sheet">
+      <header class="resume-header">
+        <div class="resume-name-row">
+          <h1 class="resume-name">Paul Keys</h1>
+          <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>OPEN TO WORK</span>
+        </div>
+        <p class="resume-headline">IT Support, Technical Troubleshooting &amp; Network Diagnostics &middot; Systems &amp; Workflow Quality</p>
+        <div class="resume-contact-row">
+          <span>West Tennessee &middot; Remote</span>
+          <a href="mailto:ashtreyhead@gmail.com">ashtreyhead@gmail.com</a>
+          <a href="https://tomatoesandtransistors.com/" target="_blank" rel="noopener noreferrer">tomatoesandtransistors.com</a>
+          <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        </div>
+      </header>
+
+      <section class="section" aria-label="Summary">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Summary</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <p class="summary-text">
+          Analytical IT support and technical troubleshooting professional with hands-on experience diagnosing hardware, software, and network issues, owning tickets through resolution, and writing clear technical documentation. U.S. Air Force avionics veteran currently pursuing an A.A.S. in Computer Information Technology (Networking Concentration), combining enterprise help desk experience (Zebra Technologies) with practical systems integration and diagnostic discipline.
+        </p>
+      </section>
+
+      <section class="section" aria-label="Education">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Education</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-role">Dyersburg State Community College <span class="entry-org">&mdash; Associate of Applied Science (A.A.S.), Computer Information Technology (Networking Concentration)</span></div>
+            <span class="entry-date">Expected Dec 2028</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Technical Skills">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-label skill-blue">Networking &amp; Systems</div>
+            <p>WAN/LAN Diagnostics, VLANs &amp; Subnetting, DNS &amp; Custom Domain Configuration, Git &amp; GitHub Pages, Windows 10/11, macOS, AnyDesk, Enterprise Help Desk Ticketing &amp; SLA Management.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-label skill-amber">Technical Support &amp; Operations</div>
+            <p>Hardware &amp; Software Troubleshooting, Root-Cause Analysis, Log Analysis, Escalation &amp; Bug Reporting, Standard Operating Procedures (SOPs), Quality Assurance.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-label skill-green">Software, Cloud &amp; AI</div>
+            <p>HTML5 / CSS Grid / Vanilla ES6 JS, Cloudflare Workers, Microsoft 365 (Excel, Word, Outlook), Power BI (Learning), AWS Fundamentals, Cybersecurity Fundamentals, ITIL Foundation Principles, AI Workflow &amp; Multimodal Evaluation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Projects and Technical Training">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Projects &amp; Technical Training</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <div class="entry-list">
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">Personal Telemetry Dashboard <span class="entry-org">(tomatoesandtransistors.com) &mdash; Architect &amp; Maintainer</span></div>
+              <span class="entry-date">Active</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Deployed and configured a zero-framework web telemetry dashboard on GitHub Pages with custom domain DNS routing, real-time WAN IP &amp; throughput diagnostics, live GitHub commit tracking, a Cloudflare Worker Edge AI assistant (PATCH), and automated RSS feeds.</li>
+              <li>Documenting a physical home managed-switch, VLAN, and subnetting lab connecting dual workstations through a 1 Gbps fiber WAN gateway.</li>
+              <li>Executed cross-viewport QA and iterative troubleshooting using Git version control and browser developer tools, optimizing asset payloads by 97% and maintaining dark/light accessibility across desktop and mobile.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">Microsoft Learn Technical Labs &amp; Fundamentals</div>
+              <span class="entry-date">23 Modules &middot; 5 Trophies</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Completed 23 Microsoft Learn modules and earned 5 achievement trophies across Microsoft 365, Microsoft Fabric, data analytics, cybersecurity, AI, and cloud fundamentals through hands-on troubleshooting labs.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">United States Air Force <span class="entry-org">&mdash; Avionics &amp; Photosensor Maintenance Technician (Technical Training &amp; Active Duty)</span></div>
+              <span class="entry-date">Veteran</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Trained and served in electronics diagnostics, fault isolation, preventive maintenance, and component-level repair on F-15/F-16 LANTIRN navigation and targeting systems under strict technical documentation and QA standards.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Experience">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Experience</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <div class="entry-list">
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">AI Data Annotation Evaluator <span class="entry-org">&mdash; Workada (Remote)</span></div>
+              <span class="entry-date">Sep 2026 &ndash; Present</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Evaluate and annotate multimodal image, video, and audio datasets for production machine learning models, maintaining strict accuracy and workflow quality standards.</li>
+              <li>Document annotation guidelines and recurring edge-case issues to improve consistency across distributed remote teams.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">Customer Service &amp; Auto Care Associate <span class="entry-org">&mdash; Walmart (West TN)</span></div>
+              <span class="entry-date">Dec 2024 &ndash; Dec 2025</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Assisted 100+ daily customers by troubleshooting product and service issues, processing returns, and resolving transaction discrepancies in a high-volume environment.</li>
+              <li>Owned customer escalations from initial intake to final resolution while maintaining clear communication and service quality standards.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">Sanitation Supervisor <span class="entry-org">&mdash; Knotts Foods (West TN)</span></div>
+              <span class="entry-date">Jul 2022 &ndash; May 2024</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Supervised a 4-person crew across daily shifts, enforcing OSHA and FDA compliance standards and training new hires on equipment operation and safety procedures.</li>
+              <li>Authored standard operating procedures (SOPs) and maintained compliance logs, inventory records, and QA documentation for regulatory audits.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">Technical Support Technician <span class="entry-org">&mdash; Zebra Technologies (Bentonville, AR)</span></div>
+              <span class="entry-date">Feb 2018 &ndash; Oct 2018</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Diagnosed and resolved complex enterprise hardware and software issues remotely using diagnostic logs, remote access tools, and structured troubleshooting workflows.</li>
+              <li>Documented root-cause findings in help desk ticketing systems to meet strict SLAs and escalated software bugs to engineering with reproducible test context.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="privacy-note">
+        <span>Phone number and full contact details available upon request via email or LinkedIn.</span>
+        <span>tomatoesandtransistors.com</span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    document.getElementById('resume-print-btn')?.addEventListener('click', () => window.print());
+    document.getElementById('resume-theme-btn')?.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('tt_site_theme_v1', 'dark'); } catch (e) {}
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('tt_site_theme_v1', 'light'); } catch (e) {}
+      }
+    });
+  </script>
+</body>
+</html>

@@ -16,7 +16,7 @@
   <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and heirloom tomatoes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomatoesandtransistors.com/">
-  <meta property="og:image" content="https://tomatoesandtransistors.com/images/site/HeroBan.png">
+  <meta property="og:image" content="https://tomatoesandtransistors.com/images/site/HeroBan.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Icons & Web App Manifest -->
@@ -44,7 +44,7 @@
         "description": "The personal workshop, web development dashboard, 3D render archive, and indoor gardening hub of Paul Keys.",
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://tomatoesandtransistors.com/images/site/HeroBan.png"
+          "url": "https://tomatoesandtransistors.com/images/site/HeroBan.jpg"
         },
         "author": {
           "@id": "https://tomatoesandtransistors.com/#person"
@@ -55,7 +55,7 @@
         "@id": "https://tomatoesandtransistors.com/#person",
         "name": "Paul Keys",
         "url": "https://tomatoesandtransistors.com/",
-        "image": "https://tomatoesandtransistors.com/images/site/ABthumb.png",
+        "image": "https://tomatoesandtransistors.com/images/site/ABthumb.jpg",
         "jobTitle": "Networking Student & Tinkerer",
         "sameAs": [
           "https://www.linkedin.com/in/paul-keys-077687a3/",
@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=59.0">
+  <link rel="stylesheet" href="css/style.css?v=60.0">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -155,7 +155,7 @@
           <!-- Left (~61%): Hero Banner -->
           <header class="hero-banner-card" aria-label="Tomatoes &amp; Transistors Hero">
             <div class="hero-banner-bg" aria-hidden="true">
-              <img src="images/site/HeroBan.png" alt="" class="hero-banner-img" fetchpriority="high">
+              <img src="images/site/HeroBan.jpg" alt="" class="hero-banner-img" fetchpriority="high">
               <div class="hero-banner-scrim"></div>
             </div>
 
@@ -174,7 +174,7 @@
               <div class="hero-scanline-rule" aria-hidden="true"></div>
 
               <div id="about-card" class="hero-bio-strip open-about-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full biography for Paul Keys">
-                <img src="images/site/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
+                <img src="images/site/ABthumb.jpg" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
                 <div class="identity-bio-meta">
                   <div class="identity-name-row">
                     <span class="hero-bio-name">Paul Keys</span>
@@ -190,11 +190,11 @@
           </header>
 
           <!-- Right (~39%): Dedicated Live Ambient Feed Window -->
-          <section class="bento-card theme-amber card--hero ambient-feed-card" aria-label="Live Workshop Ambient Feed">
+          <section class="bento-card theme-green card--hero ambient-feed-card" aria-label="Live Workshop Ambient Feed">
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot pulse-dot"></span>
-                <span>AMBIENT FEED<span class="header-label-ext"> // LIVE</span></span>
+                <span>Ambient Feed</span>
               </div>
               <div class="header-controls-group">
                 <span id="garden-clock" class="hud-meta-text hud-time">00:00:00</span>
@@ -209,8 +209,13 @@
             </div>
 
             <div class="media-card-foot">
-              <span class="hud-meta-text">LIVE WORKSHOP LOOP</span>
-              <span class="hud-meta-text">4 SIM NODES &bull; CLICK TO EXPAND</span>
+              <div class="feed-node-switcher" role="group" aria-label="Select ambient workshop feed">
+                <button type="button" class="feed-node-btn is-active" data-garden-node="0" aria-pressed="true" title="Node 01: Canopy Feed">01</button>
+                <button type="button" class="feed-node-btn" data-garden-node="1" aria-pressed="false" title="Node 02: Server Core">02</button>
+                <button type="button" class="feed-node-btn" data-garden-node="2" aria-pressed="false" title="Node 03: Hydro Array">03</button>
+                <button type="button" class="feed-node-btn" data-garden-node="3" aria-pressed="false" title="Node 04: Reactor Sub-Level">04</button>
+              </div>
+              <span class="hud-meta-text">Click video to expand</span>
             </div>
           </section>
 
@@ -220,9 +225,10 @@
       <!-- BAND 2: Projects, Home Net Lab & Bench Capabilities (Portfolio / Job Search Row) -->
       <section class="editorial-band portfolio-band reveal-band" aria-label="Featured Projects, Networking Lab, and Capabilities">
         <div class="band-rail">
-          <span class="band-rail-title">01 // PROJECTS, LABS &amp; CAPABILITIES</span>
+          <span class="band-rail-index">01</span>
+          <span class="band-rail-title">Projects, Labs &amp; Capabilities</span>
           <span class="band-rail-line" aria-hidden="true"></span>
-          <span class="band-rail-meta">TARGETING IT &bull; NETWORKING &bull; HARDWARE &bull; QA</span>
+          <span class="band-rail-meta">IT &middot; Networking &middot; Hardware &middot; QA</span>
         </div>
 
         <div class="portfolio-grid">
@@ -232,10 +238,10 @@
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot"></span>
-                <span>WORKBENCH<span class="header-label-ext"> // FEATURED</span></span>
+                <span>Featured Project</span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V59.0</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V60.0</span>
               </div>
             </div>
 
@@ -258,7 +264,7 @@
             </div>
 
             <div class="featured-project-footer">
-              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" class="github-footer-link" title="View repository on GitHub">VIEW REPOSITORY &#8599;</a>
+              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" class="github-footer-link" title="View repository on GitHub">View Repository &#8599;</a>
               <button type="button" class="hud-badge hud-action-badge open-project-modal" aria-haspopup="dialog">CASE STUDY &#8599;</button>
             </div>
           </article>
@@ -268,7 +274,7 @@
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot"></span>
-                <span>NET LAB<span class="header-label-ext"> // TOPOLOGY</span></span>
+                <span>Home Net Lab</span>
               </div>
               <div class="header-controls-group">
                 <span class="hud-badge hud-badge--muted">IN PROGRESS</span>
@@ -281,18 +287,18 @@
                   <div class="net-node-chip">
                     <span class="net-node-led"></span>
                     <span class="net-node-name">PAUL PC</span>
-                    <span class="net-node-sub">MSI THIN // ETH</span>
+                    <span class="net-node-sub">MSI THIN &middot; ETH</span>
                   </div>
                   <div class="net-node-chip">
                     <span class="net-node-led"></span>
                     <span class="net-node-name">DANA PC</span>
-                    <span class="net-node-sub">WORKSTATION // ETH</span>
+                    <span class="net-node-sub">WORKSTATION &middot; ETH</span>
                   </div>
                 </div>
 
                 <div class="net-lab-trace" aria-hidden="true">
                   <span class="net-trace-line"></span>
-                  <span class="net-trace-tag">CAT6 // LAN</span>
+                  <span class="net-trace-tag">CAT6 LAN</span>
                   <span class="net-trace-line"></span>
                 </div>
 
@@ -300,7 +306,7 @@
                   <div class="net-node-chip net-node-chip--core">
                     <span class="net-node-led"></span>
                     <span class="net-node-name">MANAGED SWITCH</span>
-                    <span class="net-node-sub">VLAN &bull; TRUNK &bull; PORT LAB</span>
+                    <span class="net-node-sub">VLAN &middot; TRUNK &middot; PORT LAB</span>
                   </div>
                 </div>
 
@@ -325,8 +331,8 @@
             </div>
 
             <div class="media-card-foot">
-              <span class="hud-meta-text">HOME LAB SCHEMATIC</span>
-              <span class="hud-meta-text">VLAN &bull; SUBNETTING</span>
+              <span class="hud-meta-text">VLAN &amp; subnet topology</span>
+              <button type="button" class="hud-badge hud-action-badge open-netlab-modal" aria-haspopup="dialog">LAB SPECS &#8599;</button>
             </div>
           </article>
 
@@ -335,32 +341,32 @@
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot"></span>
-                <span>CAPABILITIES<span class="header-label-ext"> // BENCH</span></span>
+                <span>Capabilities</span>
               </div>
               <div class="header-controls-group">
-                <span class="hud-meta-text">DSCC STUDENT</span>
+                <span class="hud-meta-text">DSCC Networking</span>
               </div>
             </div>
 
             <div class="capabilities-bay">
               <div class="cap-group">
-                <div class="cap-group-label cap-label--blue">NETWORKING &amp; IT</div>
+                <div class="cap-group-label cap-label--blue">Networking &amp; IT</div>
                 <p class="cap-group-text">VLANs, subnetting, routing &amp; switching, WAN diagnostics, DNS/CNAME, Windows &amp; Linux troubleshooting.</p>
               </div>
 
               <div class="cap-group">
-                <div class="cap-group-label cap-label--amber">HARDWARE &amp; FIELD SYSTEMS</div>
+                <div class="cap-group-label cap-label--amber">Hardware &amp; Field Systems</div>
                 <p class="cap-group-text">Fighter-jet avionics background, Zebra Technologies hardware repair, and 15 years diagnosing diesel &amp; electrical systems.</p>
               </div>
 
               <div class="cap-group">
-                <div class="cap-group-label cap-label--green">WEB, CODE &amp; EDGE AI</div>
+                <div class="cap-group-label cap-label--green">Web, Code &amp; Edge AI</div>
                 <p class="cap-group-text">Zero-framework HTML5, CSS Grid &amp; vanilla ES6 JS, Git/GitHub Pages, Cloudflare Workers, and remote AI evaluation.</p>
               </div>
             </div>
 
             <div class="media-card-foot">
-              <span class="hud-meta-text">HANDS-ON TROUBLESHOOTER</span>
+              <span class="hud-meta-text">Hands-on troubleshooter</span>
               <button type="button" class="hud-badge hud-action-badge open-about-modal" aria-haspopup="dialog">FULL BIO &#8599;</button>
             </div>
           </article>
@@ -371,9 +377,10 @@
       <!-- BAND 3: Live Telemetry & 4-Tab Archives/Culture Hub -->
       <section class="editorial-band systems-band reveal-band" aria-label="Live Telemetry and Workshop Culture">
         <div class="band-rail">
-          <span class="band-rail-title">02 // LIVE TELEMETRY &amp; ARCHIVES</span>
+          <span class="band-rail-index">02</span>
+          <span class="band-rail-title">Live Telemetry &amp; Archives</span>
           <span class="band-rail-line" aria-hidden="true"></span>
-          <span class="band-rail-meta">REAL-TIME REPO &bull; WAN PROBE &bull; ART &amp; READING</span>
+          <span class="band-rail-meta">GitHub &middot; WAN Probe &middot; Art &middot; Feeds</span>
         </div>
 
         <div class="systems-grid">
@@ -383,7 +390,7 @@
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot"></span>
-                <span>LIVE TELEMETRY<span class="header-label-ext"> // GIT &amp; NETWORK</span></span>
+                <span>Git &amp; Network Telemetry</span>
               </div>
               <div class="header-controls-group">
                 <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
@@ -397,7 +404,7 @@
                   Syncing repository telemetry...
                 </div>
                 <div class="github-card-footer">
-                  <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">VIEW REPOSITORY ON GITHUB &#8599;</a>
+                  <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">View on GitHub &#8599;</a>
                   <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
                 </div>
               </div>
@@ -427,6 +434,19 @@
                     <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
                       <div class="net-signal-fill" id="net-signal-fill"></div>
                     </div>
+                  </div>
+
+                  <!-- Live Mini Ping Oscilloscope Sparkline -->
+                  <div class="net-sparkline-box" aria-label="Edge latency trace">
+                    <div class="net-sparkline-meta">
+                      <span class="net-field-label">LATENCY TRACE</span>
+                      <span class="net-sparkline-readout" id="net-sparkline-readout">INIT</span>
+                    </div>
+                    <svg id="net-ping-sparkline" class="net-sparkline-svg" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true">
+                      <line x1="0" y1="17" x2="240" y2="17" class="spark-grid-line"></line>
+                      <polygon id="net-sparkline-area" class="spark-area" points="0,34 240,34"></polygon>
+                      <polyline id="net-sparkline-line" class="spark-line" points="0,24 240,24"></polyline>
+                    </svg>
                   </div>
 
                   <!-- Primary Metrics (Borderless 2-Col) -->
@@ -581,7 +601,7 @@
                     <div id="grow-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Grow Article">
                       <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--grow filmstrip-thumb--single" role="listitem">
                         <span class="filmstrip-img-box">
-                          <img src="images/feeds/livinggarden.png" referrerpolicy="no-referrer" alt="Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide" loading="lazy" decoding="async">
+                          <img src="images/feeds/livinggarden.jpg" referrerpolicy="no-referrer" alt="Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide" loading="lazy" decoding="async">
                           <span class="filmstrip-tag filmstrip-tag--grow">EPIC GARDENING</span>
                         </span>
                         <span class="filmstrip-text-block">
@@ -599,7 +619,7 @@
                     <div id="tech-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Tech Article">
                       <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--tech filmstrip-thumb--single" role="listitem">
                         <span class="filmstrip-img-box">
-                          <img src="images/feeds/server.png" referrerpolicy="no-referrer" alt="Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods" loading="lazy" decoding="async">
+                          <img src="images/feeds/server.jpg" referrerpolicy="no-referrer" alt="Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods" loading="lazy" decoding="async">
                           <span class="filmstrip-tag filmstrip-tag--tech">HACKADAY</span>
                         </span>
                         <span class="filmstrip-text-block">
@@ -639,11 +659,12 @@
       <section class="editorial-band bench-cta-band reveal-band" aria-label="Contact Paul Keys">
         <div class="bento-card card--passive bench-cta-strip">
           <div class="bench-cta-copy">
-            <span class="bench-cta-kicker">OPEN TO WORK // WEST TENNESSEE &amp; REMOTE</span>
+            <span class="bench-cta-kicker"><span class="status-dot" aria-hidden="true"></span>Open to work &middot; West Tennessee &amp; Remote</span>
             <p class="bench-cta-line">Looking for a hands-on troubleshooter for IT, networking, hardware support, or technical QA? Let&rsquo;s talk.</p>
           </div>
           <div class="bench-cta-actions">
             <button type="button" class="hero-cta-pill hero-cta-pill--primary open-contact-modal" aria-haspopup="dialog">GET IN TOUCH</button>
+            <a href="resume.html" class="hero-cta-pill">RESUME &#8599;</a>
             <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="hero-cta-pill">LINKEDIN &#8599;</a>
             <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer" class="hero-cta-pill">GITHUB &#8599;</a>
           </div>
@@ -686,10 +707,10 @@
         </div>
 
         <div class="gb-starter-chips" role="group" aria-label="Quick prompts for PATCH">
+          <button type="button" class="gb-chip-btn" data-patch-chip="paul">About Paul</button>
+          <button type="button" class="gb-chip-btn" data-patch-chip="netlab">Home Net Lab</button>
           <button type="button" class="gb-chip-btn" data-patch-chip="joke">Tell a Joke</button>
           <button type="button" class="gb-chip-btn" data-patch-chip="fact">Random Fact</button>
-          <button type="button" class="gb-chip-btn" data-patch-chip="history">Today in History</button>
-          <button type="button" class="gb-chip-btn" data-patch-chip="shower">Shower Thought</button>
         </div>
 
         <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
@@ -705,7 +726,7 @@
     <footer class="bottom-dock-bar" id="audio-deck-card" aria-label="System Status and YouTube Audio Deck">
       <div class="dock-status-group">
         <span class="status-indicator-dot audio-status-dot" aria-hidden="true"></span>
-        <span class="footer-meta">&gt; BENCH ONLINE // COFFEE: NOMINAL // TOMATOES &amp; TRANSISTORS 2026<span class="terminal-cursor" aria-hidden="true"></span></span>
+        <span class="footer-meta">Bench online &middot; Coffee: nominal &middot; Tomatoes &amp; Transistors 2026</span>
       </div>
 
       <div class="dock-signal-slot" aria-hidden="true">
@@ -714,7 +735,7 @@
 
       <div class="dock-audio-player">
         <div class="yt-track-row">
-          <img src="images/site/HeroBan.png" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb" decoding="async">
+          <img src="images/site/HeroBan.jpg" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb" decoding="async">
           <div class="yt-track-meta">
             <div class="yt-track-title clamp-1" id="yt-track-title">T&amp;T Workshop Mix</div>
             <div class="yt-track-subline">
@@ -788,7 +809,7 @@
       </div>
       <div class="modal-body profile-layout">
         <div class="profile-img-frame">
-          <img src="images/site/abmethumb.png" alt="Paul Keys" class="modal-img-full" loading="lazy" decoding="async">
+          <img src="images/site/abmethumb.jpg" alt="Paul Keys" class="modal-img-full" loading="lazy" decoding="async">
         </div>
         <div class="modal-text">
           <h3 class="modal-bio-headline">Lifelong Tinkerer, Troubleshooter &amp; Systems Builder</h3>
@@ -967,6 +988,10 @@
         </div>
 
         <div class="contact-links-grid">
+          <a href="resume.html" class="contact-link-btn contact-link-resume">
+            <span class="contact-link-title">Web Resume</span>
+            <span class="contact-link-sub">View &amp; print PDF &#8599;</span>
+          </a>
           <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="contact-link-btn contact-link-linkedin">
             <span class="contact-link-title">LinkedIn</span>
             <span class="contact-link-sub">Connect &amp; message &#8599;</span>
@@ -1002,10 +1027,91 @@
     </div>
   </div>
 
+  <div id="netlab-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="netlab-modal-title">
+    <div class="hud-modal github-modal theme-gray-modal modal-accent-blue">
+      <div class="modal-header">
+        <div class="header-title-group">
+          <span class="dot modal-dot-blue"></span>
+          <span class="title modal-title-blue" id="netlab-modal-title">Home Net Lab &mdash; Topology &amp; VLAN Plan</span>
+        </div>
+        <div class="modal-header-controls">
+          <span class="hud-badge hud-badge--muted">IN PROGRESS</span>
+          <button type="button" class="close-btn" aria-label="Close modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body netlab-modal-body">
+        <p class="contact-modal-intro">
+          Physical home switching and routing lab built alongside DSCC Networking coursework—connecting dual workstations over CAT6 through a managed switch to a 1 Gbps fiber WAN gateway.
+        </p>
+
+        <div class="netlab-spec-section">
+          <div class="netlab-spec-heading">PLANNED VLAN &amp; SUBNET MATRIX</div>
+          <div class="netlab-table-wrap">
+            <table class="netlab-table">
+              <thead>
+                <tr>
+                  <th>VLAN</th>
+                  <th>Segment</th>
+                  <th>Planned Subnet</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="netlab-vlan-tag">VLAN 10</span></td>
+                  <td>Management</td>
+                  <td><code>192.168.10.0/24</code></td>
+                  <td>Switch administration, SSH/Web GUI &amp; monitoring</td>
+                </tr>
+                <tr>
+                  <td><span class="netlab-vlan-tag">VLAN 20</span></td>
+                  <td>Workstations</td>
+                  <td><code>192.168.20.0/24</code></td>
+                  <td>Paul PC (MSI Thin) &amp; Dana PC wired CAT6 endpoints</td>
+                </tr>
+                <tr>
+                  <td><span class="netlab-vlan-tag">VLAN 30</span></td>
+                  <td>Lab / Sandbox</td>
+                  <td><code>192.168.30.0/24</code></td>
+                  <td>Isolated testing, packet capture &amp; ACL experiments</td>
+                </tr>
+                <tr>
+                  <td><span class="netlab-vlan-tag netlab-vlan-tag--wan">UPLINK</span></td>
+                  <td>WAN Gateway</td>
+                  <td><code>TEC Fiber 1 Gbps</code></td>
+                  <td>802.1Q trunk to router &amp; external DNS/WAN diagnostics</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="netlab-checklist-grid">
+          <div class="netlab-check-card">
+            <div class="netlab-spec-heading">HARDWARE &amp; CABLING</div>
+            <ul class="netlab-check-list">
+              <li>Managed Gigabit Switch (VLAN tagging, port mirroring, trunking)</li>
+              <li>CAT6 runs linking Paul PC &amp; Dana PC to access ports</li>
+              <li>Router uplink to TEC Fiber 1 Gbps WAN gateway</li>
+            </ul>
+          </div>
+          <div class="netlab-check-card">
+            <div class="netlab-spec-heading">VERIFICATION GOALS</div>
+            <ul class="netlab-check-list">
+              <li>Validate 802.1Q trunking &amp; inter-VLAN routing rules</li>
+              <li>Confirm isolation between Lab VLAN 30 and daily workstations</li>
+              <li>Document baseline ping, tracert, DNS &amp; throughput logs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <button type="button" id="mobile-back-to-top" class="mobile-back-to-top" title="Return to top" aria-label="Return to top">
     &uarr;
   </button>
 
-  <script src="js/main.js?v=59.0"></script>
+  <script src="js/main.js?v=60.0"></script>
 </body>
 </html>

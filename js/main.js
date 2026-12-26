@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V59.0 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V60.0 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -112,7 +112,7 @@ const SITE_CONFIG = {
       desc: 'Side-by-side layout tuning and visual QA across the live telemetry dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
       pills: ['VS Code', 'Chrome DevTools', 'Visual QA', 'Responsive CSS Grid', 'Live Server'],
       notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
-      img: 'images/projects/Site_VS_Dual.png'
+      img: 'images/projects/Site_VS_Dual.jpg'
     },
     {
       tag: 'GITHUB // REPOSITORY',
@@ -235,7 +235,7 @@ const SITE_CONFIG = {
       title: 'Soil Perlite Ratios, Fabric Pots & Root Zone Drainage Guide',
       desc: 'How breathable containers and proper aeration amendments keep heirloom tomato roots healthy and prevent waterlogging.',
       link: 'https://www.epicgardening.com/',
-      img: 'images/feeds/livinggarden.png'
+      img: 'images/feeds/livinggarden.jpg'
     },
     {
       category: 'grow',
@@ -243,7 +243,7 @@ const SITE_CONFIG = {
       title: 'Pruning Indeterminate Tomatoes: Trellising, Suckers & Airflow',
       desc: 'Opening up lower foliage for better airflow and directing plant energy toward strong trusses and ripening fruit.',
       link: 'https://homesteadandchill.com/',
-      img: 'images/feeds/livinggarden2.png'
+      img: 'images/feeds/livinggarden2.jpg'
     },
     {
       category: 'grow',
@@ -251,7 +251,7 @@ const SITE_CONFIG = {
       title: 'Organic Pest Control: Beneficial Insects for Vegetable Gardens',
       desc: 'Natural garden strategies to keep aphids, hornworms, and whiteflies off your tomatoes and houseplants.',
       link: 'https://www.planetnatural.com/',
-      img: 'images/feeds/mock4.png'
+      img: 'images/feeds/mock4.jpg'
     }
   ],
 
@@ -262,7 +262,7 @@ const SITE_CONFIG = {
       title: 'Building Custom Environmental Telemetry Nodes & Retro Hardware Mods',
       desc: 'From 8-bit Sinclair ZX81 keyboard conversions to modern microcontroller sensor arrays and automated relays.',
       link: 'https://hackaday.com/',
-      img: 'images/feeds/server.png'
+      img: 'images/feeds/server.jpg'
     },
     {
       category: 'tech',
@@ -270,7 +270,7 @@ const SITE_CONFIG = {
       title: 'Quiet Home Lab Server Builds, Wake-on-LAN Automation & Power Efficiency',
       desc: 'Configuring headless nodes, remote packet wake triggers, and low-wattage 24/7 home lab clusters.',
       link: 'https://www.servethehome.com/',
-      img: 'images/feeds/server2.png'
+      img: 'images/feeds/server2.jpg'
     },
     {
       category: 'tech',
@@ -637,6 +637,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   bindModalCloseEvents(aboutModal);
+
+  const netlabModal = document.getElementById('netlab-modal');
+  document.querySelectorAll('.open-netlab-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(netlabModal);
+    });
+  });
+  bindModalCloseEvents(netlabModal);
 
   const contactModal = document.getElementById('contact-modal');
   const contactEmailDisplay = document.getElementById('contact-email-display');
@@ -1338,6 +1347,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const feedNodeBtns = Array.from(document.querySelectorAll('.feed-node-btn[data-garden-node]'));
+
   const updateGardenFeed = (index, withGlitch = true) => {
     currentGardenIndex = (index + gardenFeeds.length) % gardenFeeds.length;
     const feed = gardenFeeds[currentGardenIndex];
@@ -1350,6 +1361,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (gardenFeedNum) gardenFeedNum.textContent = feed.num;
+    feedNodeBtns.forEach(btn => {
+      const match = Number(btn.getAttribute('data-garden-node')) === currentGardenIndex;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
     loadAndPlayVideo(cardFeedVideo, feed.video, 0);
 
     if (modalGardenTitle) modalGardenTitle.textContent = feed.title;
@@ -1360,6 +1376,17 @@ document.addEventListener('DOMContentLoaded', () => {
       loadAndPlayVideo(modalFeedVideo, feed.video, 0);
     }
   };
+
+  feedNodeBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = parseInt(btn.getAttribute('data-garden-node'), 10);
+      if (!Number.isNaN(idx)) {
+        updateGardenFeed(idx, true);
+        resetGardenInterval();
+      }
+    });
+  });
 
   updateGardenFeed(0, false);
 
@@ -1793,7 +1820,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const renderCategoryCard = (trackEl, badgeEl, pool, offset, category) => {
       if (!trackEl || !pool.length) return;
       const isTech = category === 'tech';
-      const fallbackImg = isTech ? 'images/feeds/server2.png' : 'images/feeds/livinggarden.png';
+      const fallbackImg = isTech ? 'images/feeds/server2.jpg' : 'images/feeds/livinggarden.jpg';
       const tagClass = isTech ? 'filmstrip-tag--tech' : 'filmstrip-tag--grow';
       const thumbClass = isTech ? 'filmstrip-thumb--tech' : 'filmstrip-thumb--grow';
       const tagFallback = isTech ? 'TECH' : 'GROW';
@@ -1885,7 +1912,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const allSources = [...growFeedSources, ...techFeedSources];
     const fetchedLists = await Promise.all(
       allSources.map(async (src) => {
-        const fallbackImg = src.category === 'tech' ? 'images/feeds/server2.png' : 'images/feeds/livinggarden.png';
+        const fallbackImg = src.category === 'tech' ? 'images/feeds/server2.jpg' : 'images/feeds/livinggarden.jpg';
         try {
           return await fetchViaRss2Json(src, fallbackImg);
         } catch (e1) {
@@ -2305,7 +2332,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (ytTrackThumb.getAttribute('src') !== thumbUrl) {
             ytTrackThumb.onerror = () => {
               ytTrackThumb.onerror = null;
-              ytTrackThumb.src = 'images/site/HeroBan.png';
+              ytTrackThumb.src = 'images/site/HeroBan.jpg';
             };
             ytTrackThumb.src = thumbUrl;
             ytTrackThumb.alt = vData.title ? `${vData.title} cover art` : 'Track cover';
@@ -2598,23 +2625,71 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const netSparklineLine = document.getElementById('net-sparkline-line');
+  const netSparklineArea = document.getElementById('net-sparkline-area');
+  const netSparklineReadout = document.getElementById('net-sparkline-readout');
+  const pingHistory = [];
+
+  const renderPingSparkline = (ms) => {
+    if (typeof ms === 'number' && ms > 0) {
+      pingHistory.push(ms);
+      if (pingHistory.length > 14) pingHistory.shift();
+    }
+    if (!netSparklineLine || !netSparklineArea || pingHistory.length === 0) return;
+
+    const samples = pingHistory.length === 1
+      ? [Math.max(1, Math.round(pingHistory[0] * 1.06)), Math.max(1, Math.round(pingHistory[0] * 0.96)), pingHistory[0]]
+      : pingHistory;
+    const minVal = Math.min(...samples);
+    const maxVal = Math.max(...samples);
+    const span = Math.max(12, maxVal - minVal);
+    const width = 240;
+    const topPad = 5;
+    const bottomY = 30;
+    const usableH = bottomY - topPad;
+
+    const pts = samples.map((val, idx) => {
+      const x = samples.length === 1 ? width : Math.round((idx / (samples.length - 1)) * width);
+      const norm = (val - minVal) / span;
+      const y = Math.round(bottomY - (0.18 + norm * 0.68) * usableH);
+      return `${x},${y}`;
+    });
+
+    netSparklineLine.setAttribute('points', pts.join(' '));
+    netSparklineArea.setAttribute('points', `0,34 ${pts.join(' ')} ${width},34`);
+    if (netSparklineReadout) {
+      const latest = pingHistory[pingHistory.length - 1];
+      netSparklineReadout.textContent = pingHistory.length > 1
+        ? `${minVal}-${maxVal} ms`
+        : `${latest} ms LIVE`;
+    }
+  };
+
   const probeEdgePing = async () => {
     if (!netPingVal) return null;
     if (!navigator.onLine) {
       netPingVal.textContent = 'OFFLINE';
+      if (netSparklineReadout) netSparklineReadout.textContent = 'OFFLINE';
       return null;
     }
     const baseUrl = SITE_CONFIG.network.speedEndpoint;
     const makeNonce = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     try {
+      const w0 = performance.now();
       await fetchWithTimeout(`${baseUrl}?bytes=0&nc=${makeNonce()}`, { cache: 'no-store' }, 4500);
+      const warmMs = Math.max(1, Math.round(performance.now() - w0));
       const t0 = performance.now();
       await fetchWithTimeout(`${baseUrl}?bytes=0&nc=${makeNonce()}`, { cache: 'no-store' }, 4500);
       const ms = Math.max(1, Math.round(performance.now() - t0));
       netPingVal.textContent = `${ms} ms • CF EDGE`;
+      if (pingHistory.length === 0) {
+        renderPingSparkline(Math.min(warmMs, Math.round(ms * 1.45)));
+      }
+      renderPingSparkline(ms);
       return ms;
     } catch (e) {
       netPingVal.textContent = 'TIMEOUT';
+      if (netSparklineReadout) netSparklineReadout.textContent = 'TIMEOUT';
       return null;
     }
   };
@@ -2808,6 +2883,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pings.push(performance.now() - t0);
       }
       const pingMs = Math.max(1, Math.round(Math.min(...pings)));
+      pings.forEach(p => renderPingSparkline(Math.max(1, Math.round(p))));
       if (netPingVal) netPingVal.textContent = `${pingMs} ms • CF EDGE`;
 
       netLinkVal.textContent = `Testing DL • ${pingMs}ms`;
@@ -2989,6 +3065,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const todayLabel = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
       const tone = 'Keep it clean, family-friendly, short (2-3 sentences), and voiced with dry Douglas Adams / Robert Asprin (Myth-Adventures) humor.';
       const map = {
+        paul: {
+          label: 'About Paul',
+          query: 'Tell me about Paul Keys, his background, and why a team should hire him.'
+        },
+        netlab: {
+          label: 'Home Net Lab',
+          query: 'What is in Pauls home networking lab?'
+        },
         joke: {
           label: 'Tell a Joke',
           query: `Tell me a clever, clean joke or pun about anything. ${tone}`
@@ -3052,6 +3136,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const resolveLocalPatchReply = (rawQuestion) => {
       const q = rawQuestion.toLowerCase();
+
+      if (/net\s*lab|home\s*(?:net(?:working)?\s*)?lab|managed\s*switch|vlan|topology/.test(q)) {
+        return '<p><strong>HOME NET LAB:</strong> Paul is building a physical Gigabit managed-switch lab linking two wired CAT6 workstations (Paul PC &amp; Dana PC) to a 1 Gbps TEC Fiber WAN gateway.</p><p><strong>PLANNED SEGMENTS:</strong> VLAN 10 (Management <code>192.168.10.0/24</code>), VLAN 20 (Workstations <code>192.168.20.0/24</code>), and VLAN 30 (Isolated Lab/Testing <code>192.168.30.0/24</code>) with 802.1Q trunking. Click <strong>LAB SPECS &#8599;</strong> on the Home Net Lab card for the full matrix.</p>';
+      }
+
+      if (/\bpaul\b|\bhire\b|\bresume\b|\bcv\b|\bbackground\b|\bqualifications\b|\bwho built\b/.test(q)) {
+        return '<p><strong>PAUL KEYS // OVERVIEW:</strong> U.S. Air Force avionics veteran (F-15/F-16 LANTIRN systems) and former Zebra Technologies enterprise Technical Support Technician, currently pursuing an A.A.S. in Computer Information Technology (Networking Concentration) at Dyersburg State Community College.</p><p><strong>STRENGTHS:</strong> Calm root-cause troubleshooting, WAN/LAN &amp; DNS diagnostics, SOP documentation, 23 Microsoft Learn modules (5 trophies), zero-framework web dev, and remote AI workflow QA. Open to IT, Networking, Hardware Support, and Technical QA roles—click <strong>RESUME &#8599;</strong> or <strong>GET IN TOUCH</strong> to connect.</p>';
+      }
+
+      if (/zebra|avionics|air\s*force|lantirn|workada|microsoft\s*learn|diesel/.test(q)) {
+        return '<p><strong>FIELD &amp; TECH EXPERIENCE:</strong> Trained on F-15/F-16 LANTIRN avionics &amp; photosensor systems in the U.S. Air Force, diagnosed complex enterprise hardware/software remotely at Zebra Technologies (SLAs, log analysis, engineering bug escalations), supervised OSHA/FDA operations at Knotts Foods, and evaluates multimodal AI datasets remotely at Workada—backed by 23 Microsoft Learn modules (5 trophies).</p>';
+      }
+
+      if (/\bcontact\b|\bemail\b|\blinkedin\b|\bgithub\b|\breach\b/.test(q)) {
+        return '<p><strong>DIRECT CONTACT:</strong> Email <strong>ashtreyhead@gmail.com</strong>, view the printable web resume at <strong>resume.html</strong>, or connect on LinkedIn and GitHub via the <strong>GET IN TOUCH</strong> button in the top bar.</p>';
+      }
 
       if (/\bph\b/.test(q)) {
         return '<strong>TOMATO SOIL pH:</strong> Aim for <strong>6.2 to 6.8</strong> in garden beds or potting mix (around 6.5 keeps calcium and potassium available for healthy fruiting).';
@@ -3171,13 +3271,13 @@ document.addEventListener('DOMContentLoaded', () => {
         second: '2-digit'
       });
 
-      const localReplyHtml = displayLabel ? null : resolveLocalPatchReply(question);
+      const localReplyHtml = resolveLocalPatchReply(question);
       if (localReplyHtml) {
         patchHistory.push({
           isOpener: false,
           question: shownQuestion,
           prompt: `> ${shownQuestion}`,
-          html: `<p>${localReplyHtml}</p>`,
+          html: /^<p\b/i.test(localReplyHtml) ? localReplyHtml : `<p>${localReplyHtml}</p>`,
           time: timestamp
         });
         growAgentInput.value = '';
