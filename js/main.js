@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V56 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V58.3 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -27,7 +27,7 @@ const SITE_CONFIG = {
     theme: 'tt_site_theme_v1',
     dailyFeed: 'tt_unified_daily_pool_v3',
     github: 'tt_github_telemetry_v5',
-    museumArt: 'tt_museum_art_pool_v2'
+    museumArt: 'tt_museum_art_pool_v3'
   },
 
   github: {
@@ -340,17 +340,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const pickDistinctIndices = (length, count) => {
-    if (length <= 0) return [];
-    const targetCount = Math.min(count, length);
-    const pool = Array.from({ length }, (_, i) => i);
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-    return pool.slice(0, targetCount);
-  };
-
   /* ------------------------------------------------------------------------
      2. Command Bar Dropdown, Auto-Hide Shelf, Modal Manager & Touch Swipe
      ------------------------------------------------------------------------ */
@@ -364,6 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastNavScrollY = window.scrollY;
   let navHidden = false;
   let navScrollTicking = false;
+  let patchDrawerOpen = false;
 
   const isNavMenuOpen = () => Boolean(topCommandBar && topCommandBar.classList.contains('is-menu-open'));
 
@@ -395,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!heroOuterWrapper) return;
 
     const currentY = Math.max(0, window.scrollY);
-    if (window.innerWidth > 1200 || isNavMenuOpen() || activeModals.size > 0 || currentY <= 48) {
+    if (window.innerWidth > 1200 || isNavMenuOpen() || activeModals.size > 0 || patchDrawerOpen || currentY <= 48) {
       setNavHidden(false);
       lastNavScrollY = currentY;
       return;
@@ -450,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const syncBackToTop = () => {
     if (!backToTopBtn) return;
-    const shouldShow = window.scrollY > 320 && activeModals.size === 0;
+    const shouldShow = window.scrollY > 320 && activeModals.size === 0 && !patchDrawerOpen;
     backToTopBtn.classList.toggle('is-visible', shouldShow);
   };
 
@@ -459,7 +449,9 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.display = 'none';
     activeModals.delete(modal);
     if (activeModals.size === 0) {
-      document.body.style.overflow = '';
+      if (!patchDrawerOpen) {
+        document.body.style.overflow = '';
+      }
       document.body.classList.remove('modal-open');
       document.querySelectorAll('.dock-nav-link').forEach(link => {
         link.classList.toggle('active', link.getAttribute('data-target') === 'home');
@@ -552,6 +544,84 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, true);
   };
+
+  /* ------------------------------------------------------------------------
+     2B. Side-Docked PATCH AI Drawer Controller
+     ------------------------------------------------------------------------ */
+  const patchDrawer = document.getElementById('patch-drawer');
+  const patchDrawerBackdrop = document.getElementById('patch-drawer-backdrop');
+  const patchDrawerToggle = document.getElementById('patch-drawer-toggle');
+  const patchDrawerClose = document.getElementById('patch-drawer-close');
+  let patchDrawerCloseTimer = null;
+
+  const openPatchDrawer = () => {
+    if (!patchDrawer || patchDrawerOpen) return;
+    closeNavMenu();
+    setNavHidden(false);
+    if (patchDrawerCloseTimer) {
+      clearTimeout(patchDrawerCloseTimer);
+      patchDrawerCloseTimer = null;
+    }
+    patchDrawerOpen = true;
+    document.body.classList.add('drawer-open');
+    if (patchDrawerBackdrop) {
+      patchDrawerBackdrop.hidden = false;
+      requestAnimationFrame(() => patchDrawerBackdrop.classList.add('is-open'));
+    }
+    patchDrawer.classList.add('is-open');
+    patchDrawer.setAttribute('aria-hidden', 'false');
+    if (patchDrawerToggle) patchDrawerToggle.setAttribute('aria-expanded', 'true');
+    syncBackToTop();
+
+    const screenEl = document.getElementById('grow-agent-screen');
+    if (screenEl) {
+      requestAnimationFrame(() => {
+        screenEl.scrollTop = screenEl.scrollHeight;
+      });
+    }
+
+    const inputEl = document.getElementById('grow-agent-input');
+    if (inputEl) {
+      setTimeout(() => inputEl.focus(), 220);
+    }
+  };
+
+  const closePatchDrawer = (restoreFocus = false) => {
+    if (!patchDrawer || !patchDrawerOpen) return;
+    patchDrawerOpen = false;
+    patchDrawer.classList.remove('is-open');
+    patchDrawer.setAttribute('aria-hidden', 'true');
+    if (patchDrawerToggle) patchDrawerToggle.setAttribute('aria-expanded', 'false');
+    if (patchDrawerBackdrop) {
+      patchDrawerBackdrop.classList.remove('is-open');
+      patchDrawerCloseTimer = setTimeout(() => {
+        if (!patchDrawerOpen && patchDrawerBackdrop) {
+          patchDrawerBackdrop.hidden = true;
+        }
+      }, 240);
+    }
+    document.body.classList.remove('drawer-open');
+    if (activeModals.size === 0) {
+      document.body.style.overflow = '';
+    }
+    syncBackToTop();
+    if (restoreFocus && patchDrawerToggle) {
+      patchDrawerToggle.focus();
+    }
+  };
+
+  if (patchDrawerToggle) {
+    patchDrawerToggle.addEventListener('click', () => {
+      if (patchDrawerOpen) closePatchDrawer(false);
+      else openPatchDrawer();
+    });
+  }
+  if (patchDrawerClose) {
+    patchDrawerClose.addEventListener('click', () => closePatchDrawer(true));
+  }
+  if (patchDrawerBackdrop) {
+    patchDrawerBackdrop.addEventListener('click', () => closePatchDrawer(true));
+  }
 
   /* ------------------------------------------------------------------------
      3. About & Contact Modals
@@ -733,7 +803,8 @@ document.addEventListener('DOMContentLoaded', () => {
   bindModalCloseEvents(projectModal);
 
   /* ------------------------------------------------------------------------
-     5. Art Archive Filmstrip (2 Cards: Mine + CMA; Lane-Locked Modal)
+     5. Personal Art Gallery (ART Tab) & Cleveland Museum of Art (CMA Tab)
+        Single Full-Width Feature Card per Tab
      ------------------------------------------------------------------------ */
   const artItems = SITE_CONFIG.artItems;
   const MUSEUM_CACHE_KEY = SITE_CONFIG.storageKeys.museumArt;
@@ -742,23 +813,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const preloadedArt = new Set();
 
   const valeraiIdx = artItems.findIndex(item => item.file === 'Valerai_by_ashtreyhead.jpg');
-  const grimstoneIdx = artItems.findIndex(item => item.file === 'Grimstone_by_ashtreyhead.jpg');
-  const heroArtPool = [valeraiIdx, grimstoneIdx].filter(idx => idx >= 0);
-  const initialLocalArtIdx = heroArtPool.length > 0
-    ? heroArtPool[Math.floor(Math.random() * heroArtPool.length)]
-    : 0;
 
   let modalArtSourceType = 'local'; // 'local' | 'museum'
-  let localArtIndex = initialLocalArtIdx;
+  let localArtIndex = valeraiIdx >= 0 ? valeraiIdx : 0;
+  let localCardIndex = localArtIndex;
   let museumArtIndex = 0;
+  let museumCardIndex = 0;
   let museumItems = [];
   let museumBatchPromise = null;
   let museumShuffleCount = 0;
-  let artHasShuffled = false;
 
   const artFilmstripTrack = document.getElementById('art-filmstrip-track');
   const cardArtCounter = document.getElementById('card-art-counter');
   const cardArtShuffleBtn = document.getElementById('card-art-shuffle');
+
+  const cmaFilmstripTrack = document.getElementById('cma-filmstrip-track');
+  const cardCmaCounter = document.getElementById('card-cma-counter');
+  const cardCmaShuffleBtn = document.getElementById('card-cma-shuffle');
 
   const artModal = document.getElementById('digital-archives-modal');
   const modalArtTitle = document.getElementById('art-modal-title');
@@ -793,10 +864,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 240));
   };
 
-  const syncArtCounter = () => {
-    if (!cardArtCounter) return;
-    const total = artItems.length + museumItems.length;
-    cardArtCounter.textContent = museumItems.length > 0 ? `${total} MIXED` : `${artItems.length} ARCHIVED`;
+  const syncGalleryCounters = () => {
+    if (cardArtCounter) {
+      cardArtCounter.textContent = `${localCardIndex + 1} / ${artItems.length}`;
+    }
+    if (cardCmaCounter) {
+      cardCmaCounter.textContent = museumItems.length > 0
+        ? `${museumCardIndex + 1} / ${museumItems.length}`
+        : 'OPEN ACCESS';
+    }
   };
 
   const preloadImageUrl = (url) => {
@@ -816,9 +892,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = pool[(idx + pool.length) % pool.length];
     if (source === 'museum' && target.cardUrl) {
       preloadImageUrl(target.cardUrl);
-      if (target.modalUrl && target.modalUrl !== target.cardUrl) {
-        preloadImageUrl(target.modalUrl);
-      }
     } else if (target.file) {
       preloadImageUrl(`images/art/${target.file}`);
     }
@@ -857,13 +930,14 @@ document.addEventListener('DOMContentLoaded', () => {
             date: item.creation_date || 'n.d.',
             medium: item.technique || 'Public Domain Collection',
             cardUrl: item.images.web.url,
-            modalUrl: (item.images.print && item.images.print.url) || item.images.web.url,
+            modalUrl: item.images.web.url,
             sourceUrl: item.url || `https://www.clevelandart.org/art/${item.accession_number || ''}`
           }));
 
         if (valid.length > 0) {
           museumItems = valid;
-          museumArtIndex = Math.floor(Math.random() * museumItems.length);
+          museumCardIndex = Math.floor(Math.random() * museumItems.length);
+          museumArtIndex = museumCardIndex;
           museumShuffleCount = 0;
           try {
             localStorage.setItem(MUSEUM_CACHE_KEY, JSON.stringify({
@@ -874,7 +948,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return true;
         }
       } catch (err) {
-        console.warn('Museum API unavailable, keeping local archive.', err);
+        console.warn('Museum API unavailable.', err);
       }
 
       return museumItems.length > 0;
@@ -885,71 +959,71 @@ document.addEventListener('DOMContentLoaded', () => {
     return museumBatchPromise;
   };
 
-  const makeLocalArtSlot = (idx) => {
-    const safeIdx = (idx + artItems.length) % artItems.length;
-    const item = artItems[safeIdx];
+  const renderSingleGalleryCard = (trackEl, slot) => {
+    if (!trackEl || !slot) return;
+    const safeTitle = escapeHtml(slot.title);
+    const safeDesc = escapeHtml(slot.desc);
+    const safeImg = escapeHtml(slot.img);
+    const safeTag = escapeHtml(slot.tag);
+    trackEl.innerHTML = `
+      <button type="button" class="filmstrip-thumb filmstrip-thumb--art filmstrip-thumb--single open-archive-modal" role="listitem" data-art-source="${slot.source}" data-art-index="${slot.index}" aria-haspopup="dialog" aria-label="View ${safeTitle}">
+        <span class="filmstrip-img-box">
+          <img src="${safeImg}" alt="${safeTitle}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/art/Valerai_by_ashtreyhead.jpg';">
+          <span class="filmstrip-tag filmstrip-tag--museum">${safeTag}</span>
+        </span>
+        <span class="filmstrip-text-block">
+          <span class="filmstrip-caption clamp-1">${safeTitle}</span>
+          <span class="filmstrip-desc clamp-2">${safeDesc}</span>
+        </span>
+      </button>
+    `;
+  };
+
+  const renderLocalArtCard = (index = localCardIndex) => {
+    localCardIndex = ((index % artItems.length) + artItems.length) % artItems.length;
+    const item = artItems[localCardIndex];
     const cat = SITE_CONFIG.artCategories[item.type] || SITE_CONFIG.artCategories.landscape;
-    return {
+    syncGalleryCounters();
+    renderSingleGalleryCard(artFilmstripTrack, {
       source: 'local',
-      index: safeIdx,
+      index: localCardIndex,
       title: item.title,
-      sub: cat.tag,
+      desc: cat.cardDesc,
       img: `images/art/${item.file}`,
-      tag: null
-    };
+      tag: cat.tag
+    });
   };
 
-  const makeMuseumArtSlot = (idx) => {
-    const safeIdx = (idx + museumItems.length) % museumItems.length;
-    const item = museumItems[safeIdx];
-    return {
-      source: 'museum',
-      index: safeIdx,
-      title: item.title,
-      sub: 'CLEVELAND CMA',
-      img: item.cardUrl,
-      tag: 'CMA'
-    };
-  };
-
-  const renderArtFilmstrip = (useInitialLineup = false) => {
-    if (!artFilmstripTrack) return;
-    syncArtCounter();
-
-    const slots = [];
+  const renderCmaCard = (index = museumCardIndex) => {
+    if (!cmaFilmstripTrack) return;
     if (museumItems.length === 0) {
-      if (useInitialLineup && heroArtPool.length >= 2) {
-        const secondIdx = initialLocalArtIdx === valeraiIdx ? grimstoneIdx : valeraiIdx;
-        slots.push(makeLocalArtSlot(initialLocalArtIdx), makeLocalArtSlot(secondIdx));
-      } else {
-        pickDistinctIndices(artItems.length, 2).forEach(idx => slots.push(makeLocalArtSlot(idx)));
-      }
-    } else {
-      const localIdx = (useInitialLineup && !artHasShuffled)
-        ? initialLocalArtIdx
-        : Math.floor(Math.random() * artItems.length);
-      const museumIdx = Math.floor(Math.random() * museumItems.length);
-      slots.push(makeLocalArtSlot(localIdx), makeMuseumArtSlot(museumIdx));
-    }
-
-    artFilmstripTrack.innerHTML = slots.map(slot => {
-      const safeTitle = escapeHtml(slot.title);
-      const safeSub = escapeHtml(slot.sub);
-      const safeImg = escapeHtml(slot.img);
-      const tagHtml = slot.tag ? `<span class="filmstrip-tag filmstrip-tag--museum">${slot.tag}</span>` : '';
-      return `
-        <button type="button" class="filmstrip-thumb filmstrip-thumb--art open-archive-modal" role="listitem" data-art-source="${slot.source}" data-art-index="${slot.index}" aria-haspopup="dialog" aria-label="View ${safeTitle}">
+      syncGalleryCounters();
+      cmaFilmstripTrack.innerHTML = `
+        <div class="filmstrip-thumb filmstrip-thumb--art filmstrip-thumb--single" role="listitem">
           <span class="filmstrip-img-box">
-            <img src="${safeImg}" alt="${safeTitle}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/art/Valerai_by_ashtreyhead.jpg';">
-            ${tagHtml}
+            <img src="images/art/Valerai_by_ashtreyhead.jpg" alt="CMA offline" loading="lazy" decoding="async">
+            <span class="filmstrip-tag filmstrip-tag--museum">CMA CC0</span>
           </span>
           <span class="filmstrip-text-block">
-            <span class="filmstrip-caption clamp-1">${safeTitle}</span>
-            <span class="filmstrip-sub clamp-1">${safeSub}</span>
+            <span class="filmstrip-caption clamp-1">Cleveland Museum of Art Offline</span>
+            <span class="filmstrip-desc clamp-2">Tap the shuffle button to retry fetching CC0 open-access works.</span>
           </span>
-        </button>
+        </div>
       `;
-    }).join('');
+      return;
+    }
+
+    museumCardIndex = ((index % museumItems.length) + museumItems.length) % museumItems.length;
+    const item = museumItems[museumCardIndex];
+    syncGalleryCounters();
+    renderSingleGalleryCard(cmaFilmstripTrack, {
+      source: 'museum',
+      index: museumCardIndex,
+      title: item.title,
+      desc: `${item.artist} \u2022 ${item.date} \u2022 ${item.medium}`,
+      img: item.cardUrl,
+      tag: 'CMA CC0'
+    });
   };
 
   const applyArtImageWithFallback = (imgEl, backdropEl, primaryUrl, fallbackUrl, altText, fadeIn = false) => {
@@ -957,6 +1031,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const requestId = (Number(imgEl.dataset.artReqId) || 0) + 1;
     imgEl.dataset.artReqId = String(requestId);
+    let settled = false;
 
     if (fadeIn) {
       imgEl.classList.add('is-loading');
@@ -964,7 +1039,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const commitImage = (url) => {
-      if (imgEl.dataset.artReqId !== String(requestId)) return;
+      if (settled || imgEl.dataset.artReqId !== String(requestId)) return;
+      settled = true;
+      clearTimeout(safetyTimer);
       imgEl.src = url;
       imgEl.alt = altText;
       if (backdropEl) backdropEl.src = url;
@@ -975,6 +1052,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     };
+
+    const safetyTimer = setTimeout(() => {
+      commitImage(primaryUrl || fallbackUrl);
+    }, 5000);
 
     const loader = new Image();
     loader.decoding = 'async';
@@ -1010,8 +1091,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (isMuseum) {
       const modalDescText = `${item.artist} \u2022 ${item.date} \u2022 ${item.medium} \u2022 Cleveland Museum of Art (CC0)`;
+      const museumImgUrl = item.cardUrl || item.modalUrl;
       if (modalArtTitle) modalArtTitle.textContent = '// MUSEUM ARCHIVE // CLEVELAND MUSEUM OF ART';
-      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, item.modalUrl, localFallbackImg, item.title, true);
+      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, museumImgUrl, localFallbackImg, item.title, true);
       if (modalArtHeading) modalArtHeading.textContent = item.title;
       if (modalArtDesc) modalArtDesc.textContent = modalDescText;
       if (modalArtCounter) modalArtCounter.textContent = countLabel;
@@ -1084,23 +1166,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Initial calm filmstrip render (Valerai or Grimstone + CMA)
-  renderArtFilmstrip(true);
-  loadMuseumArtBatch(false).then((ok) => {
-    if (ok && !artHasShuffled) {
-      renderArtFilmstrip(true);
-    }
+  // Initial render for ART (Valerai) + background load for CMA
+  renderLocalArtCard(localCardIndex);
+  loadMuseumArtBatch(false).then(() => {
+    renderCmaCard(museumCardIndex);
   });
 
   if (cardArtShuffleBtn) {
-    cardArtShuffleBtn.addEventListener('click', async (e) => {
+    cardArtShuffleBtn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      artHasShuffled = true;
-      if (museumItems.length === 0) {
-        await loadMuseumArtBatch(false);
+      let nextIdx = localCardIndex;
+      if (artItems.length > 1) {
+        while (nextIdx === localCardIndex) {
+          nextIdx = Math.floor(Math.random() * artItems.length);
+        }
       }
-      renderArtFilmstrip(false);
+      renderLocalArtCard(nextIdx);
+    });
+  }
+
+  if (cardCmaShuffleBtn) {
+    cardCmaShuffleBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      museumShuffleCount++;
+      if (museumItems.length === 0 || museumShuffleCount >= museumItems.length) {
+        await loadMuseumArtBatch(true);
+      }
+      if (museumItems.length > 0) {
+        let nextIdx = museumCardIndex;
+        if (museumItems.length > 1) {
+          while (nextIdx === museumCardIndex) {
+            nextIdx = Math.floor(Math.random() * museumItems.length);
+          }
+        }
+        renderCmaCard(nextIdx);
+      } else {
+        renderCmaCard(0);
+      }
     });
   }
 
@@ -1112,7 +1216,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Delegate clicks on any .open-archive-modal (lane-locked: mine -> local, CMA -> museum)
+  // Delegate clicks on any .open-archive-modal (lane-locked: local -> ART, museum -> CMA)
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('.open-archive-modal');
     if (!trigger) return;
@@ -1168,8 +1272,13 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   attachTouchSwipe(
     artFilmstripTrack,
-    () => { artHasShuffled = true; renderArtFilmstrip(false); },
-    () => { artHasShuffled = true; renderArtFilmstrip(false); }
+    () => renderLocalArtCard(localCardIndex + 1),
+    () => renderLocalArtCard(localCardIndex - 1)
+  );
+  attachTouchSwipe(
+    cmaFilmstripTrack,
+    () => renderCmaCard(museumCardIndex + 1),
+    () => renderCmaCard(museumCardIndex - 1)
   );
 
   /* ------------------------------------------------------------------------
@@ -1348,12 +1457,132 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   /* ------------------------------------------------------------------------
-     7. Global Keyboard Shortcuts (Nav Dropdown + Modal Focus Trap)
+     6B. Folder-Tabbed Hubs: Telemetry (GIT & NET | NET LAB) & Culture (5 Tabs)
+     ------------------------------------------------------------------------ */
+  const telemetryHubCard = document.getElementById('telemetry-hub-card');
+  const teleTabs = Array.from(document.querySelectorAll('[data-tele-tab]'));
+  const telePanels = Array.from(document.querySelectorAll('[data-tele-panel]'));
+  const teleCtrls = Array.from(document.querySelectorAll('[data-tele-ctrl]'));
+
+  const setTelemetryTab = (tabName) => {
+    if (!telemetryHubCard || !tabName) return;
+    telemetryHubCard.setAttribute('data-active-tab', tabName);
+    telemetryHubCard.classList.toggle('theme-red', tabName === 'telemetry');
+    telemetryHubCard.classList.toggle('theme-blue', tabName === 'netlab');
+
+    teleTabs.forEach(tab => {
+      const isMatch = tab.getAttribute('data-tele-tab') === tabName;
+      tab.classList.toggle('is-active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
+
+    telePanels.forEach(panel => {
+      const isMatch = panel.getAttribute('data-tele-panel') === tabName;
+      panel.hidden = !isMatch;
+      panel.classList.toggle('is-active', isMatch);
+    });
+
+    teleCtrls.forEach(ctrl => {
+      ctrl.hidden = ctrl.getAttribute('data-tele-ctrl') !== tabName;
+    });
+  };
+
+  if (teleTabs.length > 0) {
+    teleTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        setTelemetryTab(tab.getAttribute('data-tele-tab'));
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const delta = e.key === 'ArrowRight' ? 1 : -1;
+          const nextTab = teleTabs[(idx + delta + teleTabs.length) % teleTabs.length];
+          if (nextTab) {
+            setTelemetryTab(nextTab.getAttribute('data-tele-tab'));
+            nextTab.focus();
+          }
+        }
+      });
+    });
+
+    setTelemetryTab(telemetryHubCard?.getAttribute('data-active-tab') || 'telemetry');
+  }
+
+  const cultureHubCard = document.getElementById('media-filmstrip-card');
+  const cultureTabs = Array.from(document.querySelectorAll('[data-culture-tab]'));
+  const culturePanels = Array.from(document.querySelectorAll('[data-culture-panel]'));
+  const cultureCtrls = Array.from(document.querySelectorAll('[data-culture-ctrl]'));
+  const cultureFoots = Array.from(document.querySelectorAll('[data-culture-foot]'));
+
+  const setCultureTab = (tabName) => {
+    if (!cultureHubCard || !tabName) return;
+    cultureHubCard.setAttribute('data-active-tab', tabName);
+    cultureHubCard.classList.toggle('theme-amber', tabName === 'feed' || tabName === 'art' || tabName === 'cma');
+    cultureHubCard.classList.toggle('theme-green', tabName === 'grow');
+    cultureHubCard.classList.toggle('theme-red', tabName === 'tech');
+
+    cultureTabs.forEach(tab => {
+      const isMatch = tab.getAttribute('data-culture-tab') === tabName;
+      tab.classList.toggle('is-active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
+
+    culturePanels.forEach(panel => {
+      const isMatch = panel.getAttribute('data-culture-panel') === tabName;
+      panel.hidden = !isMatch;
+      panel.classList.toggle('is-active', isMatch);
+    });
+
+    cultureCtrls.forEach(ctrl => {
+      ctrl.hidden = ctrl.getAttribute('data-culture-ctrl') !== tabName;
+    });
+
+    cultureFoots.forEach(foot => {
+      foot.hidden = foot.getAttribute('data-culture-foot') !== tabName;
+    });
+
+    if (tabName === 'feed' && cardFeedVideo && cardFeedVideo.paused) {
+      cardFeedVideo.muted = true;
+      cardFeedVideo.play().catch(() => {});
+    }
+  };
+
+  if (cultureTabs.length > 0) {
+    cultureTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        setCultureTab(tab.getAttribute('data-culture-tab'));
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const delta = e.key === 'ArrowRight' ? 1 : -1;
+          const nextTab = cultureTabs[(idx + delta + cultureTabs.length) % cultureTabs.length];
+          if (nextTab) {
+            setCultureTab(nextTab.getAttribute('data-culture-tab'));
+            nextTab.focus();
+          }
+        }
+      });
+    });
+
+    setCultureTab(cultureHubCard?.getAttribute('data-active-tab') || 'feed');
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Global Keyboard Shortcuts (Nav Dropdown + PATCH Drawer + Modals)
      ------------------------------------------------------------------------ */
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && activeModals.size === 0 && isNavMenuOpen()) {
-      closeNavMenu(true);
-      return;
+    if (e.key === 'Escape' && activeModals.size === 0) {
+      if (patchDrawerOpen) {
+        closePatchDrawer(true);
+        return;
+      }
+      if (isNavMenuOpen()) {
+        closeNavMenu(true);
+        return;
+      }
     }
 
     if (activeModals.size === 0) return;
@@ -1412,7 +1641,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     8. Unified Daily RSS Filmstrip (2 Cards: Grow + Tech, Shuffle + Swipe)
+     8. Dedicated GROW & TECH RSS Feature Cards (1 Card Each, Shuffle + Swipe)
      ------------------------------------------------------------------------ */
   const stripHtmlToText = (html) => {
     if (!html) return '';
@@ -1424,7 +1653,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/\s*(?:Continue reading|Read more)\s*(?:»|\.{0,3}|…)?$/gi, '')
       .trim();
 
-    return text.length > 130 ? `${text.substring(0, 130).trimEnd()}...` : text;
+    return text.length > 145 ? `${text.substring(0, 145).trimEnd()}...` : text;
   };
 
   const isUsableFeedImg = (url = '') => {
@@ -1541,82 +1770,93 @@ document.addEventListener('DOMContentLoaded', () => {
     throw new Error('All XML proxies failed');
   };
 
-  const initUnifiedDailyFeed = async () => {
+  const initCategoryRssFeeds = async () => {
     const FEED_CACHE_KEY = SITE_CONFIG.storageKeys.dailyFeed;
     const CACHE_TTL_MS = SITE_CONFIG.timings.cacheTtlMs;
 
-    const trackEl = document.getElementById('feed-filmstrip-track');
-    const badgeEl = document.getElementById('daily-source-badge');
-    const feedShuffleBtn = document.getElementById('card-feed-shuffle');
+    const growTrackEl = document.getElementById('grow-filmstrip-track');
+    const techTrackEl = document.getElementById('tech-filmstrip-track');
+    const growBadgeEl = document.getElementById('grow-source-badge');
+    const techBadgeEl = document.getElementById('tech-source-badge');
+    const growShuffleBtn = document.getElementById('card-grow-shuffle');
+    const techShuffleBtn = document.getElementById('card-tech-shuffle');
 
-    if (!trackEl) return;
+    if (!growTrackEl && !techTrackEl) return;
 
     const { growFeedSources, techFeedSources, growFallbackPool, techFallbackPool } = SITE_CONFIG;
 
-    let masterPool = [
-      growFallbackPool[0],
-      techFallbackPool[0],
-      growFallbackPool[1],
-      techFallbackPool[1],
-      growFallbackPool[2],
-      techFallbackPool[2]
-    ];
-    let feedOffset = 0;
+    let growPool = [...growFallbackPool];
+    let techPool = [...techFallbackPool];
+    let growOffset = 0;
+    let techOffset = 0;
 
-    const renderFeedFilmstrip = () => {
-      const growItems = masterPool.filter(item => item.category === 'grow');
-      const techItems = masterPool.filter(item => item.category === 'tech');
-      const gPool = growItems.length ? growItems : growFallbackPool;
-      const tPool = techItems.length ? techItems : techFallbackPool;
+    const renderCategoryCard = (trackEl, badgeEl, pool, offset, category) => {
+      if (!trackEl || !pool.length) return;
+      const isTech = category === 'tech';
+      const fallbackImg = isTech ? 'images/server2.png' : 'images/livinggarden.png';
+      const tagClass = isTech ? 'filmstrip-tag--tech' : 'filmstrip-tag--grow';
+      const thumbClass = isTech ? 'filmstrip-thumb--tech' : 'filmstrip-thumb--grow';
+      const tagFallback = isTech ? 'TECH' : 'GROW';
 
-      const visible = [
-        gPool[((feedOffset % gPool.length) + gPool.length) % gPool.length],
-        tPool[((feedOffset % tPool.length) + tPool.length) % tPool.length]
-      ];
+      const idx = ((offset % pool.length) + pool.length) % pool.length;
+      const item = pool[idx];
+
+      const safeLink = escapeHtml(item.link || 'https://github.com/PaulBKeys');
+      const safeTitle = escapeHtml(item.title || 'Latest Update');
+      const safeDesc = escapeHtml(item.desc || `Read the full article on ${item.source || tagFallback}.`);
+      const safeSource = escapeHtml(item.source || tagFallback);
+      const safeImg = escapeHtml(item.img || fallbackImg);
 
       if (badgeEl) {
-        const sources = [...new Set(visible.map(v => v.source))].slice(0, 2).join(' \u2022 ');
-        badgeEl.textContent = sources || 'RSS WIRE // STATIC STRIP';
+        badgeEl.textContent = `${item.source || tagFallback} (${idx + 1}/${pool.length})`;
       }
 
-      trackEl.innerHTML = visible.map(item => {
-        const isTech = item.category === 'tech';
-        const fallbackImg = isTech ? 'images/server2.png' : 'images/livinggarden.png';
-        const safeLink = escapeHtml(item.link || 'https://github.com/PaulBKeys');
-        const safeTitle = escapeHtml(item.title || 'Latest Update');
-        const safeSource = escapeHtml(item.source || (isTech ? 'TECH' : 'GROW'));
-        const safeImg = escapeHtml(item.img || fallbackImg);
-        const tagClass = isTech ? 'filmstrip-tag--tech' : 'filmstrip-tag--grow';
-        const thumbClass = isTech ? 'filmstrip-thumb--tech' : 'filmstrip-thumb--grow';
-        const tagLabel = isTech ? 'TECH' : 'GROW';
-
-        return `
-          <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb ${thumbClass}" role="listitem" title="[${safeSource}] ${safeTitle}">
-            <span class="filmstrip-img-box">
-              <img src="${safeImg}" referrerpolicy="no-referrer" alt="${safeTitle}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackImg}';">
-              <span class="filmstrip-tag ${tagClass}">${tagLabel}</span>
-            </span>
-            <span class="filmstrip-text-block">
-              <span class="filmstrip-caption clamp-2">${safeTitle}</span>
-            </span>
-          </a>
-        `;
-      }).join('');
+      trackEl.innerHTML = `
+        <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb ${thumbClass} filmstrip-thumb--single" role="listitem" title="[${safeSource}] ${safeTitle}">
+          <span class="filmstrip-img-box">
+            <img src="${safeImg}" referrerpolicy="no-referrer" alt="${safeTitle}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackImg}';">
+            <span class="filmstrip-tag ${tagClass}">${safeSource}</span>
+          </span>
+          <span class="filmstrip-text-block">
+            <span class="filmstrip-caption clamp-1">${safeTitle}</span>
+            <span class="filmstrip-desc clamp-2">${safeDesc}</span>
+          </span>
+        </a>
+      `;
     };
 
-    if (feedShuffleBtn) {
-      feedShuffleBtn.addEventListener('click', (e) => {
+    const renderAllCategoryCards = () => {
+      renderCategoryCard(growTrackEl, growBadgeEl, growPool, growOffset, 'grow');
+      renderCategoryCard(techTrackEl, techBadgeEl, techPool, techOffset, 'tech');
+    };
+
+    if (growShuffleBtn) {
+      growShuffleBtn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        feedOffset++;
-        renderFeedFilmstrip();
+        growOffset += 1;
+        renderCategoryCard(growTrackEl, growBadgeEl, growPool, growOffset, 'grow');
+      });
+    }
+
+    if (techShuffleBtn) {
+      techShuffleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        techOffset += 1;
+        renderCategoryCard(techTrackEl, techBadgeEl, techPool, techOffset, 'tech');
       });
     }
 
     attachTouchSwipe(
-      trackEl,
-      () => { feedOffset++; renderFeedFilmstrip(); },
-      () => { feedOffset--; renderFeedFilmstrip(); }
+      growTrackEl,
+      () => { growOffset += 1; renderCategoryCard(growTrackEl, growBadgeEl, growPool, growOffset, 'grow'); },
+      () => { growOffset -= 1; renderCategoryCard(growTrackEl, growBadgeEl, growPool, growOffset, 'grow'); }
+    );
+    attachTouchSwipe(
+      techTrackEl,
+      () => { techOffset += 1; renderCategoryCard(techTrackEl, techBadgeEl, techPool, techOffset, 'tech'); },
+      () => { techOffset -= 1; renderCategoryCard(techTrackEl, techBadgeEl, techPool, techOffset, 'tech'); }
     );
 
     let didInitialRender = false;
@@ -1625,8 +1865,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cachedRaw) {
         const cachedObj = JSON.parse(cachedRaw);
         if (cachedObj && Array.isArray(cachedObj.items) && cachedObj.items.length > 0) {
-          masterPool = cachedObj.items;
-          renderFeedFilmstrip();
+          const cachedGrow = cachedObj.items.filter(item => item.category === 'grow');
+          const cachedTech = cachedObj.items.filter(item => item.category === 'tech');
+          if (cachedGrow.length) growPool = cachedGrow;
+          if (cachedTech.length) techPool = cachedTech;
+          renderAllCategoryCards();
           didInitialRender = true;
           if (Date.now() - cachedObj.timestamp < CACHE_TTL_MS) {
             return;
@@ -1636,7 +1879,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
 
     if (!didInitialRender) {
-      renderFeedFilmstrip();
+      renderAllCategoryCards();
     }
 
     const allSources = [...growFeedSources, ...techFeedSources];
@@ -1663,26 +1906,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const finalGrow = growWithImg.length > 0 ? growWithImg : growLists;
     const finalTech = techWithImg.length > 0 ? techWithImg : techLists;
 
-    const interleaved = [];
-    const maxLen = Math.max(finalGrow.length, finalTech.length);
-    for (let i = 0; i < maxLen; i++) {
-      if (finalGrow[i]) interleaved.push(finalGrow[i]);
-      if (finalTech[i]) interleaved.push(finalTech[i]);
-    }
+    if (finalGrow.length > 0) growPool = finalGrow;
+    if (finalTech.length > 0) techPool = finalTech;
 
-    if (interleaved.length > 0) {
-      masterPool = interleaved;
-      renderFeedFilmstrip();
+    if (finalGrow.length > 0 || finalTech.length > 0) {
+      renderAllCategoryCards();
       try {
         localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({
           timestamp: Date.now(),
-          items: interleaved
+          items: [...growPool, ...techPool]
         }));
       } catch (e) {}
     }
   };
 
-  initUnifiedDailyFeed();
+  initCategoryRssFeeds();
 
   /* ------------------------------------------------------------------------
      9. GitHub Telemetry & Repository Modal (3 Commits on Card, 10 in Modal)
@@ -2721,16 +2959,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     14. PATCH // GROW BENCH (LOCAL HELPER + EDGE AI + CHIPS + SESSION LOG)
+     14. PATCH // GROW BENCH (SCROLLING CHAT THREAD + EDGE AI + SESSION LOG)
      ------------------------------------------------------------------------ */
   const growAgentForm = document.getElementById('grow-agent-form');
   const growAgentInput = document.getElementById('grow-agent-input');
   const growAgentSend = document.getElementById('grow-agent-send');
   const growAgentScreen = document.getElementById('grow-agent-screen');
-  const gbPromptEcho = document.getElementById('gb-prompt-echo');
-  const gbResponseBody = document.getElementById('gb-response-body');
-  const gbPrevBtn = document.getElementById('gb-prev-btn');
-  const gbNextBtn = document.getElementById('gb-next-btn');
   const gbClearBtn = document.getElementById('gb-clear-btn');
   const gbChipBtns = Array.from(document.querySelectorAll('.gb-chip-btn'));
 
@@ -2740,7 +2974,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const gbLogCopyBtn = document.getElementById('gb-log-copy-btn');
   const gbLogExportBtn = document.getElementById('gb-log-export-btn');
 
-  if (growAgentForm && growAgentInput && gbPromptEcho && gbResponseBody) {
+  if (growAgentForm && growAgentInput && growAgentScreen) {
     const patchOpeners = SITE_CONFIG.patch.openers;
     const patchReplies = SITE_CONFIG.patch.replies;
     const patchEndpoint = SITE_CONFIG.patch.endpoint;
@@ -2835,7 +3069,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let patchHistory = [pickRandomOpener()];
-    let patchIndex = 0;
 
     const getLoggedEntries = () => patchHistory.filter(entry => !entry.isOpener);
 
@@ -2902,13 +3135,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }).join('');
     };
 
-    const renderPatchEntry = () => {
-      const current = patchHistory[patchIndex];
-      gbPromptEcho.textContent = current.prompt;
-      gbResponseBody.innerHTML = current.html;
-      if (growAgentScreen) growAgentScreen.scrollTop = 0;
-      if (gbPrevBtn) gbPrevBtn.disabled = patchIndex <= 0;
-      if (gbNextBtn) gbNextBtn.disabled = patchIndex >= patchHistory.length - 1;
+    const renderPatchThread = (pendingQuestion = null) => {
+      const turnsHtml = patchHistory.map(entry => `
+        <div class="gb-turn">
+          <div class="gb-prompt-echo">${escapeHtml(entry.prompt)}</div>
+          <div class="gb-response-body">${entry.html}</div>
+        </div>
+      `).join('');
+
+      const pendingHtml = pendingQuestion
+        ? `
+          <div class="gb-turn gb-turn--pending">
+            <div class="gb-prompt-echo">&gt; ${escapeHtml(pendingQuestion)}</div>
+            <div class="gb-response-body"><p class="gb-loading-line">Querying PATCH Edge...</p></div>
+          </div>
+        `
+        : '';
+
+      growAgentScreen.innerHTML = turnsHtml + pendingHtml;
+      requestAnimationFrame(() => {
+        growAgentScreen.scrollTop = growAgentScreen.scrollHeight;
+      });
       renderPatchLogModal();
     };
 
@@ -2933,18 +3180,15 @@ document.addEventListener('DOMContentLoaded', () => {
           html: `<p>${localReplyHtml}</p>`,
           time: timestamp
         });
-        patchIndex = patchHistory.length - 1;
         growAgentInput.value = '';
-        renderPatchEntry();
+        renderPatchThread();
         return;
       }
 
       const historyPayload = buildEdgeHistoryPayload();
       growAgentInput.value = '';
       setPatchBusy(true);
-      gbPromptEcho.textContent = `> ${shownQuestion}`;
-      gbResponseBody.innerHTML = '<p class="gb-loading-line">Querying PATCH Edge...</p>';
-      if (growAgentScreen) growAgentScreen.scrollTop = 0;
+      renderPatchThread(shownQuestion);
 
       let finalHtml = '';
       try {
@@ -2975,8 +3219,7 @@ document.addEventListener('DOMContentLoaded', () => {
         html: finalHtml,
         time: timestamp
       });
-      patchIndex = patchHistory.length - 1;
-      renderPatchEntry();
+      renderPatchThread();
       growAgentInput.focus();
     };
 
@@ -2995,31 +3238,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    if (gbPrevBtn) {
-      gbPrevBtn.addEventListener('click', () => {
-        if (patchIndex > 0) {
-          patchIndex--;
-          renderPatchEntry();
-        }
-      });
-    }
-
-    if (gbNextBtn) {
-      gbNextBtn.addEventListener('click', () => {
-        if (patchIndex < patchHistory.length - 1) {
-          patchIndex++;
-          renderPatchEntry();
-        }
-      });
-    }
-
     if (gbClearBtn) {
       gbClearBtn.addEventListener('click', () => {
         if (patchBusy) return;
         patchHistory = [pickRandomOpener()];
-        patchIndex = 0;
         growAgentInput.value = '';
-        renderPatchEntry();
+        renderPatchThread();
       });
     }
 
@@ -3068,7 +3292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    renderPatchEntry();
+    renderPatchThread();
   }
 
   /* ------------------------------------------------------------------------

@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=56">
+  <link rel="stylesheet" href="css/style.css?v=58.3">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -100,7 +100,7 @@
           <a href="#home" class="dock-nav-link active" data-target="home">HOME</a>
           <a href="#projects" class="dock-nav-link open-project-modal" data-target="projects" aria-haspopup="dialog">PROJECTS</a>
           <a href="#growth" class="dock-nav-link open-garden-modal" data-target="growth" aria-haspopup="dialog">GROWTH</a>
-          <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives" aria-haspopup="dialog">ARCHIVES</a>
+          <a href="#archives" class="dock-nav-link open-archive-modal" data-target="archives" data-art-source="local" aria-haspopup="dialog">ARCHIVES</a>
         </div>
       </nav>
 
@@ -109,6 +109,12 @@
       </div>
 
       <div class="hero-utility-pill">
+        <button type="button" id="patch-drawer-toggle" class="utility-patch-btn" aria-expanded="false" aria-controls="patch-drawer" title="Ask PATCH AI Assistant (opens side drawer)" aria-label="Ask PATCH AI Assistant">
+          <span class="status-dot pulse-dot" aria-hidden="true"></span>
+          <span class="patch-label-full">ASK PATCH</span>
+          <span class="patch-label-short">PATCH</span>
+        </button>
+
         <button type="button" id="contact-trigger-btn" class="utility-contact-btn open-contact-modal" title="Get in touch with Paul Keys" aria-label="Get in touch" aria-haspopup="dialog">
           <svg class="utility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -138,11 +144,11 @@
     </div>
   </div>
 
-  <!-- Editorial Bands Main Content -->
+  <!-- Editorial Bands Main Content (Full-Viewport 2-Band / 4-Card Cockpit) -->
   <div class="dashboard-wrapper">
     <main class="editorial-stack">
 
-      <!-- BAND 1: 60/40 Bento Top Row (Hero Banner Left + Single-Preview Featured Project Right) -->
+      <!-- BAND 1: 60/40 Bento Top Row (Hero Banner Left + Featured Project Right) -->
       <section class="editorial-band hero-bento-band" aria-label="Hero and Featured Project">
         <div class="hero-bento-grid">
 
@@ -164,6 +170,8 @@
                 <span class="sub-red">BUILDING TECH.</span>
                 <span class="sub-muted">SHARING KNOWLEDGE.</span>
               </p>
+
+              <div class="hero-scanline-rule" aria-hidden="true"></div>
 
               <div id="about-card" class="hero-bio-strip open-about-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full biography for Paul Keys">
                 <img src="images/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
@@ -189,7 +197,7 @@
                 <span>WORKBENCH<span class="header-label-ext"> // FEATURED</span></span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V56</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V58.3</span>
               </div>
             </div>
 
@@ -220,298 +228,418 @@
         </div>
       </section>
 
-      <!-- BAND 2: Systems Band (Telemetry Dual-Bay + PATCH Grow Bench) -->
-      <section class="editorial-band systems-band reveal-band" aria-label="Telemetry and Grow Bench Systems">
+      <!-- BAND 2: 60/40 Folder-Tabbed Systems & Culture Band -->
+      <section class="editorial-band systems-band reveal-band" aria-label="Telemetry, Net Lab, and Workshop Culture">
         <div class="systems-grid">
 
-          <!-- Left: Unified Dual-Bay Telemetry Console -->
-          <section id="telemetry-hub-card" class="bento-card theme-red telemetry-hub-card card--interactive" aria-label="GitHub and Network Telemetry">
-            <div class="bento-header header-split telemetry-hub-header">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span>TELEMETRY<span class="header-label-ext"> // GIT &amp; NETWORK</span></span>
+          <!-- Left (60%): Folder-Tabbed Telemetry & Net Lab Hub -->
+          <section id="telemetry-hub-card" class="bento-card theme-red folder-card telemetry-hub-card card--interactive" data-active-tab="telemetry" aria-label="GitHub, Network Telemetry, and Home Net Lab">
+            <div class="folder-tab-bar">
+              <div class="folder-tabs" role="tablist" aria-label="Telemetry and Lab views">
+                <button type="button" class="folder-tab is-active" id="tele-tab-telemetry" role="tab" aria-selected="true" aria-controls="tele-panel-telemetry" data-tele-tab="telemetry">
+                  <span class="tab-dot tab-dot--red" aria-hidden="true"></span>
+                  <span>GIT &amp; NET</span>
+                </button>
+                <button type="button" class="folder-tab" id="tele-tab-netlab" role="tab" aria-selected="false" aria-controls="tele-panel-netlab" data-tele-tab="netlab">
+                  <span class="tab-dot tab-dot--blue" aria-hidden="true"></span>
+                  <span>NET LAB</span>
+                </button>
               </div>
-              <div class="header-controls-group">
-                <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
+
+              <div class="folder-tab-controls">
+                <span class="hud-meta-text net-status-text" id="net-status-badge" data-tele-ctrl="telemetry">MASKED</span>
+                <span class="hud-badge hud-badge--muted" data-tele-ctrl="netlab" hidden>IN PROGRESS</span>
               </div>
             </div>
 
-            <div class="telemetry-dual-grid">
-              <!-- Left Bay: GitHub Commits + Language Telemetry -->
-              <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
-                <div class="bento-terminal" id="github-feed-content">
-                  Syncing repository telemetry...
-                </div>
-                <div class="github-card-footer">
-                  <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">VIEW REPOSITORY ON GITHUB &#8599;</a>
-                  <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
+            <div class="folder-card-body">
+              <!-- Tab 1: GitHub + Network Telemetry -->
+              <div id="tele-panel-telemetry" class="folder-panel is-active" role="tabpanel" aria-labelledby="tele-tab-telemetry" data-tele-panel="telemetry">
+                <div class="telemetry-dual-grid">
+                  <!-- Left Bay: GitHub Commits + Language Telemetry -->
+                  <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
+                    <div class="bento-terminal" id="github-feed-content">
+                      Syncing repository telemetry...
+                    </div>
+                    <div class="github-card-footer">
+                      <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">VIEW REPOSITORY ON GITHUB &#8599;</a>
+                      <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
+                    </div>
+                  </div>
+
+                  <!-- Right Bay: Decluttered Network & Client Telemetry -->
+                  <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
+                    <div class="net-telemetry-box">
+                      <!-- Top Row: WAN IP + Actions -->
+                      <div class="net-wan-row net-wan-inline">
+                        <div class="net-wan-meta">
+                          <span class="net-field-label">VISITOR WAN IP</span>
+                          <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
+                        </div>
+                        <div class="net-wan-actions">
+                          <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
+                          <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
+                          <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" disabled title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
+                        </div>
+                      </div>
+
+                      <!-- Hairline Uplink Meter -->
+                      <div class="net-signal-strip" aria-live="polite">
+                        <div class="net-signal-meta">
+                          <span class="net-field-label">UPLINK</span>
+                          <span class="net-signal-status" id="net-signal-label">STANDBY</span>
+                        </div>
+                        <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
+                          <div class="net-signal-fill" id="net-signal-fill"></div>
+                        </div>
+                      </div>
+
+                      <!-- Primary Metrics (Borderless 2-Col) -->
+                      <div class="net-stats-grid net-stats-primary">
+                        <div class="net-stat-cell">
+                          <span class="net-stat-label">EDGE PING</span>
+                          <span class="net-stat-val net-stat-val--hero" id="net-ping-val">Probing...</span>
+                        </div>
+                        <div class="net-stat-cell">
+                          <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
+                          <span class="net-stat-val" id="net-link-val">Detecting...</span>
+                        </div>
+                      </div>
+
+                      <!-- On-Demand Lookup Details (Hidden until LOOKUP is clicked) -->
+                      <div class="net-stats-grid net-lookup-details" id="net-lookup-details">
+                        <div class="net-stat-cell">
+                          <span class="net-stat-label">ISP / ASN</span>
+                          <span class="net-stat-val" id="net-isp-val">On-demand</span>
+                        </div>
+                        <div class="net-stat-cell">
+                          <span class="net-stat-label">LOCATION</span>
+                          <span class="net-stat-val" id="net-loc-val">Masked</span>
+                        </div>
+                      </div>
+
+                      <!-- Quiet Single-Line Client Strip -->
+                      <div class="net-client-strip" aria-label="Client environment">
+                        <span id="net-client-val">Detecting...</span>
+                        <span class="net-sep" aria-hidden="true">&middot;</span>
+                        <span id="net-env-val">Detecting...</span>
+                        <span class="net-sep" aria-hidden="true">&middot;</span>
+                        <span id="net-hw-val">Detecting...</span>
+                        <span class="net-sep" aria-hidden="true">&middot;</span>
+                        <span id="net-proto-val">Detecting...</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <!-- Right Bay: Decluttered Network & Client Telemetry -->
-              <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
-                <div class="net-telemetry-box">
-                  <!-- Top Row: WAN IP + Actions -->
-                  <div class="net-wan-row net-wan-inline">
-                    <div class="net-wan-meta">
-                      <span class="net-field-label">VISITOR WAN IP</span>
-                      <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
+              <!-- Tab 2: Home Network Switch & Router Lab -->
+              <div id="tele-panel-netlab" class="folder-panel" role="tabpanel" aria-labelledby="tele-tab-netlab" data-tele-panel="netlab" hidden>
+                <div id="network-lab-card" class="net-lab-bay">
+                  <div class="net-lab-schematic" aria-label="Planned home network topology">
+                    <div class="net-lab-row net-lab-row--endpoints">
+                      <div class="net-node-chip">
+                        <span class="net-node-led"></span>
+                        <span class="net-node-name">PAUL PC</span>
+                        <span class="net-node-sub">MSI THIN // ETH</span>
+                      </div>
+                      <div class="net-node-chip">
+                        <span class="net-node-led"></span>
+                        <span class="net-node-name">DANA PC</span>
+                        <span class="net-node-sub">WORKSTATION // ETH</span>
+                      </div>
                     </div>
-                    <div class="net-wan-actions">
-                      <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
-                      <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
-                      <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" disabled title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
+
+                    <div class="net-lab-trace" aria-hidden="true">
+                      <span class="net-trace-line"></span>
+                      <span class="net-trace-tag">CAT6 // LAN</span>
+                      <span class="net-trace-line"></span>
+                    </div>
+
+                    <div class="net-lab-row">
+                      <div class="net-node-chip net-node-chip--core">
+                        <span class="net-node-led"></span>
+                        <span class="net-node-name">MANAGED SWITCH</span>
+                        <span class="net-node-sub">VLAN &bull; TRUNK &bull; PORT LAB</span>
+                      </div>
+                    </div>
+
+                    <div class="net-lab-trace" aria-hidden="true">
+                      <span class="net-trace-line"></span>
+                      <span class="net-trace-tag">UPLINK</span>
+                      <span class="net-trace-line"></span>
+                    </div>
+
+                    <div class="net-lab-row">
+                      <div class="net-node-chip net-node-chip--wan">
+                        <span class="net-node-led"></span>
+                        <span class="net-node-name">ROUTER &rarr; TEC FIBER</span>
+                        <span class="net-node-sub">1 GBPS WAN GATEWAY</span>
+                      </div>
                     </div>
                   </div>
 
-                  <!-- Hairline Uplink Meter -->
-                  <div class="net-signal-strip" aria-live="polite">
-                    <div class="net-signal-meta">
-                      <span class="net-field-label">UPLINK</span>
-                      <span class="net-signal-status" id="net-signal-label">STANDBY</span>
-                    </div>
-                    <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
-                      <div class="net-signal-fill" id="net-signal-fill"></div>
-                    </div>
-                  </div>
+                  <p class="net-lab-note">
+                    Documenting the physical switch build, cable runs, and subnet/VLAN lab connecting both workstations through the switch and router.
+                  </p>
+                </div>
 
-                  <!-- Primary Metrics (Borderless 2-Col) -->
-                  <div class="net-stats-grid net-stats-primary">
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">EDGE PING</span>
-                      <span class="net-stat-val net-stat-val--hero" id="net-ping-val">Probing...</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
-                      <span class="net-stat-val" id="net-link-val">Detecting...</span>
-                    </div>
-                  </div>
+                <div class="media-card-foot">
+                  <span class="hud-meta-text">HOME LAB TOPOLOGY</span>
+                  <span class="hud-meta-text">STATIC PREVIEW</span>
+                </div>
+              </div>
+            </div>
+          </section>
 
-                  <!-- On-Demand Lookup Details (Hidden until LOOKUP is clicked) -->
-                  <div class="net-stats-grid net-lookup-details" id="net-lookup-details">
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">ISP / ASN</span>
-                      <span class="net-stat-val" id="net-isp-val">On-demand</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">LOCATION</span>
-                      <span class="net-stat-val" id="net-loc-val">Masked</span>
-                    </div>
-                  </div>
+          <!-- Right (40%): 5-Tab Folder-Tabbed Workshop & Culture Hub -->
+          <section id="media-filmstrip-card" class="bento-card theme-amber folder-card card--passive filmstrip-card culture-hub-card" data-active-tab="feed" aria-label="Workshop and Culture Hub">
+            <div class="folder-tab-bar culture-tab-bar">
+              <div class="folder-tabs culture-tabs" role="tablist" aria-label="Workshop and Culture topics">
+                <button type="button" class="folder-tab is-active" id="culture-tab-feed" role="tab" aria-selected="true" aria-controls="culture-panel-feed" data-culture-tab="feed">
+                  <span class="tab-dot tab-dot--amber pulse-dot" aria-hidden="true"></span>
+                  <span>FEED</span>
+                </button>
+                <button type="button" class="folder-tab" id="culture-tab-art" role="tab" aria-selected="false" aria-controls="culture-panel-art" data-culture-tab="art">
+                  <span class="tab-dot tab-dot--amber" aria-hidden="true"></span>
+                  <span>ART</span>
+                </button>
+                <button type="button" class="folder-tab" id="culture-tab-cma" role="tab" aria-selected="false" aria-controls="culture-panel-cma" data-culture-tab="cma">
+                  <span class="tab-dot tab-dot--amber" aria-hidden="true"></span>
+                  <span>CMA</span>
+                </button>
+                <button type="button" class="folder-tab" id="culture-tab-grow" role="tab" aria-selected="false" aria-controls="culture-panel-grow" data-culture-tab="grow">
+                  <span class="tab-dot tab-dot--green" aria-hidden="true"></span>
+                  <span>GROW</span>
+                </button>
+                <button type="button" class="folder-tab" id="culture-tab-tech" role="tab" aria-selected="false" aria-controls="culture-panel-tech" data-culture-tab="tech">
+                  <span class="tab-dot tab-dot--red" aria-hidden="true"></span>
+                  <span>TECH</span>
+                </button>
+              </div>
 
-                  <!-- Quiet Single-Line Client Strip -->
-                  <div class="net-client-strip" aria-label="Client environment">
-                    <span id="net-client-val">Detecting...</span>
-                    <span class="net-sep" aria-hidden="true">&middot;</span>
-                    <span id="net-env-val">Detecting...</span>
-                    <span class="net-sep" aria-hidden="true">&middot;</span>
-                    <span id="net-hw-val">Detecting...</span>
-                    <span class="net-sep" aria-hidden="true">&middot;</span>
-                    <span id="net-proto-val">Detecting...</span>
+              <div class="folder-tab-controls">
+                <!-- Context controls: FEED tab -->
+                <span id="garden-clock" class="hud-meta-text hud-time" data-culture-ctrl="feed">00:00:00</span>
+                <button type="button" class="hud-badge hud-action-badge open-garden-modal" data-culture-ctrl="feed" title="Open Ambient Feed full view" aria-haspopup="dialog">FEED <span id="garden-feed-num" class="feed-cam-num">01</span> &#8599;</button>
+
+                <!-- Context control: ART tab -->
+                <button type="button" class="hud-badge art-shuffle-btn shuffle-icon-btn" id="card-art-shuffle" data-culture-ctrl="art" title="Next personal artwork" aria-label="Next personal artwork" hidden>
+                  <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"></polyline>
+                    <line x1="4" y1="20" x2="21" y2="3"></line>
+                    <polyline points="21 16 21 21 16 21"></polyline>
+                    <line x1="15" y1="15" x2="21" y2="21"></line>
+                    <line x1="4" y1="4" x2="9" y2="9"></line>
+                  </svg>
+                </button>
+
+                <!-- Context control: CMA tab -->
+                <button type="button" class="hud-badge art-shuffle-btn shuffle-icon-btn" id="card-cma-shuffle" data-culture-ctrl="cma" title="Next Cleveland Museum of Art piece" aria-label="Next Cleveland Museum of Art piece" hidden>
+                  <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"></polyline>
+                    <line x1="4" y1="20" x2="21" y2="3"></line>
+                    <polyline points="21 16 21 21 16 21"></polyline>
+                    <line x1="15" y1="15" x2="21" y2="21"></line>
+                    <line x1="4" y1="4" x2="9" y2="9"></line>
+                  </svg>
+                </button>
+
+                <!-- Context control: GROW tab -->
+                <button type="button" class="hud-badge feed-shuffle-btn shuffle-icon-btn" id="card-grow-shuffle" data-culture-ctrl="grow" title="Next Grow article" aria-label="Next Grow article" hidden>
+                  <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"></polyline>
+                    <line x1="4" y1="20" x2="21" y2="3"></line>
+                    <polyline points="21 16 21 21 16 21"></polyline>
+                    <line x1="15" y1="15" x2="21" y2="21"></line>
+                    <line x1="4" y1="4" x2="9" y2="9"></line>
+                  </svg>
+                </button>
+
+                <!-- Context control: TECH tab -->
+                <button type="button" class="hud-badge tech-shuffle-btn shuffle-icon-btn" id="card-tech-shuffle" data-culture-ctrl="tech" title="Next Tech article" aria-label="Next Tech article" hidden>
+                  <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"></polyline>
+                    <line x1="4" y1="20" x2="21" y2="3"></line>
+                    <polyline points="21 16 21 21 16 21"></polyline>
+                    <line x1="15" y1="15" x2="21" y2="21"></line>
+                    <line x1="4" y1="4" x2="9" y2="9"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="folder-card-body">
+              <div class="culture-carousel-stage">
+                <!-- Tab 1: Ambient Feed -->
+                <div id="culture-panel-feed" class="culture-panel is-active" role="tabpanel" aria-labelledby="culture-tab-feed" data-culture-panel="feed">
+                  <div id="growth" class="culture-ambient-bay open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
+                    <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
+                      <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="auto"></video>
+                    </div>
                   </div>
                 </div>
+
+                <!-- Tab 2: Personal Art Gallery (Single Full-Width Feature Card) -->
+                <div id="culture-panel-art" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-art" data-culture-panel="art" hidden>
+                  <div id="archives" class="filmstrip-lane filmstrip-lane--art theme-amber" aria-label="Personal Art Gallery">
+                    <div id="art-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Personal Artwork">
+                      <button type="button" class="filmstrip-thumb filmstrip-thumb--art filmstrip-thumb--single open-archive-modal" role="listitem" data-art-source="local" data-art-index="25" aria-haspopup="dialog" aria-label="View Valerai">
+                        <span class="filmstrip-img-box">
+                          <img src="images/art/Valerai_by_ashtreyhead.jpg" alt="Valerai" loading="lazy" decoding="async">
+                          <span class="filmstrip-tag filmstrip-tag--museum">TERRAGEN + PS</span>
+                        </span>
+                        <span class="filmstrip-text-block">
+                          <span class="filmstrip-caption clamp-1">Valerai</span>
+                          <span class="filmstrip-desc clamp-2">Early 2000s Terragen landscape render with hand-painted Photoshop detail.</span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 3: Cleveland Museum of Art (Single Full-Width Feature Card) -->
+                <div id="culture-panel-cma" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-cma" data-culture-panel="cma" hidden>
+                  <div id="cma-gallery" class="filmstrip-lane filmstrip-lane--cma theme-amber" aria-label="Cleveland Museum of Art Collection">
+                    <div id="cma-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Cleveland Museum of Art Piece">
+                      <button type="button" class="filmstrip-thumb filmstrip-thumb--art filmstrip-thumb--single open-archive-modal" role="listitem" data-art-source="museum" data-art-index="0" aria-haspopup="dialog" aria-label="Loading Cleveland Museum of Art collection">
+                        <span class="filmstrip-img-box">
+                          <img src="images/art/Valerai_by_ashtreyhead.jpg" alt="Syncing CMA archive" loading="lazy" decoding="async">
+                          <span class="filmstrip-tag filmstrip-tag--museum">CMA CC0</span>
+                        </span>
+                        <span class="filmstrip-text-block">
+                          <span class="filmstrip-caption clamp-1">Syncing CMA Open Access...</span>
+                          <span class="filmstrip-desc clamp-2">Public domain artwork from the Cleveland Museum of Art collection.</span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 4: Grow RSS Feed (Single Full-Width Article Card) -->
+                <div id="culture-panel-grow" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-grow" data-culture-panel="grow" hidden>
+                  <div id="grow-feed-card" class="filmstrip-lane filmstrip-lane--feed theme-green" aria-label="Grow RSS Feature Article">
+                    <div id="grow-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Grow Article">
+                      <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--grow filmstrip-thumb--single" role="listitem">
+                        <span class="filmstrip-img-box">
+                          <img src="images/livinggarden.png" referrerpolicy="no-referrer" alt="Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide" loading="lazy" decoding="async">
+                          <span class="filmstrip-tag filmstrip-tag--grow">EPIC GARDENING</span>
+                        </span>
+                        <span class="filmstrip-text-block">
+                          <span class="filmstrip-caption clamp-1">Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide</span>
+                          <span class="filmstrip-desc clamp-2">How breathable containers and proper aeration amendments keep heirloom tomato roots healthy and prevent waterlogging.</span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 5: Tech RSS Feed (Single Full-Width Article Card) -->
+                <div id="culture-panel-tech" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-tech" data-culture-panel="tech" hidden>
+                  <div id="tech-feed-card" class="filmstrip-lane filmstrip-lane--feed theme-red" aria-label="Tech RSS Feature Article">
+                    <div id="tech-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Tech Article">
+                      <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--tech filmstrip-thumb--single" role="listitem">
+                        <span class="filmstrip-img-box">
+                          <img src="images/server.png" referrerpolicy="no-referrer" alt="Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods" loading="lazy" decoding="async">
+                          <span class="filmstrip-tag filmstrip-tag--tech">HACKADAY</span>
+                        </span>
+                        <span class="filmstrip-text-block">
+                          <span class="filmstrip-caption clamp-1">Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods</span>
+                          <span class="filmstrip-desc clamp-2">From 8-bit Sinclair ZX81 keyboard conversions to modern microcontroller sensor arrays and automated relays.</span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Footer matching active tab -->
+              <div class="media-card-foot culture-hub-foot" data-culture-foot="feed">
+                <span class="hud-meta-text">LIVE WORKSHOP LOOP</span>
+                <span class="hud-meta-text">4 SIM NODES</span>
+              </div>
+              <div class="media-card-foot culture-hub-foot" data-culture-foot="art" hidden>
+                <span class="hud-meta-text" id="art-strip-meta">TERRAGEN &bull; PS &bull; BRYCE &bull; APOPHYSIS</span>
+                <span class="hud-meta-text art-counter-text" id="card-art-counter">28 ARCHIVED</span>
+              </div>
+              <div class="media-card-foot culture-hub-foot" data-culture-foot="cma" hidden>
+                <span class="hud-meta-text" id="cma-strip-meta">CLEVELAND MUSEUM OF ART // CC0</span>
+                <span class="hud-meta-text art-counter-text" id="card-cma-counter">OPEN ACCESS</span>
+              </div>
+              <div class="media-card-foot culture-hub-foot" data-culture-foot="grow" hidden>
+                <span class="hud-meta-text" id="grow-source-badge">EPIC GARDENING</span>
+                <span class="hud-meta-text">CLICK TO READ &#8599;</span>
+              </div>
+              <div class="media-card-foot culture-hub-foot" data-culture-foot="tech" hidden>
+                <span class="hud-meta-text" id="tech-source-badge">HACKADAY</span>
+                <span class="hud-meta-text">CLICK TO READ &#8599;</span>
               </div>
             </div>
           </section>
 
-          <!-- Right: PATCH // Grow Bench -->
-          <section id="grow-bench-card" class="bento-card theme-green grow-bench-card grow-agent-card card--interactive" aria-label="PATCH Grow Bench Assistant">
-            <div class="bento-header header-split grow-bench-header">
-              <div class="header-title-group">
-                <span class="dot pulse-dot"></span>
-                <span>PATCH<span class="header-label-ext"> // GROW BENCH</span></span>
-              </div>
-              <div class="header-controls-group">
-                <div class="gb-stepper-group" role="group" aria-label="Chat history navigation">
-                  <button type="button" id="gb-prev-btn" class="gb-step-btn" title="Previous chat" aria-label="Previous chat" disabled>&#8249;</button>
-                  <button type="button" id="gb-next-btn" class="gb-step-btn" title="Next chat" aria-label="Next chat" disabled>&#8250;</button>
-                </div>
-                <button type="button" id="gb-clear-btn" class="hud-badge gb-clear-btn" title="Reset to welcome screen">CLR</button>
-                <button type="button" id="gb-log-btn" class="hud-badge hud-action-badge open-grow-log-modal" title="View full session log" aria-haspopup="dialog" aria-label="Open PATCH session log modal">LOG &#8599;</button>
-              </div>
-            </div>
-
-            <div class="gb-console-layout gb-wrapped-console">
-              <div class="gb-chalkboard-stage">
-                <div class="gb-avatar-left" aria-hidden="true">
-                  <img src="images/patch.png" alt="" class="gb-avatar-img" decoding="async">
-                </div>
-
-                <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
-                  <div class="gb-prompt-echo" id="gb-prompt-echo">&gt; PATCH // READY</div>
-                  <div class="gb-response-body" id="gb-response-body">
-                    <p>Local gardening &amp; networking helper + live Edge AI. Ask anything.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="gb-starter-chips" role="group" aria-label="Quick prompts for PATCH">
-                <button type="button" class="gb-chip-btn" data-patch-chip="joke">Tell a Joke</button>
-                <button type="button" class="gb-chip-btn" data-patch-chip="fact">Random Fact</button>
-                <button type="button" class="gb-chip-btn" data-patch-chip="history">Today in History</button>
-                <button type="button" class="gb-chip-btn" data-patch-chip="shower">Shower Thought</button>
-              </div>
-
-              <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
-                <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH anything..." aria-label="Ask PATCH Grow Bench Assistant">
-                <button type="submit" id="grow-agent-send" class="gb-send-btn">ASK &#8629;</button>
-              </form>
-            </div>
-          </section>
-
-        </div>
-      </section>
-
-      <!-- BAND 3: Consolidated Workshop & Culture Media Band (Live Feed Left | Divider | 2+2 Filmstrip Right) -->
-      <section class="editorial-band media-band reveal-band" aria-label="Workshop and Culture Media">
-        <div class="band-eyebrow">
-          <span class="band-eyebrow-label">WORKSHOP &amp; CULTURE</span>
-          <span class="band-eyebrow-rule" aria-hidden="true"></span>
-        </div>
-
-        <div class="media-grid">
-          <!-- Left: Dedicated Live Ambient Feed Card -->
-          <section id="growth" class="bento-card theme-amber live-feed-card card--passive open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
-            <div class="bento-header header-split live-feed-header">
-              <div class="header-title-group">
-                <span class="dot pulse-dot"></span>
-                <span>AMBIENT FEED</span>
-                <span id="garden-feed-num" class="feed-cam-num">01</span>
-              </div>
-              <div class="header-controls-group">
-                <span id="garden-clock" class="hud-meta-text hud-time">00:00:00</span>
-                <span class="hud-badge hud-action-badge" aria-hidden="true">FULL &#8599;</span>
-              </div>
-            </div>
-            <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
-              <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="auto"></video>
-            </div>
-            <div class="media-card-foot">
-              <span class="hud-meta-text">LIVE WORKSHOP LOOP</span>
-              <span class="hud-meta-text">4 SIM NODES</span>
-            </div>
-          </section>
-
-          <!-- Center Divider (Desktop) -->
-          <div class="media-band-divider" aria-hidden="true"></div>
-
-          <!-- Right: Unified Calm Filmstrip Card (2 Art Cards | 2 Grow & Tech Cards) -->
-          <section id="media-filmstrip-card" class="bento-card card--passive filmstrip-card" aria-label="Art Archive and Grow &amp; Tech Filmstrip">
-            <div class="filmstrip-split">
-
-              <!-- Lane 1: Art Archive (2 Cards: Mine + Museum) -->
-              <div id="archives" class="filmstrip-lane filmstrip-lane--art theme-amber" aria-label="Art Archive Filmstrip">
-                <div class="bento-header header-split filmstrip-lane-header">
-                  <div class="header-title-group">
-                    <span class="dot"></span>
-                    <span id="art-header-label">ART ARCHIVE</span>
-                  </div>
-                  <div class="header-controls-group">
-                    <span class="hud-meta-text" id="art-lane-badge">MINE + CMA</span>
-                    <button type="button" class="hud-badge art-shuffle-btn shuffle-icon-btn" id="card-art-shuffle" title="Shuffle artwork" aria-label="Shuffle artwork">
-                      <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="16 3 21 3 21 8"></polyline>
-                        <line x1="4" y1="20" x2="21" y2="3"></line>
-                        <polyline points="21 16 21 21 16 21"></polyline>
-                        <line x1="15" y1="15" x2="21" y2="21"></line>
-                        <line x1="4" y1="4" x2="9" y2="9"></line>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <div id="art-filmstrip-track" class="filmstrip-track filmstrip-track--2col swipe-surface" role="list" aria-label="Art Archive cards">
-                  <button type="button" class="filmstrip-thumb filmstrip-thumb--art open-archive-modal" role="listitem" data-art-source="local" data-art-index="25" aria-haspopup="dialog" aria-label="View Valerai">
-                    <span class="filmstrip-img-box">
-                      <img src="images/art/Valerai_by_ashtreyhead.jpg" alt="Valerai" loading="lazy" decoding="async">
-                    </span>
-                    <span class="filmstrip-text-block">
-                      <span class="filmstrip-caption clamp-1">Valerai</span>
-                      <span class="filmstrip-sub clamp-1">TERRAGEN + PS</span>
-                    </span>
-                  </button>
-                  <button type="button" class="filmstrip-thumb filmstrip-thumb--art open-archive-modal" role="listitem" data-art-source="local" data-art-index="8" aria-haspopup="dialog" aria-label="View Grimstone">
-                    <span class="filmstrip-img-box">
-                      <img src="images/art/Grimstone_by_ashtreyhead.jpg" alt="Grimstone" loading="lazy" decoding="async">
-                    </span>
-                    <span class="filmstrip-text-block">
-                      <span class="filmstrip-caption clamp-1">Grimstone</span>
-                      <span class="filmstrip-sub clamp-1">TERRAGEN + PS</span>
-                    </span>
-                  </button>
-                </div>
-
-                <div class="filmstrip-lane-foot">
-                  <span class="hud-meta-text" id="art-strip-meta">TERRAGEN &bull; PS &bull; CMA CC0</span>
-                  <span class="hud-meta-text art-counter-text" id="card-art-counter">28 ARCHIVED</span>
-                </div>
-              </div>
-
-              <!-- Internal Lane Divider -->
-              <div class="filmstrip-lane-divider" aria-hidden="true"></div>
-
-              <!-- Lane 2: Grow & Tech Feed (2 Cards: Grow + Tech) -->
-              <div id="daily-feed-card" class="filmstrip-lane filmstrip-lane--feed theme-green" aria-label="Grow and Tech Feed Filmstrip">
-                <div class="bento-header header-split filmstrip-lane-header">
-                  <div class="header-title-group">
-                    <span class="dot"></span>
-                    <span id="daily-feed-header-label">GROW &amp; TECH</span>
-                  </div>
-                  <div class="header-controls-group">
-                    <span class="hud-meta-text" id="feed-lane-badge">LIVE RSS</span>
-                    <button type="button" class="hud-badge feed-shuffle-btn shuffle-icon-btn" id="card-feed-shuffle" title="Next Grow &amp; Tech articles" aria-label="Next Grow and Tech articles">
-                      <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="16 3 21 3 21 8"></polyline>
-                        <line x1="4" y1="20" x2="21" y2="3"></line>
-                        <polyline points="21 16 21 21 16 21"></polyline>
-                        <line x1="15" y1="15" x2="21" y2="21"></line>
-                        <line x1="4" y1="4" x2="9" y2="9"></line>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <div id="feed-filmstrip-track" class="filmstrip-track filmstrip-track--2col swipe-surface" role="list" aria-label="Grow and Tech reading cards">
-                  <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--grow" role="listitem">
-                    <span class="filmstrip-img-box">
-                      <img src="images/livinggarden.png" referrerpolicy="no-referrer" alt="Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide" loading="lazy" decoding="async">
-                      <span class="filmstrip-tag filmstrip-tag--grow">GROW</span>
-                    </span>
-                    <span class="filmstrip-text-block">
-                      <span class="filmstrip-caption clamp-2">Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide</span>
-                    </span>
-                  </a>
-                  <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--tech" role="listitem">
-                    <span class="filmstrip-img-box">
-                      <img src="images/server.png" referrerpolicy="no-referrer" alt="Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods" loading="lazy" decoding="async">
-                      <span class="filmstrip-tag filmstrip-tag--tech">TECH</span>
-                    </span>
-                    <span class="filmstrip-text-block">
-                      <span class="filmstrip-caption clamp-2">Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods</span>
-                    </span>
-                  </a>
-                </div>
-
-                <div class="filmstrip-lane-foot">
-                  <span class="hud-meta-text" id="daily-source-badge">RSS WIRE // STATIC STRIP</span>
-                  <span class="hud-meta-text">CLICK TO READ &#8599;</span>
-                </div>
-              </div>
-
-            </div>
-          </section>
         </div>
       </section>
 
     </main>
   </div>
 
-  <!-- Fixed Bottom Dock: System Status + Integrated Audio Mini-Player -->
+  <!-- Side-Docked PATCH AI Assistant Drawer -->
+  <div id="patch-drawer-backdrop" class="patch-drawer-backdrop" hidden></div>
+  <aside id="patch-drawer" class="patch-drawer theme-green" role="dialog" aria-modal="true" aria-labelledby="patch-drawer-title" aria-hidden="true">
+    <div id="grow-bench-card" class="patch-drawer-inner grow-agent-card">
+      <div class="bento-header header-split grow-bench-header patch-drawer-header">
+        <div class="header-title-group">
+          <span class="dot pulse-dot"></span>
+          <span id="patch-drawer-title">PATCH // GROW BENCH</span>
+        </div>
+        <div class="header-controls-group">
+          <button type="button" id="gb-clear-btn" class="hud-badge gb-clear-btn" title="Reset to welcome screen">CLR</button>
+          <button type="button" id="gb-log-btn" class="hud-badge hud-action-badge open-grow-log-modal" title="View full session log" aria-haspopup="dialog" aria-label="Open PATCH session log modal">LOG &#8599;</button>
+          <button type="button" id="patch-drawer-close" class="close-btn patch-drawer-close" aria-label="Close PATCH drawer">&times;</button>
+        </div>
+      </div>
+
+      <div class="gb-console-layout patch-drawer-body">
+        <div class="gb-chalkboard-stage patch-drawer-stage">
+          <div class="gb-avatar-left" aria-hidden="true">
+            <img src="images/patch.png" alt="" class="gb-avatar-img" decoding="async">
+          </div>
+
+          <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
+            <div class="gb-turn">
+              <div class="gb-prompt-echo">&gt; PATCH // READY</div>
+              <div class="gb-response-body">
+                <p>Local gardening &amp; networking helper + live Edge AI. Ask anything.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gb-starter-chips" role="group" aria-label="Quick prompts for PATCH">
+          <button type="button" class="gb-chip-btn" data-patch-chip="joke">Tell a Joke</button>
+          <button type="button" class="gb-chip-btn" data-patch-chip="fact">Random Fact</button>
+          <button type="button" class="gb-chip-btn" data-patch-chip="history">Today in History</button>
+          <button type="button" class="gb-chip-btn" data-patch-chip="shower">Shower Thought</button>
+        </div>
+
+        <form id="grow-agent-form" class="grow-agent-input-bar" autocomplete="off">
+          <input type="text" id="grow-agent-input" class="gb-prompt-input" placeholder="Ask PATCH anything..." aria-label="Ask PATCH Grow Bench Assistant">
+          <button type="submit" id="grow-agent-send" class="gb-send-btn">ASK &#8629;</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fixed Bottom Dock: System Status + Faint Signal Trace + Integrated Audio Mini-Player -->
   <div class="bottom-dock-shell">
     <footer class="bottom-dock-bar" id="audio-deck-card" aria-label="System Status and YouTube Audio Deck">
       <div class="dock-status-group">
         <span class="status-indicator-dot audio-status-dot" aria-hidden="true"></span>
         <span class="footer-meta">&gt; BENCH ONLINE // COFFEE: NOMINAL // TOMATOES &amp; TRANSISTORS 2026<span class="terminal-cursor" aria-hidden="true"></span></span>
+      </div>
+
+      <div class="dock-signal-slot" aria-hidden="true">
+        <span class="dock-trace"></span>
       </div>
 
       <div class="dock-audio-player">
@@ -808,6 +936,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=56"></script>
+  <script src="js/main.js?v=58.3"></script>
 </body>
 </html>
