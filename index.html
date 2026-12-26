@@ -16,7 +16,7 @@
   <meta property="og:description" content="Growing ideas, building technology, and sharing knowledge. Web development, retro computing, 3D archives, and heirloom tomatoes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomatoesandtransistors.com/">
-  <meta property="og:image" content="https://tomatoesandtransistors.com/images/HeroBan.png">
+  <meta property="og:image" content="https://tomatoesandtransistors.com/images/site/HeroBan.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Icons & Web App Manifest -->
@@ -27,10 +27,10 @@
   <meta name="apple-mobile-web-app-title" content="Tomatoes &amp; Transistors">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Fonts: Teko (Display) + Barlow (UI/Body) + JetBrains Mono (Telemetry) -->
+  <!-- Fonts: Teko (Display) + IBM Plex Sans (UI/Body) + IBM Plex Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -44,7 +44,7 @@
         "description": "The personal workshop, web development dashboard, 3D render archive, and indoor gardening hub of Paul Keys.",
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://tomatoesandtransistors.com/images/HeroBan.png"
+          "url": "https://tomatoesandtransistors.com/images/site/HeroBan.png"
         },
         "author": {
           "@id": "https://tomatoesandtransistors.com/#person"
@@ -55,7 +55,7 @@
         "@id": "https://tomatoesandtransistors.com/#person",
         "name": "Paul Keys",
         "url": "https://tomatoesandtransistors.com/",
-        "image": "https://tomatoesandtransistors.com/images/ABthumb.png",
+        "image": "https://tomatoesandtransistors.com/images/site/ABthumb.png",
         "jobTitle": "Networking Student & Tinkerer",
         "sameAs": [
           "https://www.linkedin.com/in/paul-keys-077687a3/",
@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=58.3">
+  <link rel="stylesheet" href="css/style.css?v=59.0">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -144,18 +144,18 @@
     </div>
   </div>
 
-  <!-- Editorial Bands Main Content (Full-Viewport 2-Band / 4-Card Cockpit) -->
+  <!-- Editorial Bands Main Content (3-Band Workshop & Portfolio Layout) -->
   <div class="dashboard-wrapper">
     <main class="editorial-stack">
 
-      <!-- BAND 1: 60/40 Bento Top Row (Hero Banner Left + Featured Project Right) -->
-      <section class="editorial-band hero-bento-band" aria-label="Hero and Featured Project">
+      <!-- BAND 1: Above-the-Fold Identity (Hero Banner Left + Live Ambient Feed Right) -->
+      <section class="editorial-band hero-bento-band" aria-label="Hero and Live Ambient Feed">
         <div class="hero-bento-grid">
 
-          <!-- Left (60%): Hero Banner -->
+          <!-- Left (~61%): Hero Banner -->
           <header class="hero-banner-card" aria-label="Tomatoes &amp; Transistors Hero">
             <div class="hero-banner-bg" aria-hidden="true">
-              <img src="images/HeroBan.png" alt="" class="hero-banner-img" fetchpriority="high">
+              <img src="images/site/HeroBan.png" alt="" class="hero-banner-img" fetchpriority="high">
               <div class="hero-banner-scrim"></div>
             </div>
 
@@ -174,7 +174,7 @@
               <div class="hero-scanline-rule" aria-hidden="true"></div>
 
               <div id="about-card" class="hero-bio-strip open-about-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full biography for Paul Keys">
-                <img src="images/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
+                <img src="images/site/ABthumb.png" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
                 <div class="identity-bio-meta">
                   <div class="identity-name-row">
                     <span class="hero-bio-name">Paul Keys</span>
@@ -183,13 +183,51 @@
                     </span>
                     <span class="hero-bio-link" aria-hidden="true">BIO <span class="hero-bio-arrow">&#8599;</span></span>
                   </div>
-                  <div class="about-role-sub">Networking Student &bull; Ex-Avionics/Diesel</div>
+                  <div class="about-role-sub">Networking Student &bull; Ex-Avionics &amp; Diesel &bull; Hardware &amp; Web</div>
                 </div>
               </div>
             </div>
           </header>
 
-          <!-- Right (40%): Single-Preview Featured Project Card -->
+          <!-- Right (~39%): Dedicated Live Ambient Feed Window -->
+          <section class="bento-card theme-amber card--hero ambient-feed-card" aria-label="Live Workshop Ambient Feed">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot pulse-dot"></span>
+                <span>AMBIENT FEED<span class="header-label-ext"> // LIVE</span></span>
+              </div>
+              <div class="header-controls-group">
+                <span id="garden-clock" class="hud-meta-text hud-time">00:00:00</span>
+                <button type="button" class="hud-badge hud-action-badge open-garden-modal" title="Open Ambient Feed full view" aria-haspopup="dialog">FEED <span id="garden-feed-num" class="feed-cam-num">01</span> &#8599;</button>
+              </div>
+            </div>
+
+            <div id="growth" class="culture-ambient-bay open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
+              <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
+                <video id="card-feed-video" class="live-feed-video" src="media/growroom_2.mp4" autoplay muted loop playsinline preload="auto"></video>
+              </div>
+            </div>
+
+            <div class="media-card-foot">
+              <span class="hud-meta-text">LIVE WORKSHOP LOOP</span>
+              <span class="hud-meta-text">4 SIM NODES &bull; CLICK TO EXPAND</span>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+      <!-- BAND 2: Projects, Home Net Lab & Bench Capabilities (Portfolio / Job Search Row) -->
+      <section class="editorial-band portfolio-band reveal-band" aria-label="Featured Projects, Networking Lab, and Capabilities">
+        <div class="band-rail">
+          <span class="band-rail-title">01 // PROJECTS, LABS &amp; CAPABILITIES</span>
+          <span class="band-rail-line" aria-hidden="true"></span>
+          <span class="band-rail-meta">TARGETING IT &bull; NETWORKING &bull; HARDWARE &bull; QA</span>
+        </div>
+
+        <div class="portfolio-grid">
+
+          <!-- Card 1: Featured Project -->
           <article id="projects" class="bento-card theme-red featured-project-card card--hero" aria-label="Featured Project: Zero-Framework Telemetry Dashboard">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -197,14 +235,14 @@
                 <span>WORKBENCH<span class="header-label-ext"> // FEATURED</span></span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V58.3</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V59.0</span>
               </div>
             </div>
 
             <div class="featured-project-console">
               <div class="featured-project-thumbs">
                 <button type="button" class="featured-project-media open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Architecture and main.js">
-                  <img src="images/VS_Dual.png" alt="VS Code editor showing Tomatoes &amp; Transistors main.js" class="featured-project-img" decoding="async">
+                  <img src="images/projects/VS_Dual.png" alt="VS Code editor showing Tomatoes &amp; Transistors main.js" class="featured-project-img" decoding="async">
                 </button>
               </div>
 
@@ -220,187 +258,221 @@
             </div>
 
             <div class="featured-project-footer">
-              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="github-footer-link" title="View repository on GitHub">VIEW REPOSITORY &#8599;</a>
+              <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" class="github-footer-link" title="View repository on GitHub">VIEW REPOSITORY &#8599;</a>
               <button type="button" class="hud-badge hud-action-badge open-project-modal" aria-haspopup="dialog">CASE STUDY &#8599;</button>
+            </div>
+          </article>
+
+          <!-- Card 2: Dedicated Home Net Lab Topology -->
+          <article id="netlab-section" class="bento-card theme-blue card--interactive netlab-card" aria-label="Home Network Switch and Router Lab">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>NET LAB<span class="header-label-ext"> // TOPOLOGY</span></span>
+              </div>
+              <div class="header-controls-group">
+                <span class="hud-badge hud-badge--muted">IN PROGRESS</span>
+              </div>
+            </div>
+
+            <div id="network-lab-card" class="net-lab-bay">
+              <div class="net-lab-schematic" aria-label="Planned home network topology">
+                <div class="net-lab-row net-lab-row--endpoints">
+                  <div class="net-node-chip">
+                    <span class="net-node-led"></span>
+                    <span class="net-node-name">PAUL PC</span>
+                    <span class="net-node-sub">MSI THIN // ETH</span>
+                  </div>
+                  <div class="net-node-chip">
+                    <span class="net-node-led"></span>
+                    <span class="net-node-name">DANA PC</span>
+                    <span class="net-node-sub">WORKSTATION // ETH</span>
+                  </div>
+                </div>
+
+                <div class="net-lab-trace" aria-hidden="true">
+                  <span class="net-trace-line"></span>
+                  <span class="net-trace-tag">CAT6 // LAN</span>
+                  <span class="net-trace-line"></span>
+                </div>
+
+                <div class="net-lab-row">
+                  <div class="net-node-chip net-node-chip--core">
+                    <span class="net-node-led"></span>
+                    <span class="net-node-name">MANAGED SWITCH</span>
+                    <span class="net-node-sub">VLAN &bull; TRUNK &bull; PORT LAB</span>
+                  </div>
+                </div>
+
+                <div class="net-lab-trace" aria-hidden="true">
+                  <span class="net-trace-line"></span>
+                  <span class="net-trace-tag">UPLINK</span>
+                  <span class="net-trace-line"></span>
+                </div>
+
+                <div class="net-lab-row">
+                  <div class="net-node-chip net-node-chip--wan">
+                    <span class="net-node-led"></span>
+                    <span class="net-node-name">ROUTER &rarr; TEC FIBER</span>
+                    <span class="net-node-sub">1 GBPS WAN GATEWAY</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="net-lab-note">
+                Documenting the physical switch build, cable runs, and subnet/VLAN lab connecting both workstations through the switch and router.
+              </p>
+            </div>
+
+            <div class="media-card-foot">
+              <span class="hud-meta-text">HOME LAB SCHEMATIC</span>
+              <span class="hud-meta-text">VLAN &bull; SUBNETTING</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Bench Capabilities & Experience Summary -->
+          <article id="capabilities-card" class="bento-card theme-green card--interactive capabilities-card" aria-label="Technical Capabilities and Experience">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>CAPABILITIES<span class="header-label-ext"> // BENCH</span></span>
+              </div>
+              <div class="header-controls-group">
+                <span class="hud-meta-text">DSCC STUDENT</span>
+              </div>
+            </div>
+
+            <div class="capabilities-bay">
+              <div class="cap-group">
+                <div class="cap-group-label cap-label--blue">NETWORKING &amp; IT</div>
+                <p class="cap-group-text">VLANs, subnetting, routing &amp; switching, WAN diagnostics, DNS/CNAME, Windows &amp; Linux troubleshooting.</p>
+              </div>
+
+              <div class="cap-group">
+                <div class="cap-group-label cap-label--amber">HARDWARE &amp; FIELD SYSTEMS</div>
+                <p class="cap-group-text">Fighter-jet avionics background, Zebra Technologies hardware repair, and 15 years diagnosing diesel &amp; electrical systems.</p>
+              </div>
+
+              <div class="cap-group">
+                <div class="cap-group-label cap-label--green">WEB, CODE &amp; EDGE AI</div>
+                <p class="cap-group-text">Zero-framework HTML5, CSS Grid &amp; vanilla ES6 JS, Git/GitHub Pages, Cloudflare Workers, and remote AI evaluation.</p>
+              </div>
+            </div>
+
+            <div class="media-card-foot">
+              <span class="hud-meta-text">HANDS-ON TROUBLESHOOTER</span>
+              <button type="button" class="hud-badge hud-action-badge open-about-modal" aria-haspopup="dialog">FULL BIO &#8599;</button>
             </div>
           </article>
 
         </div>
       </section>
 
-      <!-- BAND 2: 60/40 Folder-Tabbed Systems & Culture Band -->
-      <section class="editorial-band systems-band reveal-band" aria-label="Telemetry, Net Lab, and Workshop Culture">
+      <!-- BAND 3: Live Telemetry & 4-Tab Archives/Culture Hub -->
+      <section class="editorial-band systems-band reveal-band" aria-label="Live Telemetry and Workshop Culture">
+        <div class="band-rail">
+          <span class="band-rail-title">02 // LIVE TELEMETRY &amp; ARCHIVES</span>
+          <span class="band-rail-line" aria-hidden="true"></span>
+          <span class="band-rail-meta">REAL-TIME REPO &bull; WAN PROBE &bull; ART &amp; READING</span>
+        </div>
+
         <div class="systems-grid">
 
-          <!-- Left (60%): Folder-Tabbed Telemetry & Net Lab Hub -->
-          <section id="telemetry-hub-card" class="bento-card theme-red folder-card telemetry-hub-card card--interactive" data-active-tab="telemetry" aria-label="GitHub, Network Telemetry, and Home Net Lab">
-            <div class="folder-tab-bar">
-              <div class="folder-tabs" role="tablist" aria-label="Telemetry and Lab views">
-                <button type="button" class="folder-tab is-active" id="tele-tab-telemetry" role="tab" aria-selected="true" aria-controls="tele-panel-telemetry" data-tele-tab="telemetry">
-                  <span class="tab-dot tab-dot--red" aria-hidden="true"></span>
-                  <span>GIT &amp; NET</span>
-                </button>
-                <button type="button" class="folder-tab" id="tele-tab-netlab" role="tab" aria-selected="false" aria-controls="tele-panel-netlab" data-tele-tab="netlab">
-                  <span class="tab-dot tab-dot--blue" aria-hidden="true"></span>
-                  <span>NET LAB</span>
-                </button>
+          <!-- Left (~58%): Live GitHub & Network Telemetry Card -->
+          <section id="telemetry-hub-card" class="bento-card theme-red telemetry-hub-card card--interactive" aria-label="GitHub and Network Telemetry">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>LIVE TELEMETRY<span class="header-label-ext"> // GIT &amp; NETWORK</span></span>
               </div>
-
-              <div class="folder-tab-controls">
-                <span class="hud-meta-text net-status-text" id="net-status-badge" data-tele-ctrl="telemetry">MASKED</span>
-                <span class="hud-badge hud-badge--muted" data-tele-ctrl="netlab" hidden>IN PROGRESS</span>
+              <div class="header-controls-group">
+                <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
               </div>
             </div>
 
-            <div class="folder-card-body">
-              <!-- Tab 1: GitHub + Network Telemetry -->
-              <div id="tele-panel-telemetry" class="folder-panel is-active" role="tabpanel" aria-labelledby="tele-tab-telemetry" data-tele-panel="telemetry">
-                <div class="telemetry-dual-grid">
-                  <!-- Left Bay: GitHub Commits + Language Telemetry -->
-                  <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
-                    <div class="bento-terminal" id="github-feed-content">
-                      Syncing repository telemetry...
-                    </div>
-                    <div class="github-card-footer">
-                      <a href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">VIEW REPOSITORY ON GITHUB &#8599;</a>
-                      <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
-                    </div>
-                  </div>
-
-                  <!-- Right Bay: Decluttered Network & Client Telemetry -->
-                  <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
-                    <div class="net-telemetry-box">
-                      <!-- Top Row: WAN IP + Actions -->
-                      <div class="net-wan-row net-wan-inline">
-                        <div class="net-wan-meta">
-                          <span class="net-field-label">VISITOR WAN IP</span>
-                          <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
-                        </div>
-                        <div class="net-wan-actions">
-                          <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
-                          <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
-                          <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" disabled title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
-                        </div>
-                      </div>
-
-                      <!-- Hairline Uplink Meter -->
-                      <div class="net-signal-strip" aria-live="polite">
-                        <div class="net-signal-meta">
-                          <span class="net-field-label">UPLINK</span>
-                          <span class="net-signal-status" id="net-signal-label">STANDBY</span>
-                        </div>
-                        <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
-                          <div class="net-signal-fill" id="net-signal-fill"></div>
-                        </div>
-                      </div>
-
-                      <!-- Primary Metrics (Borderless 2-Col) -->
-                      <div class="net-stats-grid net-stats-primary">
-                        <div class="net-stat-cell">
-                          <span class="net-stat-label">EDGE PING</span>
-                          <span class="net-stat-val net-stat-val--hero" id="net-ping-val">Probing...</span>
-                        </div>
-                        <div class="net-stat-cell">
-                          <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
-                          <span class="net-stat-val" id="net-link-val">Detecting...</span>
-                        </div>
-                      </div>
-
-                      <!-- On-Demand Lookup Details (Hidden until LOOKUP is clicked) -->
-                      <div class="net-stats-grid net-lookup-details" id="net-lookup-details">
-                        <div class="net-stat-cell">
-                          <span class="net-stat-label">ISP / ASN</span>
-                          <span class="net-stat-val" id="net-isp-val">On-demand</span>
-                        </div>
-                        <div class="net-stat-cell">
-                          <span class="net-stat-label">LOCATION</span>
-                          <span class="net-stat-val" id="net-loc-val">Masked</span>
-                        </div>
-                      </div>
-
-                      <!-- Quiet Single-Line Client Strip -->
-                      <div class="net-client-strip" aria-label="Client environment">
-                        <span id="net-client-val">Detecting...</span>
-                        <span class="net-sep" aria-hidden="true">&middot;</span>
-                        <span id="net-env-val">Detecting...</span>
-                        <span class="net-sep" aria-hidden="true">&middot;</span>
-                        <span id="net-hw-val">Detecting...</span>
-                        <span class="net-sep" aria-hidden="true">&middot;</span>
-                        <span id="net-proto-val">Detecting...</span>
-                      </div>
-                    </div>
-                  </div>
+            <div class="telemetry-dual-grid">
+              <!-- Left Bay: GitHub Commits + Language Telemetry -->
+              <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
+                <div class="bento-terminal" id="github-feed-content">
+                  Syncing repository telemetry...
+                </div>
+                <div class="github-card-footer">
+                  <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)">VIEW REPOSITORY ON GITHUB &#8599;</a>
+                  <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
                 </div>
               </div>
 
-              <!-- Tab 2: Home Network Switch & Router Lab -->
-              <div id="tele-panel-netlab" class="folder-panel" role="tabpanel" aria-labelledby="tele-tab-netlab" data-tele-panel="netlab" hidden>
-                <div id="network-lab-card" class="net-lab-bay">
-                  <div class="net-lab-schematic" aria-label="Planned home network topology">
-                    <div class="net-lab-row net-lab-row--endpoints">
-                      <div class="net-node-chip">
-                        <span class="net-node-led"></span>
-                        <span class="net-node-name">PAUL PC</span>
-                        <span class="net-node-sub">MSI THIN // ETH</span>
-                      </div>
-                      <div class="net-node-chip">
-                        <span class="net-node-led"></span>
-                        <span class="net-node-name">DANA PC</span>
-                        <span class="net-node-sub">WORKSTATION // ETH</span>
-                      </div>
+              <!-- Right Bay: Decluttered Network & Client Telemetry -->
+              <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
+                <div class="net-telemetry-box">
+                  <!-- Top Row: WAN IP + Actions -->
+                  <div class="net-wan-row net-wan-inline">
+                    <div class="net-wan-meta">
+                      <span class="net-field-label">VISITOR WAN IP</span>
+                      <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
                     </div>
-
-                    <div class="net-lab-trace" aria-hidden="true">
-                      <span class="net-trace-line"></span>
-                      <span class="net-trace-tag">CAT6 // LAN</span>
-                      <span class="net-trace-line"></span>
-                    </div>
-
-                    <div class="net-lab-row">
-                      <div class="net-node-chip net-node-chip--core">
-                        <span class="net-node-led"></span>
-                        <span class="net-node-name">MANAGED SWITCH</span>
-                        <span class="net-node-sub">VLAN &bull; TRUNK &bull; PORT LAB</span>
-                      </div>
-                    </div>
-
-                    <div class="net-lab-trace" aria-hidden="true">
-                      <span class="net-trace-line"></span>
-                      <span class="net-trace-tag">UPLINK</span>
-                      <span class="net-trace-line"></span>
-                    </div>
-
-                    <div class="net-lab-row">
-                      <div class="net-node-chip net-node-chip--wan">
-                        <span class="net-node-led"></span>
-                        <span class="net-node-name">ROUTER &rarr; TEC FIBER</span>
-                        <span class="net-node-sub">1 GBPS WAN GATEWAY</span>
-                      </div>
+                    <div class="net-wan-actions">
+                      <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
+                      <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
+                      <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" disabled title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
                     </div>
                   </div>
 
-                  <p class="net-lab-note">
-                    Documenting the physical switch build, cable runs, and subnet/VLAN lab connecting both workstations through the switch and router.
-                  </p>
-                </div>
+                  <!-- Hairline Uplink Meter -->
+                  <div class="net-signal-strip" aria-live="polite">
+                    <div class="net-signal-meta">
+                      <span class="net-field-label">UPLINK</span>
+                      <span class="net-signal-status" id="net-signal-label">STANDBY</span>
+                    </div>
+                    <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
+                      <div class="net-signal-fill" id="net-signal-fill"></div>
+                    </div>
+                  </div>
 
-                <div class="media-card-foot">
-                  <span class="hud-meta-text">HOME LAB TOPOLOGY</span>
-                  <span class="hud-meta-text">STATIC PREVIEW</span>
+                  <!-- Primary Metrics (Borderless 2-Col) -->
+                  <div class="net-stats-grid net-stats-primary">
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">EDGE PING</span>
+                      <span class="net-stat-val net-stat-val--hero" id="net-ping-val">Probing...</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
+                      <span class="net-stat-val" id="net-link-val">Detecting...</span>
+                    </div>
+                  </div>
+
+                  <!-- On-Demand Lookup Details (Hidden until LOOKUP is clicked) -->
+                  <div class="net-stats-grid net-lookup-details" id="net-lookup-details">
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">ISP / ASN</span>
+                      <span class="net-stat-val" id="net-isp-val">On-demand</span>
+                    </div>
+                    <div class="net-stat-cell">
+                      <span class="net-stat-label">LOCATION</span>
+                      <span class="net-stat-val" id="net-loc-val">Masked</span>
+                    </div>
+                  </div>
+
+                  <!-- Quiet Single-Line Client Strip -->
+                  <div class="net-client-strip" aria-label="Client environment">
+                    <span id="net-client-val">Detecting...</span>
+                    <span class="net-sep" aria-hidden="true">&middot;</span>
+                    <span id="net-env-val">Detecting...</span>
+                    <span class="net-sep" aria-hidden="true">&middot;</span>
+                    <span id="net-hw-val">Detecting...</span>
+                    <span class="net-sep" aria-hidden="true">&middot;</span>
+                    <span id="net-proto-val">Detecting...</span>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- Right (40%): 5-Tab Folder-Tabbed Workshop & Culture Hub -->
-          <section id="media-filmstrip-card" class="bento-card theme-amber folder-card card--passive filmstrip-card culture-hub-card" data-active-tab="feed" aria-label="Workshop and Culture Hub">
+          <!-- Right (~42%): 4-Tab Archives & Reading Hub (ART, CMA, GROW, TECH) -->
+          <section id="media-filmstrip-card" class="bento-card theme-amber folder-card card--passive filmstrip-card culture-hub-card" data-active-tab="art" aria-label="Archives and Reading Hub">
             <div class="folder-tab-bar culture-tab-bar">
-              <div class="folder-tabs culture-tabs" role="tablist" aria-label="Workshop and Culture topics">
-                <button type="button" class="folder-tab is-active" id="culture-tab-feed" role="tab" aria-selected="true" aria-controls="culture-panel-feed" data-culture-tab="feed">
-                  <span class="tab-dot tab-dot--amber pulse-dot" aria-hidden="true"></span>
-                  <span>FEED</span>
-                </button>
-                <button type="button" class="folder-tab" id="culture-tab-art" role="tab" aria-selected="false" aria-controls="culture-panel-art" data-culture-tab="art">
+              <div class="folder-tabs culture-tabs" role="tablist" aria-label="Archives and Reading topics">
+                <button type="button" class="folder-tab is-active" id="culture-tab-art" role="tab" aria-selected="true" aria-controls="culture-panel-art" data-culture-tab="art">
                   <span class="tab-dot tab-dot--amber" aria-hidden="true"></span>
                   <span>ART</span>
                 </button>
@@ -419,12 +491,8 @@
               </div>
 
               <div class="folder-tab-controls">
-                <!-- Context controls: FEED tab -->
-                <span id="garden-clock" class="hud-meta-text hud-time" data-culture-ctrl="feed">00:00:00</span>
-                <button type="button" class="hud-badge hud-action-badge open-garden-modal" data-culture-ctrl="feed" title="Open Ambient Feed full view" aria-haspopup="dialog">FEED <span id="garden-feed-num" class="feed-cam-num">01</span> &#8599;</button>
-
                 <!-- Context control: ART tab -->
-                <button type="button" class="hud-badge art-shuffle-btn shuffle-icon-btn" id="card-art-shuffle" data-culture-ctrl="art" title="Next personal artwork" aria-label="Next personal artwork" hidden>
+                <button type="button" class="hud-badge art-shuffle-btn shuffle-icon-btn" id="card-art-shuffle" data-culture-ctrl="art" title="Next personal artwork" aria-label="Next personal artwork">
                   <svg class="art-shuffle-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="16 3 21 3 21 8"></polyline>
                     <line x1="4" y1="20" x2="21" y2="3"></line>
@@ -471,17 +539,8 @@
 
             <div class="folder-card-body">
               <div class="culture-carousel-stage">
-                <!-- Tab 1: Ambient Feed -->
-                <div id="culture-panel-feed" class="culture-panel is-active" role="tabpanel" aria-labelledby="culture-tab-feed" data-culture-panel="feed">
-                  <div id="growth" class="culture-ambient-bay open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
-                    <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
-                      <video id="card-feed-video" class="live-feed-video" src="images/growroom_2.mp4" autoplay muted loop playsinline preload="auto"></video>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Tab 2: Personal Art Gallery (Single Full-Width Feature Card) -->
-                <div id="culture-panel-art" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-art" data-culture-panel="art" hidden>
+                <!-- Tab 1: Personal Art Gallery (Default Active) -->
+                <div id="culture-panel-art" class="culture-panel is-active" role="tabpanel" aria-labelledby="culture-tab-art" data-culture-panel="art">
                   <div id="archives" class="filmstrip-lane filmstrip-lane--art theme-amber" aria-label="Personal Art Gallery">
                     <div id="art-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Personal Artwork">
                       <button type="button" class="filmstrip-thumb filmstrip-thumb--art filmstrip-thumb--single open-archive-modal" role="listitem" data-art-source="local" data-art-index="25" aria-haspopup="dialog" aria-label="View Valerai">
@@ -498,7 +557,7 @@
                   </div>
                 </div>
 
-                <!-- Tab 3: Cleveland Museum of Art (Single Full-Width Feature Card) -->
+                <!-- Tab 2: Cleveland Museum of Art -->
                 <div id="culture-panel-cma" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-cma" data-culture-panel="cma" hidden>
                   <div id="cma-gallery" class="filmstrip-lane filmstrip-lane--cma theme-amber" aria-label="Cleveland Museum of Art Collection">
                     <div id="cma-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Cleveland Museum of Art Piece">
@@ -516,13 +575,13 @@
                   </div>
                 </div>
 
-                <!-- Tab 4: Grow RSS Feed (Single Full-Width Article Card) -->
+                <!-- Tab 3: Grow RSS Feed -->
                 <div id="culture-panel-grow" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-grow" data-culture-panel="grow" hidden>
                   <div id="grow-feed-card" class="filmstrip-lane filmstrip-lane--feed theme-green" aria-label="Grow RSS Feature Article">
                     <div id="grow-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Grow Article">
                       <a href="https://www.epicgardening.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--grow filmstrip-thumb--single" role="listitem">
                         <span class="filmstrip-img-box">
-                          <img src="images/livinggarden.png" referrerpolicy="no-referrer" alt="Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide" loading="lazy" decoding="async">
+                          <img src="images/feeds/livinggarden.png" referrerpolicy="no-referrer" alt="Soil Perlite Ratios, Fabric Pots &amp; Root Zone Drainage Guide" loading="lazy" decoding="async">
                           <span class="filmstrip-tag filmstrip-tag--grow">EPIC GARDENING</span>
                         </span>
                         <span class="filmstrip-text-block">
@@ -534,13 +593,13 @@
                   </div>
                 </div>
 
-                <!-- Tab 5: Tech RSS Feed (Single Full-Width Article Card) -->
+                <!-- Tab 4: Tech RSS Feed -->
                 <div id="culture-panel-tech" class="culture-panel" role="tabpanel" aria-labelledby="culture-tab-tech" data-culture-panel="tech" hidden>
                   <div id="tech-feed-card" class="filmstrip-lane filmstrip-lane--feed theme-red" aria-label="Tech RSS Feature Article">
                     <div id="tech-filmstrip-track" class="filmstrip-track filmstrip-track--1col swipe-surface" role="list" aria-label="Featured Tech Article">
                       <a href="https://hackaday.com/" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb filmstrip-thumb--tech filmstrip-thumb--single" role="listitem">
                         <span class="filmstrip-img-box">
-                          <img src="images/server.png" referrerpolicy="no-referrer" alt="Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods" loading="lazy" decoding="async">
+                          <img src="images/feeds/server.png" referrerpolicy="no-referrer" alt="Building Custom Environmental Telemetry Nodes &amp; Retro Hardware Mods" loading="lazy" decoding="async">
                           <span class="filmstrip-tag filmstrip-tag--tech">HACKADAY</span>
                         </span>
                         <span class="filmstrip-text-block">
@@ -554,11 +613,7 @@
               </div>
 
               <!-- Dynamic Footer matching active tab -->
-              <div class="media-card-foot culture-hub-foot" data-culture-foot="feed">
-                <span class="hud-meta-text">LIVE WORKSHOP LOOP</span>
-                <span class="hud-meta-text">4 SIM NODES</span>
-              </div>
-              <div class="media-card-foot culture-hub-foot" data-culture-foot="art" hidden>
+              <div class="media-card-foot culture-hub-foot" data-culture-foot="art">
                 <span class="hud-meta-text" id="art-strip-meta">TERRAGEN &bull; PS &bull; BRYCE &bull; APOPHYSIS</span>
                 <span class="hud-meta-text art-counter-text" id="card-art-counter">28 ARCHIVED</span>
               </div>
@@ -577,6 +632,21 @@
             </div>
           </section>
 
+        </div>
+      </section>
+
+      <!-- Closing Recruiter / Workshop Contact Strip -->
+      <section class="editorial-band bench-cta-band reveal-band" aria-label="Contact Paul Keys">
+        <div class="bento-card card--passive bench-cta-strip">
+          <div class="bench-cta-copy">
+            <span class="bench-cta-kicker">OPEN TO WORK // WEST TENNESSEE &amp; REMOTE</span>
+            <p class="bench-cta-line">Looking for a hands-on troubleshooter for IT, networking, hardware support, or technical QA? Let&rsquo;s talk.</p>
+          </div>
+          <div class="bench-cta-actions">
+            <button type="button" class="hero-cta-pill hero-cta-pill--primary open-contact-modal" aria-haspopup="dialog">GET IN TOUCH</button>
+            <a href="https://www.linkedin.com/in/paul-keys-077687a3/" target="_blank" rel="noopener noreferrer" class="hero-cta-pill">LINKEDIN &#8599;</a>
+            <a href="https://github.com/PaulBKeys" target="_blank" rel="noopener noreferrer" class="hero-cta-pill">GITHUB &#8599;</a>
+          </div>
         </div>
       </section>
 
@@ -602,7 +672,7 @@
       <div class="gb-console-layout patch-drawer-body">
         <div class="gb-chalkboard-stage patch-drawer-stage">
           <div class="gb-avatar-left" aria-hidden="true">
-            <img src="images/patch.png" alt="" class="gb-avatar-img" decoding="async">
+            <img src="images/site/patch.png" alt="" class="gb-avatar-img" decoding="async">
           </div>
 
           <div id="grow-agent-screen" class="grow-agent-screen" aria-live="polite">
@@ -644,7 +714,7 @@
 
       <div class="dock-audio-player">
         <div class="yt-track-row">
-          <img src="images/HeroBan.png" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb" decoding="async">
+          <img src="images/site/HeroBan.png" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb" decoding="async">
           <div class="yt-track-meta">
             <div class="yt-track-title clamp-1" id="yt-track-title">T&amp;T Workshop Mix</div>
             <div class="yt-track-subline">
@@ -718,7 +788,7 @@
       </div>
       <div class="modal-body profile-layout">
         <div class="profile-img-frame">
-          <img src="images/abmethumb.png" alt="Paul Keys" class="modal-img-full" loading="lazy" decoding="async">
+          <img src="images/site/abmethumb.png" alt="Paul Keys" class="modal-img-full" loading="lazy" decoding="async">
         </div>
         <div class="modal-text">
           <h3 class="modal-bio-headline">Lifelong Tinkerer, Troubleshooter &amp; Systems Builder</h3>
@@ -754,7 +824,7 @@
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame swipe-surface" id="modal-project-touch">
-          <img id="modal-project-img" src="images/VS_Dual.png" alt="VS Code editor showing main.js" loading="lazy" decoding="async">
+          <img id="modal-project-img" src="images/projects/VS_Dual.png" alt="VS Code editor showing main.js" loading="lazy" decoding="async">
         </div>
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous screenshot">&#10094;</button>
@@ -815,7 +885,7 @@
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame crt-viewport live-feed-stage swipe-surface" id="modal-garden-stage">
-          <video id="modal-feed-video" class="live-feed-video" src="images/growroom_2.mp4" muted loop playsinline preload="none"></video>
+          <video id="modal-feed-video" class="live-feed-video" src="media/growroom_2.mp4" muted loop playsinline preload="none"></video>
         </div>
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-garden-prev" aria-label="Previous feed">&#10094;</button>
@@ -837,7 +907,7 @@
           <span class="title modal-title-red" id="github-modal-title">// GITHUB REPOSITORY // LAST 10 UPDATES</span>
         </div>
         <div class="modal-header-controls">
-          <a id="github-modal-repo-badge" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
+          <a id="github-modal-repo-badge" href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" class="hud-badge hud-link-badge" title="Open GitHub Repository">LIVE REPO &#8599;</a>
           <button type="button" class="close-btn" aria-label="Close modal">&times;</button>
         </div>
       </div>
@@ -846,7 +916,7 @@
           <div class="github-modal-repo-row">
             <div class="github-modal-repo-id">
               <span class="github-modal-label">ACTIVE REPOSITORY</span>
-              <span id="github-modal-repo-name" class="github-modal-repo-path">PaulBKeys / Tomatoes-and-Transitors</span>
+              <span id="github-modal-repo-name" class="github-modal-repo-path">PaulBKeys / Tomatoes-and-Transistors</span>
             </div>
             <div class="github-modal-meta-badges">
               <span id="github-modal-count" class="hud-badge">10 COMMITS</span>
@@ -864,8 +934,8 @@
         </div>
 
         <div class="github-modal-footer">
-          <a id="github-modal-repo-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors" target="_blank" rel="noopener noreferrer" class="modal-action-link">Open Full Repository &rarr;</a>
-          <a id="github-modal-commits-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transitors/commits/main" target="_blank" rel="noopener noreferrer" class="modal-action-link">View Full Commit History &rarr;</a>
+          <a id="github-modal-repo-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" class="modal-action-link">Open Full Repository &rarr;</a>
+          <a id="github-modal-commits-link" href="https://github.com/PaulBKeys/Tomatoes-and-Transistors/commits/main" target="_blank" rel="noopener noreferrer" class="modal-action-link">View Full Commit History &rarr;</a>
         </div>
       </div>
     </div>
@@ -936,6 +1006,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=58.3"></script>
+  <script src="js/main.js?v=59.0"></script>
 </body>
 </html>

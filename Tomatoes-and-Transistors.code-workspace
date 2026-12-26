@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "name": "Tomatoes & Transistors",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": false,
+    "files.exclude": {
+      "**/.git": true
+    }
+  }
+}

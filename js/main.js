@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V58.3 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V59.0 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -31,9 +31,9 @@ const SITE_CONFIG = {
   },
 
   github: {
-    repoLabel: 'PaulBKeys / Tomatoes-and-Transitors',
-    repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors',
-    apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transitors',
+    repoLabel: 'PaulBKeys / Tomatoes-and-Transistors',
+    repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors',
+    apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transistors',
     commitLimit: 10,
     defaultLangSplit: { html: 18, css: 40, js: 42 },
     fallbackCommits: [
@@ -42,21 +42,21 @@ const SITE_CONFIG = {
         hash: '9dd8b87',
         msg: 'V51: Compact desktop & tablet scale, trim Hero/Media heights & limit Git feed to 3 commits',
         author: 'PaulBKeys',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       },
       {
         dateStr: '1d ago',
         hash: '813cbc8',
         msg: 'V50: Compact Telemetry grid, lock IP lookup height, scrub copy & add PATCH openers',
         author: 'PaulBKeys',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       },
       {
         dateStr: '2d ago',
         hash: '745ded4',
         msg: 'Hotfix_V49.2: Stack PATCH chalkboard & wrap/limit Telemetry commits to 3 on mobile',
         author: 'PaulBKeys',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transitors'
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       }
     ]
   },
@@ -104,7 +104,7 @@ const SITE_CONFIG = {
       desc: 'Architected and debugged in plain vanilla JavaScript, coordinating live REST API telemetry, local caching, HUD modals, touch swipes, and media syncing with zero external dependencies.',
       pills: ['HTML5 / CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools'],
       notes: 'Workflow: Managed locally in VS Code with Git commits, Chrome DevTools inspection, and cached fallback states so cards stay online even when external feeds stall.',
-      img: 'images/VS_Dual.png'
+      img: 'images/projects/VS_Dual.png'
     },
     {
       tag: 'DUAL MONITOR // LIVE DEV',
@@ -112,7 +112,7 @@ const SITE_CONFIG = {
       desc: 'Side-by-side layout tuning and visual QA across the live telemetry dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
       pills: ['VS Code', 'Chrome DevTools', 'Visual QA', 'Responsive CSS Grid', 'Live Server'],
       notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
-      img: 'images/Site_VS_Dual.png'
+      img: 'images/projects/Site_VS_Dual.png'
     },
     {
       tag: 'GITHUB // REPOSITORY',
@@ -120,7 +120,7 @@ const SITE_CONFIG = {
       desc: 'Public repository tracking 50+ commits across HTML, CSS, and JS, powering both the hosted site and the live commit telemetry card on the dashboard.',
       pills: ['Git & GitHub Pages', 'Custom CNAME / DNS', 'Google Search Console', 'Favicon Suite', 'Version Control'],
       notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, multi-device favicons, and live REST API stats.',
-      img: 'images/Github_thumb.png'
+      img: 'images/projects/Github_thumb.png'
     },
     {
       tag: 'CLOUDFLARE // EDGE WORKER',
@@ -128,7 +128,7 @@ const SITE_CONFIG = {
       desc: 'Lightweight Cloudflare Worker routing gardening, networking, and general tech queries from the Grow Bench to live AI models while keeping API keys locked server-side.',
       pills: ['Cloudflare Workers', 'Edge Compute', 'REST API Proxy', 'CORS & Secrets', 'Sub-ms CPU'],
       notes: 'Architecture: Common gardening and networking lookups resolve instantly in-browser; open-ended questions route cleanly to the Cloudflare Worker with session history context.',
-      img: 'images/cloudflare_Thumb.png'
+      img: 'images/projects/cloudflare_Thumb.png'
     }
   ],
 
@@ -187,28 +187,28 @@ const SITE_CONFIG = {
       title: '// AMBIENT FEED SIM // NODE 01',
       heading: 'Canopy Feed 01 // Subterranean Cavern Sector',
       desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
-      video: 'images/growroom_2.mp4'
+      video: 'media/growroom_2.mp4'
     },
     {
       num: '02',
       title: '// AMBIENT FEED SIM // NODE 02',
       heading: 'Server Core 02 // Mainframe & Network Uplink',
       desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
-      video: 'images/serverroom_1.mp4'
+      video: 'media/serverroom_1.mp4'
     },
     {
       num: '03',
       title: '// AMBIENT FEED SIM // NODE 03',
       heading: 'Canopy Feed 03 // Lower Aisle Hydro Array',
       desc: 'Secondary cavern growth chamber monitoring high-density foliage and nutrient irrigation lines.',
-      video: 'images/growroom_3.mp4'
+      video: 'media/growroom_3.mp4'
     },
     {
       num: '04',
       title: '// AMBIENT FEED SIM // NODE 04',
       heading: 'Reactor Sub-Level 04 // Power & Cooling Sector',
       desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
-      video: 'images/steamroom.mp4'
+      video: 'media/steamroom.mp4'
     }
   ],
 
@@ -235,7 +235,7 @@ const SITE_CONFIG = {
       title: 'Soil Perlite Ratios, Fabric Pots & Root Zone Drainage Guide',
       desc: 'How breathable containers and proper aeration amendments keep heirloom tomato roots healthy and prevent waterlogging.',
       link: 'https://www.epicgardening.com/',
-      img: 'images/livinggarden.png'
+      img: 'images/feeds/livinggarden.png'
     },
     {
       category: 'grow',
@@ -243,7 +243,7 @@ const SITE_CONFIG = {
       title: 'Pruning Indeterminate Tomatoes: Trellising, Suckers & Airflow',
       desc: 'Opening up lower foliage for better airflow and directing plant energy toward strong trusses and ripening fruit.',
       link: 'https://homesteadandchill.com/',
-      img: 'images/livinggarden2.png'
+      img: 'images/feeds/livinggarden2.png'
     },
     {
       category: 'grow',
@@ -251,7 +251,7 @@ const SITE_CONFIG = {
       title: 'Organic Pest Control: Beneficial Insects for Vegetable Gardens',
       desc: 'Natural garden strategies to keep aphids, hornworms, and whiteflies off your tomatoes and houseplants.',
       link: 'https://www.planetnatural.com/',
-      img: 'images/mock4.png'
+      img: 'images/feeds/mock4.png'
     }
   ],
 
@@ -262,7 +262,7 @@ const SITE_CONFIG = {
       title: 'Building Custom Environmental Telemetry Nodes & Retro Hardware Mods',
       desc: 'From 8-bit Sinclair ZX81 keyboard conversions to modern microcontroller sensor arrays and automated relays.',
       link: 'https://hackaday.com/',
-      img: 'images/server.png'
+      img: 'images/feeds/server.png'
     },
     {
       category: 'tech',
@@ -270,7 +270,7 @@ const SITE_CONFIG = {
       title: 'Quiet Home Lab Server Builds, Wake-on-LAN Automation & Power Efficiency',
       desc: 'Configuring headless nodes, remote packet wake triggers, and low-wattage 24/7 home lab clusters.',
       link: 'https://www.servethehome.com/',
-      img: 'images/server2.png'
+      img: 'images/feeds/server2.png'
     },
     {
       category: 'tech',
@@ -278,7 +278,7 @@ const SITE_CONFIG = {
       title: 'Cloud Infrastructure, Distributed Compute & Next-Gen Networking Protocols',
       desc: 'Inside the hardware architectures powering modern distributed computing and local edge servers.',
       link: 'https://arstechnica.com/',
-      img: 'images/VS_thumb1.png'
+      img: 'images/projects/VS_thumb1.png'
     }
   ]
 };
@@ -1793,7 +1793,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const renderCategoryCard = (trackEl, badgeEl, pool, offset, category) => {
       if (!trackEl || !pool.length) return;
       const isTech = category === 'tech';
-      const fallbackImg = isTech ? 'images/server2.png' : 'images/livinggarden.png';
+      const fallbackImg = isTech ? 'images/feeds/server2.png' : 'images/feeds/livinggarden.png';
       const tagClass = isTech ? 'filmstrip-tag--tech' : 'filmstrip-tag--grow';
       const thumbClass = isTech ? 'filmstrip-thumb--tech' : 'filmstrip-thumb--grow';
       const tagFallback = isTech ? 'TECH' : 'GROW';
@@ -1885,7 +1885,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const allSources = [...growFeedSources, ...techFeedSources];
     const fetchedLists = await Promise.all(
       allSources.map(async (src) => {
-        const fallbackImg = src.category === 'tech' ? 'images/server2.png' : 'images/livinggarden.png';
+        const fallbackImg = src.category === 'tech' ? 'images/feeds/server2.png' : 'images/feeds/livinggarden.png';
         try {
           return await fetchViaRss2Json(src, fallbackImg);
         } catch (e1) {
@@ -2305,7 +2305,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (ytTrackThumb.getAttribute('src') !== thumbUrl) {
             ytTrackThumb.onerror = () => {
               ytTrackThumb.onerror = null;
-              ytTrackThumb.src = 'images/HeroBan.png';
+              ytTrackThumb.src = 'images/site/HeroBan.png';
             };
             ytTrackThumb.src = thumbUrl;
             ytTrackThumb.alt = vData.title ? `${vData.title} cover art` : 'Track cover';

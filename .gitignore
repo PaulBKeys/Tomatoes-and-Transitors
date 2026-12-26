@@ -1,0 +1,10 @@
+# OS & Editor Noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Backup Copies & Temp Files
+* - Copy.*
+*.bak
+*.tmp
+*.log
