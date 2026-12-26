@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V60.0 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V60.1 SITE CONFIGURATION
    ========================================================================== */
 const SITE_CONFIG = {
   contact: {
@@ -99,20 +99,20 @@ const SITE_CONFIG = {
 
   projects: [
     {
-      tag: 'VS CODE // MAIN.JS',
-      title: 'Tomatoes & Transistors: Architecture & Debugging (main.js)',
-      desc: 'Architected and debugged in plain vanilla JavaScript, coordinating live REST API telemetry, local caching, HUD modals, touch swipes, and media syncing with zero external dependencies.',
-      pills: ['HTML5 / CSS Grid', 'Vanilla JS (ES6+)', 'GitHub REST API', 'Chrome DevTools'],
-      notes: 'Workflow: Managed locally in VS Code with Git commits, Chrome DevTools inspection, and cached fallback states so cards stay online even when external feeds stall.',
-      img: 'images/projects/VS_Dual.png'
+      tag: 'DUAL VIEW // LIVE DASHBOARD & CODE',
+      title: 'Tomatoes & Transistors: Dual-View Live Development',
+      desc: 'Side-by-side layout tuning and visual QA across the live V60 telemetry dashboard and vanilla ES6 main.js source—dialing in responsive breakpoints, dark/light themes, and zero-shift tab transitions.',
+      pills: ['HTML5 / CSS Grid', 'Vanilla JS (ES6+)', 'Visual QA', 'Responsive Design', 'Live Server'],
+      notes: 'Workflow: Iterated live with zero build steps, container queries, fluid CSS Grid tracks, and 97% image payload optimization across desktop, tablet, and mobile.',
+      img: 'images/projects/Site_VS_Dual.png?v=4'
     },
     {
-      tag: 'DUAL MONITOR // LIVE DEV',
-      title: 'Tomatoes & Transistors: Dual-Monitor Live Debugging',
-      desc: 'Side-by-side layout tuning and visual QA across the live telemetry dashboard and VS Code source files while dialing in spacing, breakpoints, and responsive behavior.',
-      pills: ['VS Code', 'Chrome DevTools', 'Visual QA', 'Responsive CSS Grid', 'Live Server'],
-      notes: 'Layout Tuning: Tested across desktop, tablet, and phone viewports using container queries, fluid CSS Grid tracks, and lightweight looping HTML5 video.',
-      img: 'images/projects/Site_VS_Dual.jpg'
+      tag: 'SOURCE CODE // MAIN.JS',
+      title: 'Tomatoes & Transistors: Architecture & Debugging (main.js)',
+      desc: 'Architected and debugged in plain vanilla JavaScript, coordinating live REST API telemetry, local caching, HUD modals, touch swipes, and media syncing with zero external dependencies.',
+      pills: ['Vanilla JS (ES6+)', 'GitHub REST API', 'Cloudflare Edge', 'DOM State & A11y'],
+      notes: 'Architecture: Managed locally with Git commits, DevTools inspection, and cached fallback states so every telemetry and feed card stays online even when external feeds stall.',
+      img: 'images/projects/VS_Dual.png?v=3'
     },
     {
       tag: 'GITHUB // REPOSITORY',
@@ -627,8 +627,6 @@ document.addEventListener('DOMContentLoaded', () => {
      3. About & Contact Modals
      ------------------------------------------------------------------------ */
   const aboutModal = document.getElementById('about-me-modal');
-  const aboutCard = document.getElementById('about-card');
-  bindCardKeyboard(aboutCard);
 
   document.querySelectorAll('.open-about-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -639,6 +637,8 @@ document.addEventListener('DOMContentLoaded', () => {
   bindModalCloseEvents(aboutModal);
 
   const netlabModal = document.getElementById('netlab-modal');
+  const netlabCard = document.getElementById('network-lab-card');
+  bindCardKeyboard(netlabCard);
   document.querySelectorAll('.open-netlab-modal').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();

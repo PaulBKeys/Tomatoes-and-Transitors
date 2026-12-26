@@ -15,7 +15,7 @@ This file keeps project preferences and workspace context ready for future Antig
 - **Button Language:** Globalized razor-sharp hardware rectangles (`--radius-btn: 2px`) with `1px` machined hairline borders across all surfaces, drawers, and modals. No rounded pill buttons.
 - **Layout Structure:**
   - Full-bleed sticky top command bar + fixed bottom YouTube audio dock.
-  - Band 1: Pure Hero banner (no extra CTA buttons over hero artwork; clickable bio strip) + dedicated Live Ambient Feed window.
+  - Band 1: Pure Hero banner (no extra CTA buttons over hero artwork; static non-clickable identity strip since `FULL BIO ↗` lives on Capabilities) + dedicated Live Ambient Feed window.
   - Band 2: 3-column portfolio row (`WORKBENCH // FEATURED`, standalone `NET LAB // TOPOLOGY`, `CAPABILITIES`).
   - Band 3: Live Git & Network Telemetry + 4-tab Archives/Culture Hub (`ART`, `CMA`, `GROW`, `TECH`).
   - Single closing `OPEN TO WORK` contact bar above the bottom dock (avoid redundant contact buttons).

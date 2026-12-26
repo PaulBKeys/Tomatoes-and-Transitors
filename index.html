@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0f0e">
+  <meta name="theme-color" content="#060808">
 
   <!-- Primary Meta & SEO -->
   <title>Paul Keys | Tomatoes &amp; Transistors</title>
@@ -74,7 +74,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=60.0">
+  <link rel="stylesheet" href="css/style.css?v=60.1">
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -173,7 +173,7 @@
 
               <div class="hero-scanline-rule" aria-hidden="true"></div>
 
-              <div id="about-card" class="hero-bio-strip open-about-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open full biography for Paul Keys">
+              <div id="about-card" class="hero-bio-strip" aria-label="Paul Keys profile summary">
                 <img src="images/site/ABthumb.jpg" alt="Paul Keys" class="identity-bio-avatar" decoding="async">
                 <div class="identity-bio-meta">
                   <div class="identity-name-row">
@@ -181,9 +181,8 @@
                     <span class="identity-pill identity-pill--open">
                       <span class="status-dot" aria-hidden="true"></span>OPEN TO WORK
                     </span>
-                    <span class="hero-bio-link" aria-hidden="true">BIO <span class="hero-bio-arrow">&#8599;</span></span>
                   </div>
-                  <div class="about-role-sub">Networking Student &bull; Ex-Avionics &amp; Diesel &bull; Hardware &amp; Web</div>
+                  <div class="about-role-sub">Networking &bull; Hardware &bull; Ex-Avionics</div>
                 </div>
               </div>
             </div>
@@ -241,14 +240,14 @@
                 <span>Featured Project</span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V60.0</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V60.1</span>
               </div>
             </div>
 
             <div class="featured-project-console">
               <div class="featured-project-thumbs">
-                <button type="button" class="featured-project-media open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Architecture and main.js">
-                  <img src="images/projects/VS_Dual.png" alt="VS Code editor showing Tomatoes &amp; Transistors main.js" class="featured-project-img" decoding="async">
+                <button type="button" class="featured-project-media open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Dual-View Live Dashboard and main.js">
+                  <img src="images/projects/Site_VS_Dual.png?v=4" alt="Tomatoes &amp; Transistors live dashboard side-by-side with main.js source code" class="featured-project-img" decoding="async">
                 </button>
               </div>
 
@@ -281,7 +280,7 @@
               </div>
             </div>
 
-            <div id="network-lab-card" class="net-lab-bay">
+            <div id="network-lab-card" class="net-lab-bay open-netlab-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Home Net Lab specifications and VLAN plan">
               <div class="net-lab-schematic" aria-label="Planned home network topology">
                 <div class="net-lab-row net-lab-row--endpoints">
                   <div class="net-node-chip">
@@ -350,18 +349,27 @@
 
             <div class="capabilities-bay">
               <div class="cap-group">
-                <div class="cap-group-label cap-label--blue">Networking &amp; IT</div>
-                <p class="cap-group-text">VLANs, subnetting, routing &amp; switching, WAN diagnostics, DNS/CNAME, Windows &amp; Linux troubleshooting.</p>
+                <img src="images/site/cap_net.jpg?v=3" alt="Weathered workshop network switch with CAT6 cables and tomato vines" class="cap-thumb cap-thumb--blue" loading="lazy" decoding="async">
+                <div class="cap-group-body">
+                  <div class="cap-group-label cap-label--blue">Networking &amp; IT</div>
+                  <p class="cap-group-text">VLANs, subnetting, routing &amp; switching, WAN/DNS diagnostics, Windows &amp; Linux.</p>
+                </div>
               </div>
 
               <div class="cap-group">
-                <div class="cap-group-label cap-label--amber">Hardware &amp; Field Systems</div>
-                <p class="cap-group-text">Fighter-jet avionics background, Zebra Technologies hardware repair, and 15 years diagnosing diesel &amp; electrical systems.</p>
+                <img src="images/site/cap_hw.jpg?v=3" alt="Workshop avionics circuit board, brass probes and warm bench lamp" class="cap-thumb cap-thumb--amber" loading="lazy" decoding="async">
+                <div class="cap-group-body">
+                  <div class="cap-group-label cap-label--amber">Hardware &amp; Field Systems</div>
+                  <p class="cap-group-text">USAF avionics veteran, Zebra hardware support, 15 yrs diesel &amp; electrical diagnostics.</p>
+                </div>
               </div>
 
               <div class="cap-group">
-                <div class="cap-group-label cap-label--green">Web, Code &amp; Edge AI</div>
-                <p class="cap-group-text">Zero-framework HTML5, CSS Grid &amp; vanilla ES6 JS, Git/GitHub Pages, Cloudflare Workers, and remote AI evaluation.</p>
+                <img src="images/site/cap_code.jpg?v=3" alt="Subterranean workshop CRT oscilloscope and edge server console" class="cap-thumb cap-thumb--green" loading="lazy" decoding="async">
+                <div class="cap-group-body">
+                  <div class="cap-group-label cap-label--green">Web, Code &amp; Edge AI</div>
+                  <p class="cap-group-text">Zero-framework HTML/CSS/JS, Git/GitHub Pages, Cloudflare Workers &amp; AI eval.</p>
+                </div>
               </div>
             </div>
 
@@ -845,7 +853,7 @@
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame swipe-surface" id="modal-project-touch">
-          <img id="modal-project-img" src="images/projects/VS_Dual.png" alt="VS Code editor showing main.js" loading="lazy" decoding="async">
+          <img id="modal-project-img" src="images/projects/Site_VS_Dual.png?v=4" alt="Tomatoes &amp; Transistors live dashboard side-by-side with main.js source code" loading="lazy" decoding="async">
         </div>
         <div class="modal-text modal-caption-block">
           <button type="button" class="modal-nav-btn prev" id="modal-proj-prev" aria-label="Previous screenshot">&#10094;</button>
@@ -1112,6 +1120,6 @@
     &uarr;
   </button>
 
-  <script src="js/main.js?v=60.0"></script>
+  <script src="js/main.js?v=60.1"></script>
 </body>
 </html>
